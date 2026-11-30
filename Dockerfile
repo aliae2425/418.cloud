@@ -8,6 +8,7 @@ RUN useradd --system --no-create-home --uid 10418 cloud
 
 WORKDIR /app
 COPY service.py api.json ./
+COPY news/ ./news/
 RUN chown -R cloud:cloud /app
 USER cloud
 

@@ -1,0 +1,125 @@
+<!doctype html>
+<!--
+  Page type des nouveautés. Servie pour toute version qui n'a pas encore sa
+  propre page : copier ce fichier en `news/v<version>.html` et le remplir.
+
+  Calquée sur la DA de 418.extension (Colors.xaml / ColorsDark.xaml /
+  Styles.xaml) : la page s'affiche DANS la modale, sur son fond, et c'est elle
+  qui dessine les cartes (CardStyle : rayon 8, bordure 1, ombre légère).
+
+  Thème : `?theme=sombre|clair`, posé par la modale d'après le thème de
+  Revit. Sans paramètre (navigateur), celui du système.
+  Aucune ressource externe.
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>418 · Nouveautés</title>
+  <script>
+    // Avant le CSS : pas de flash du mauvais thème.
+    var theme = new URLSearchParams(location.search).get('theme');
+    if (theme === 'sombre' || theme === 'clair') {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+  </script>
+  <style>
+    :root {
+      --fenetre: #F3F3F3;       /* WindowBackgroundBrush */
+      --carte: #FFFFFF;         /* CardBackgroundBrush */
+      --texte: #1A1A1A;         /* TextPrimaryBrush */
+      --secondaire: #5D5D5D;    /* TextSecondaryBrush */
+      --bordure: #E0E0E0;       /* ControlBorderBrush */
+      --accent: #0078D4;        /* AccentBrush */
+      --ombre: rgba(0, 0, 0, .05);   /* CardShadowOpacity */
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="clair"]) {
+        --fenetre: #23272F;
+        --carte: #2C313A;
+        --texte: #F3F3F3;
+        --secondaire: #B0B0B0;
+        --bordure: #444A57;
+        --ombre: rgba(0, 0, 0, .10);
+      }
+    }
+    :root[data-theme="sombre"] {
+      --fenetre: #23272F;
+      --carte: #2C313A;
+      --texte: #F3F3F3;
+      --secondaire: #B0B0B0;
+      --bordure: #444A57;
+      --ombre: rgba(0, 0, 0, .10);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--fenetre); }
+    body {
+      margin: 0;
+      padding: 4px 16px 4px;
+      background: var(--fenetre);
+      color: var(--texte);
+      font: 14px/1.55 "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+    }
+    .carte {
+      background: var(--carte);
+      border: 1px solid var(--bordure);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 0 0 12px;
+      box-shadow: 0 2px 8px var(--ombre);
+    }
+    .entete { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .version {
+      background: var(--accent); color: #FFFFFF;
+      font-size: 11.5px; font-weight: 600;
+      padding: 2px 10px; border-radius: 999px;
+    }
+    h1 { font-size: 20px; font-weight: 600; margin: 0; }
+    .date { color: var(--secondaire); font-size: 12.5px; margin: 6px 0 0; }
+    .resume { margin: 12px 0 0; }
+    h2 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin: 4px 0; }
+    li strong { font-weight: 600; }
+    a { color: var(--accent); }
+    footer { color: var(--secondaire); font-size: 12px; margin: 4px 2px 8px; }
+  </style>
+</head>
+<body>
+  <section class="carte">
+    <div class="entete">
+      <span class="version">vX.Y.Z</span>
+      <h1>Titre de la version</h1>
+    </div>
+    <p class="date">Date de sortie</p>
+    <p class="resume">Une phrase qui résume ce que la version change pour un architecte.</p>
+  </section>
+
+  <section class="carte">
+    <h2>Nouveau</h2>
+    <ul>
+      <li><strong>Outil</strong> — ce qu'il permet, en une ligne.</li>
+      <li><strong>Outil</strong> — ce qu'il permet, en une ligne.</li>
+    </ul>
+  </section>
+
+  <section class="carte">
+    <h2>Amélioré</h2>
+    <ul>
+      <li><strong>Outil</strong> — ce qui change à l'usage.</li>
+    </ul>
+  </section>
+
+  <section class="carte">
+    <h2>Corrigé</h2>
+    <ul>
+      <li>Le défaut corrigé, tel que l'utilisateur le voyait.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Historique complet :
+    <a href="https://github.com/aliae2425/418.extension/releases">les releases sur GitHub</a>.
+  </footer>
+</body>
+</html>

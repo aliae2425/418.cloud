@@ -1,7 +1,14 @@
+# Déployé par Portainer : Stacks → Add stack → Repository, ce dépôt,
+# « Compose path » = compose.yaml. Les variables (DOMAINE, RESEAU,
+# CERTRESOLVER) se saisissent dans « Environment variables » de la stack :
+# Portainer ne lit pas de `.env`, il n'est pas dans le dépôt.
 services:
   catalogue:
     build: .
     image: 418cloud/catalogue:latest
+    # Reconstruit à chaque « Pull and redeploy » : sans ça, Portainer
+    # réutilise l'image déjà construite et le nouveau commit ne sert à rien.
+    pull_policy: build
     restart: unless-stopped
 
     # AUCUN `ports:`. Traefik joint le conteneur par le réseau partagé ;
@@ -14,17 +21,17 @@ services:
       ORIGINE: "*"          # catalogue public : il ne dit rien qu'on cache
       DUREE: "900"
 
-    volumes:
-      # Monté, pas cuit dans l'image : remplacer le fichier et recharger ne
-      # demande ni build ni redémarrage. L'image en garde une copie, qui sert
-      # de repli si le montage manque.
-      - ./api.json:/app/api.json:ro
+    # AUCUN volume. `api.json` et `news/` sont cuits dans l'image : Portainer
+    # clone le dépôt dans SON conteneur, un montage relatif `./api.json`
+    # pointerait vers un chemin que l'hôte n'a pas — Docker y créerait un
+    # dossier vide et le service répondrait 503. Mettre à jour = commit,
+    # puis « Pull and redeploy ».
 
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=${RESEAU:-traefik}"
 
-      - "traefik.http.routers.418cloud.rule=Host(`${DOMAINE}`)"
+      - "traefik.http.routers.418cloud.rule=Host(`${DOMAINE:?DOMAINE manquant}`)"
       - "traefik.http.routers.418cloud.entrypoints=websecure"
       - "traefik.http.routers.418cloud.tls.certresolver=${CERTRESOLVER:-letsencrypt}"
       - "traefik.http.routers.418cloud.middlewares=418cloud-compress"
@@ -45,7 +52,7 @@ services:
 networks:
   traefik:
     # Le réseau que Traefik écoute déjà. Il n'est pas créé ici : s'il
-    # manque, `docker compose up` échoue tout de suite plutôt que de monter
-    # un conteneur que rien ne joindra.
+    # manque, le déploiement échoue tout de suite plutôt que de monter un
+    # conteneur que rien ne joindra.
     name: ${RESEAU:-traefik}
     external: true

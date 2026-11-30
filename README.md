@@ -29,6 +29,7 @@ ce qu'on gère, on en retire ce qu'on ne gère pas.
 | `generer.py` | fabrique `api.json` — miroir filtré de models.dev + `maison.json` |
 | `maison.json` | ce que models.dev ignore. Tenu à la main, et assumé |
 | `api.json` | le résultat. **Généré — ne pas l'éditer**, il serait écrasé |
+| `news/` | les pages de nouveautés ; `index.html` est la page type |
 | `service.py` | le sert, avec CORS, ETag et `/sante` |
 | `Dockerfile` · `compose.yaml` | l'emballage |
 
@@ -53,14 +54,20 @@ Relancer `generer.py` de temps en temps est la seule hygiène.
 
 ## Déployer
 
-Derrière **Traefik**, qui termine le TLS et route sur le nom.
+Derrière **Traefik**, qui termine le TLS et route sur le nom, déployé par
+**Portainer** depuis ce dépôt :
 
-```bash
-cp .env.exemple .env      # remplir DOMAINE, RESEAU, CERTRESOLVER
-docker compose config     # relire ce que l'interpolation a donné
-docker compose up -d --build
-curl -s https://$DOMAINE/api.json | head
-```
+1. *Stacks → Add stack → Repository* : l'URL du dépôt, la branche,
+   *Compose path* `compose.yaml`.
+2. *Environment variables* : `DOMAINE` (obligatoire, ex. `cloud.418.com`),
+   `RESEAU`, `CERTRESOLVER` si leurs défauts ne conviennent pas.
+3. *Deploy*. Puis `curl -s https://cloud.418.com/sante`.
+
+Mettre à jour = pousser, puis *Pull and redeploy* : `pull_policy: build`
+reconstruit l'image à chaque fois.
+
+Sans Portainer, la même chose à la main : `cp .env.exemple .env`, remplir,
+`docker compose up -d --build`.
 
 **Aucun port n'est publié sur l'hôte.** Traefik joint le conteneur par le
 réseau partagé ; publier un port ouvrirait une seconde porte, en clair, qui
@@ -75,17 +82,19 @@ en moins**. Chaque Revit qui démarre tire ce fichier.
 
 | variable | défaut | où |
 |---|---|---|
-| `DOMAINE` | — | `.env`, le nom routé par Traefik |
+| `DOMAINE` | — | Portainer (ou `.env`), le nom routé par Traefik |
 | `RESEAU` | `traefik` | `.env`, le réseau que Traefik écoute |
 | `CERTRESOLVER` | `letsencrypt` | `.env`, le résolveur déclaré chez Traefik |
 | `PORT` | `8418` | image — dans le conteneur, pas sur l'hôte |
 | `CATALOGUE` | `/app/api.json` | image — chemin du fichier servi |
+| `NEWS` | `/app/news` | image — dossier des pages de nouveautés |
 | `ORIGINE` | `*` | compose — `Access-Control-Allow-Origin` |
 | `DUREE` | `900` | compose — `max-age`, en secondes |
 
-`api.json` est **monté**, pas cuit dans l'image : le remplacer et recharger
-ne demande ni build ni redémarrage. L'image en garde une copie, qui sert de
-repli si le montage manque.
+`api.json` et `news/` sont **cuits dans l'image**, aucun volume : Portainer
+clone le dépôt dans son propre conteneur, un montage relatif pointerait vers
+un chemin que l'hôte n'a pas. Docker y créerait un dossier vide, et le
+service répondrait 503.
 
 Pour l'essayer sans Traefik, en local :
 
@@ -97,8 +106,9 @@ curl -s localhost:8418/api.json | head
 ## Les routes
 
 ```
-GET /api.json   le catalogue      200 · 304 si l'ETag n'a pas bougé · 503 s'il est cassé
-GET /sante      pour le healthcheck
+GET /api.json       le catalogue      200 · 304 si l'ETag n'a pas bougé · 503 s'il est cassé
+GET /news/<slug>    news/<slug>.html, ou la page type news/index.html s'il n'y en a pas
+GET /sante          pour le healthcheck
 ```
 
 `503` sur un catalogue illisible est délibéré : un service qui répond `200`
@@ -156,3 +166,15 @@ Le catalogue se change par un commit et un `docker compose restart`.
 Le jour où il faudra éditer sans passer par git — des réglages par agence,
 une interface — ce sera un autre sujet, avec du stockage et de
 l'authentification. Pas avant que quelqu'un en ait besoin.
+
+## Les nouveautés
+
+La modale « Nouveautés » de 418.extension ouvre
+`https://cloud.418.com/news/v<version>`. Pour publier celles d'une version :
+
+```bash
+cp news/index.html news/v2.14.0.html   # remplir, puis commit + Pull and redeploy
+```
+
+Tant qu'une version n'a pas sa page, c'est la page type qui s'affiche. Le
+slug est filtré (`[A-Za-z0-9_.-]`, sans `/`) : rien ne sort de `news/`.

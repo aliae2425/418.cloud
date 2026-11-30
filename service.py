@@ -9,8 +9,9 @@ plus lourde et une surface à tenir à jour, pour la même sortie.
 Le jour où il faudra écrire ET lire — une interface d'administration, des
 réglages par poste — ce sera le moment d'en discuter, pas avant.
 
-    GET /api.json    le catalogue
-    GET /sante       pour le `healthcheck` de Docker
+    GET /api.json       le catalogue
+    GET /news/<slug>    la page de nouveautés d'une version (page type sinon)
+    GET /sante          pour le `healthcheck` de Docker
 
 Le catalogue est relu à CHAQUE requête : il fait sept kilo-octets, le
 système de fichiers le garde en cache, et ça permet de le remplacer sans
@@ -21,6 +22,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import sys
 
 try:
@@ -33,6 +35,10 @@ except ImportError:                        # Python 2
 ICI = os.path.dirname(os.path.abspath(__file__))
 CATALOGUE = os.environ.get('CATALOGUE') or os.path.join(ICI, 'api.json')
 PORT = int(os.environ.get('PORT') or 8418)
+NEWS = os.environ.get('NEWS') or os.path.join(ICI, 'news')
+
+# Un slug ne contient ni `/` ni `..` : rien ne sort du dossier `news/`.
+SLUG = re.compile(r'^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}$')
 
 # Le volet tourne sur une origine locale servie par WebView2 ; sans ce
 # `Access-Control-Allow-Origin`, le navigateur refuse de lire la réponse.
@@ -73,7 +79,25 @@ class Service(BaseHTTPRequestHandler):
             if self.headers.get('If-None-Match') == empreinte:
                 return self._rendre(b'', empreinte, statut=304)
             return self._rendre(brut, empreinte)
+        if chemin == '/news' or chemin.startswith('/news/'):
+            return self._news(chemin[len('/news/'):])
         return self._erreur(404, 'inconnu')
+
+    def _news(self, slug):
+        # Une version sans page à elle reçoit la page type : la modale de
+        # l'extension affiche toujours quelque chose plutôt qu'une erreur.
+        fichier = os.path.join(NEWS, slug + '.html') if SLUG.match(slug) else None
+        if not fichier or not os.path.isfile(fichier):
+            fichier = os.path.join(NEWS, 'index.html')
+        try:
+            with io.open(fichier, 'rb') as ouvert:
+                brut = ouvert.read()
+        except Exception as e:
+            return self._erreur(503, 'news illisible : {0}'.format(e))
+        empreinte = '"{0}"'.format(hashlib.sha256(brut).hexdigest()[:16])
+        if self.headers.get('If-None-Match') == empreinte:
+            return self._rendre(b'', empreinte, statut=304)
+        return self._rendre(brut, empreinte, type_='text/html; charset=utf-8')
 
     # Un moniteur ou un proxy sonde volontiers en HEAD. `_rendre` sait déjà
     # ne pas écrire le corps dans ce cas.
@@ -88,10 +112,11 @@ class Service(BaseHTTPRequestHandler):
         self.send_header('Access-Control-Max-Age', '86400')
         self.end_headers()
 
-    def _rendre(self, corps, empreinte, statut=200):
+    def _rendre(self, corps, empreinte, statut=200,
+                type_='application/json; charset=utf-8'):
         self.send_response(statut)
         self._cors()
-        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Content-Type', type_)
         self.send_header('ETag', empreinte)
         self.send_header('Cache-Control', 'public, max-age={0}'.format(DUREE))
         self.send_header('Content-Length', str(len(corps)))
