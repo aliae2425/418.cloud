@@ -95,22 +95,68 @@ code { font: 12.5px Consolas, "Cascadia Mono", monospace; }
   .doc .sommaire { position: static; }
 }
 
-/* --- Accueil : héros en 2 colonnes, puis les fonctionnalités ------------- */
-.hero, .fonctions { max-width: 960px; margin: 0 auto 12px; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; }
-.hero-image img { display: block; width: 100%; max-width: 360px; margin: 0 auto; }
-.hero-cartes .carte:last-child { margin-bottom: 0; }
-.logo-sombre { display: none !important; }
-:root[data-theme="sombre"] .logo-clair { display: none !important; }
-:root[data-theme="sombre"] .logo-sombre { display: block !important; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="clair"]) .logo-clair { display: none !important; }
-  :root:not([data-theme="clair"]) .logo-sombre { display: block !important; }
+/* --- Accueil : une seule vue, la théière en fond, fondue dans le fond de la modale ------ */
+/* Toujours sombre : l'image l'est. #232631 = le fond de la fenêtre qui
+   l'héberge dans Revit — le fondu le rejoint, aucune coupure visible. */
+body.accueil {
+  --nuit: #232631;
+  --verre: rgba(255, 255, 255, .07);
+  --verre-bord: rgba(255, 255, 255, .14);
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;   /* une seule vue, rien ne défile */
+  background: var(--nuit);
+  color: #F3F3F3;
 }
-.fonctions { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.fonctions .carte { margin: 0; }
-.fonctions p { margin: 0; color: var(--secondaire); }
+html:has(body.accueil) { background: #232631; }
+.accueil .barre { display: none; }
+.hero {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px;
+  height: 100vh;
+  padding: 40px max(24px, calc((100% - 1100px) / 2)) 64px;
+  background:
+    linear-gradient(to bottom, var(--nuit) 0%, transparent 14%, transparent 62%, var(--nuit) 100%),
+    linear-gradient(to right, var(--nuit) 0%, transparent 10%, transparent 90%, var(--nuit) 100%),
+    url("/assets/fond.jpg") center / cover no-repeat;
+}
+/* Centré sur la théière. Le fond est en `cover` centré : l'image fait
+   max(100vw, 179.2vh) de large (1376×768 → ratio 1,792), et l'axe de la
+   théière est à 38,5 % de sa largeur, soit 11,5 % à gauche du centre.
+   ponytail: calé sur CETTE image ; une autre image = refaire ces deux nombres. */
+.hero-titre {
+  position: absolute; top: 40px;
+  left: calc(50% - .115 * max(100vw, 179.2vh));
+  transform: translateX(-50%);
+  text-align: center;
+}
+.hero-cartes { grid-column: 2; }
+.hero-titre h1 { font-size: 64px; font-weight: 700; letter-spacing: -1px; line-height: 1; }
+.tagline { font-size: 17px; margin: 12px auto 4px; max-width: 26ch; }
+.auteur { color: rgba(243, 243, 243, .65); margin: 0; }
+.hero-cartes { align-self: center; display: grid; gap: 16px; }
+
+/* Verre dépoli */
+.verre {
+  display: grid; gap: 4px;
+  padding: 18px 20px;
+  background: var(--verre);
+  border: 1px solid var(--verre-bord);
+  border-radius: 12px;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .25);
+  color: inherit; text-decoration: none;
+}
+a.verre { transition: background .15s, border-color .15s; }
+a.verre:hover { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .28); }
+.verre strong { font-size: 15px; font-weight: 600; }
+.verre span { color: rgba(243, 243, 243, .7); }
+.verre .etiquette { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: #6CB8FF; }
+
 @media (max-width: 640px) {
   .hero { grid-template-columns: 1fr; }
-  .hero-image img { max-width: 200px; }
+  .hero-titre { position: static; transform: none; }
+  .hero-cartes { grid-column: auto; }
+  .hero-titre h1 { font-size: 44px; }
 }

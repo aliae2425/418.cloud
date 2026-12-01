@@ -32,9 +32,12 @@ function page_accueil(): never
     if (!preg_match('#^[0-9A-Za-z][0-9A-Za-z.-]{0,31}$#', $version)) {
         $version = '';
     }
-    rendre('accueil', '418.cloud', [
-        'version' => $version,
-        'news' => $version ? "/news/v$version" : '/news/' . (versions_news()[0] ?? ''),
+    // La dernière version publiée ; à défaut, celle installée (page type).
+    $derniere = versions_news()[0] ?? ($version ? "v$version" : '');
+    rendre('accueil', '418', [
+        'derniere' => $derniere,
+        'news' => "/news/$derniere",
+        'classe' => 'accueil',
     ]);
 }
 

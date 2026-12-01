@@ -7,7 +7,7 @@
   <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/418.css">
 </head>
-<body>
+<body class="<?= e($classe ?? '') ?>">
   <nav class="barre">
     <a class="marque" href="/">418.cloud</a>
     <a href="/docs">Documentation</a>
