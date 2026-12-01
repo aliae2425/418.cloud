@@ -1,34 +1,45 @@
-<section class="carte">
-  <div class="entete">
-    <span class="version">418</span>
-    <h1>418.cloud</h1>
+<section class="hero">
+  <div class="hero-image">
+    <img class="logo-clair" src="/assets/logo.png" alt="418.extension">
+    <img class="logo-sombre" src="/assets/logo.sombre.png" alt="418.extension">
   </div>
-  <p class="resume">Le service de <a href="https://github.com/aliae2425/418.extension">418.extension</a> :
-    sa documentation, les nouveautés de chaque version, et le catalogue des modèles que l'extension sait employer.</p>
+
+  <div class="hero-cartes">
+    <section class="carte">
+      <div class="entete">
+        <h1>418.extension</h1>
+        <?php if ($version): ?><span class="version">v<?= e($version) ?></span><?php endif ?>
+      </div>
+      <p class="resume">Extension pyRevit pour l'automatisation et la gestion dans Revit :
+        export en lot, duplication et renommage en cascade, matériaux, alignement.</p>
+      <p class="date"><a href="https://github.com/aliae2425/418.extension">github.com/aliae2425/418.extension</a>
+        · Aliae · Licence MIT © 2025</p>
+    </section>
+
+    <section class="carte">
+      <h2>Pour commencer</h2>
+      <ul>
+        <li><a href="<?= e($news) ?>">Nouveautés<?= $version ? ' de la v' . e($version) : '' ?></a> — ce qui a changé.</li>
+        <li><a href="/docs">Documentation</a> — installer, exporter, nommer, régler.</li>
+      </ul>
+    </section>
+  </div>
 </section>
 
-<section class="carte">
-  <h2>Documentation</h2>
-  <p><a href="/docs">Installer et utiliser 418.extension</a> — les outils, l'export, le nommage, les réglages.</p>
-</section>
-
-<section class="carte" id="news">
-  <h2>Nouveautés</h2>
-  <ul>
-    <?php foreach ($versions as $v): ?>
-      <li><a href="/news/<?= e($v) ?>"><?= e($v) ?></a></li>
-    <?php endforeach ?>
-    <?php if (!$versions): ?>
-      <li><a href="/news">Page type</a> — aucune version n'a encore sa page.</li>
-    <?php endif ?>
-  </ul>
-</section>
-
-<section class="carte" id="api">
-  <h2>API</h2>
-  <ul>
-    <li><a href="/api/catalogue"><code>/api/catalogue</code></a> — fournisseurs et modèles</li>
-    <li><a href="/api/news"><code>/api/news</code></a> — versions qui ont leurs nouveautés</li>
-    <li><a href="/api/sante"><code>/api/sante</code></a> — état du service</li>
-  </ul>
+<section class="fonctions" id="fonctions">
+  <?php foreach ([
+      ['Export', 'PDF et DWG en lot, par jeu de feuilles ou feuille par feuille, avec un nommage à jetons.'],
+      ['Matériaux', 'Voir, éditer, remplacer et renommer les matériaux du modèle.'],
+      ['Dupliquer', 'Jeux, feuilles et vues en N copies, renommées en cascade.'],
+      ['Renommer', 'Rechercher-remplacer, préfixe, suffixe sur jeux, feuilles et vues.'],
+      ['Outils', 'Découper une image selon des pochages, importer un SVG dans la vue.'],
+      ['Aligner', 'Aligner, centrer et répartir les éléments d\'une vue.'],
+      ['Chat', 'Un assistant dans Revit, ancré en panneau, qui agit sur la maquette.'],
+      ['Audit', 'Un bilan de santé du modèle.'],
+  ] as [$nom, $texte]): ?>
+    <section class="carte">
+      <h2><?= e($nom) ?></h2>
+      <p><?= e($texte) ?></p>
+    </section>
+  <?php endforeach ?>
 </section>

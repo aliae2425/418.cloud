@@ -94,3 +94,23 @@ code { font: 12.5px Consolas, "Cascadia Mono", monospace; }
   .doc { grid-template-columns: 1fr; }
   .doc .sommaire { position: static; }
 }
+
+/* --- Accueil : héros en 2 colonnes, puis les fonctionnalités ------------- */
+.hero, .fonctions { max-width: 960px; margin: 0 auto 12px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; }
+.hero-image img { display: block; width: 100%; max-width: 360px; margin: 0 auto; }
+.hero-cartes .carte:last-child { margin-bottom: 0; }
+.logo-sombre { display: none !important; }
+:root[data-theme="sombre"] .logo-clair { display: none !important; }
+:root[data-theme="sombre"] .logo-sombre { display: block !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) .logo-clair { display: none !important; }
+  :root:not([data-theme="clair"]) .logo-sombre { display: block !important; }
+}
+.fonctions { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.fonctions .carte { margin: 0; }
+.fonctions p { margin: 0; color: var(--secondaire); }
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-image img { max-width: 200px; }
+}

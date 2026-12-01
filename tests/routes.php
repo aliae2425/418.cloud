@@ -57,6 +57,10 @@ verifier('news : liste JSON', is_array(json_decode(requete('/api/news')[2], true
 
 [$s, $h, $c] = requete('/');
 verifier('accueil HTML', $s === 200 && str_contains($h['content-type'], 'text/html') && str_contains($c, '418.cloud'));
+verifier('accueil : héros + fonctionnalités', str_contains($c, 'class="hero"') && str_contains($c, 'id="fonctions"'));
+verifier('accueil : ?version → ses nouveautés', str_contains(requete('/?version=2.13.0')[2], 'href="/news/v2.13.0"'));
+verifier('accueil : version douteuse ignorée', !str_contains(requete('/?version=%22%3E%3Cx')[2], '<x'));
+verifier('logo servi', requete('/assets/logo.png')[0] === 200);
 [$s, , $c] = requete('/docs');
 verifier('docs 200', $s === 200 && str_contains($c, 'Documentation'));
 verifier('version inconnue → page type', str_contains(requete('/news/v9.9.9?theme=sombre')[2], 'Page type'));

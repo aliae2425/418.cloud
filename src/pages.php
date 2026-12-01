@@ -22,9 +22,20 @@ function rendre(string $nom, string $titre, array $vars = []): never
     avec_cache((string) ob_get_clean(), HTML);
 }
 
+/**
+ * `?version=2.13.0` : posé par « À propos » de l'extension, pour pointer
+ * sur les nouveautés de la version installée.
+ */
 function page_accueil(): never
 {
-    rendre('accueil', '418.cloud', ['versions' => versions_news()]);
+    $version = (string) ($_GET['version'] ?? '');
+    if (!preg_match('#^[0-9A-Za-z][0-9A-Za-z.-]{0,31}$#', $version)) {
+        $version = '';
+    }
+    rendre('accueil', '418.cloud', [
+        'version' => $version,
+        'news' => $version ? "/news/v$version" : '/news/' . (versions_news()[0] ?? ''),
+    ]);
 }
 
 /**

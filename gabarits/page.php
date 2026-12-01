@@ -11,8 +11,8 @@
   <nav class="barre">
     <a class="marque" href="/">418.cloud</a>
     <a href="/docs">Documentation</a>
-    <a href="/#news">Nouveautés</a>
-    <a href="/#api">API</a>
+    <a href="/news/">Nouveautés</a>
+    <a href="/api/news">API</a>
   </nav>
   <?= $contenu ?>
 </body>
