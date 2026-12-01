@@ -1,28 +1,28 @@
-# Image sans dépendance : `service.py` n'emploie que la bibliothèque
-# standard, donc rien à installer, rien à mettre à jour, rien à auditer.
 FROM python:3.13-slim
 
-# Pas de root. Si quelqu'un trouve un trou dans trente lignes de http.server,
-# autant qu'il ne tombe pas sur un conteneur privilégié.
+# Pas de root. Si quelqu'un trouve un trou dans le service, autant qu'il ne
+# tombe pas sur un conteneur privilégié.
 RUN useradd --system --no-create-home --uid 10418 cloud
 
-WORKDIR /app
-COPY service.py api.json ./
-COPY news/ ./news/
-RUN chown -R cloud:cloud /app
+WORKDIR /srv
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app/ ./app/
+COPY site/ ./site/
+COPY data/catalogue.json ./data/
 USER cloud
 
 ENV PORT=8418 \
-    CATALOGUE=/app/api.json \
-    ORIGINE=* \
-    DUREE=900 \
     PYTHONUNBUFFERED=1
 
 EXPOSE 8418
 
-# `/sante` relit le catalogue : un fichier remplacé par du JSON cassé fait
-# tomber le conteneur au lieu de servir une liste vide en silence.
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD python -c "import urllib.request,os;urllib.request.urlopen('http://127.0.0.1:'+os.environ['PORT']+'/sante',timeout=2)"
+# `/api/sante` relit le catalogue : un JSON cassé fait tomber le conteneur au
+# lieu de servir une liste vide en silence.
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+  CMD python -c "import urllib.request,os;urllib.request.urlopen('http://127.0.0.1:'+os.environ['PORT']+'/api/sante',timeout=2)"
 
-CMD ["python", "service.py"]
+# Derrière Traefik : --proxy-headers pour que les journaux voient le vrai
+# client et le vrai schéma, pas l'adresse du proxy.
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'"]

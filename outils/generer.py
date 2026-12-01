@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Fabrique `api.json` : un miroir filtré de models.dev, plus ce qu'il ignore.
+"""Fabrique `data/catalogue.json` : un miroir filtré de models.dev, plus ce qu'il ignore.
 
 Deux sources, et la seconde est la raison d'être du service :
 
@@ -12,8 +12,8 @@ Deux sources, et la seconde est la raison d'être du service :
 Le résultat est à NOUS : on y met ce qu'on gère, on en retire ce qu'on ne
 gère pas, et on ne dépend de personne pour ça.
 
-    python generer.py            # écrit api.json
-    python generer.py --verifier # dit ce qui changerait, n'écrit rien
+    python outils/generer.py            # écrit data/catalogue.json
+    python outils/generer.py --verifier # dit ce qui changerait, n'écrit rien
 
 Aucune dépendance : urllib et json, c'est tout.
 """
@@ -36,8 +36,9 @@ SOURCE = 'https://models.dev/api.json'
 # on tire chez quelqu'un.
 AGENT = '418.cloud (+https://github.com/aliae2425)'
 ICI = os.path.dirname(os.path.abspath(__file__))
-MAISON = os.path.join(ICI, 'maison.json')
-SORTIE = os.path.join(ICI, 'api.json')
+DATA = os.path.join(os.path.dirname(ICI), 'data')
+MAISON = os.path.join(DATA, 'maison.json')
+SORTIE = os.path.join(DATA, 'catalogue.json')
 
 # 2 : les modèles vivent sous une CONNEXION, pas sous le fournisseur. Un
 # fournisseur, c'est une maison ; une connexion, une porte — et les deux
@@ -172,7 +173,7 @@ def main():
             len(charge['fournisseurs']), compte))
         return 0
     taille = ecrire(charge)
-    print('api.json : {0} fournisseurs, {1} modèles, {2:.1f} ko'.format(
+    print('catalogue.json : {0} fournisseurs, {1} modèles, {2:.1f} ko'.format(
         len(charge['fournisseurs']), compte, taille / 1024.0))
     return 0
 
