@@ -1,6 +1,6 @@
 # Déployé par Portainer : Stacks → Add stack → Repository, ce dépôt,
 # « Compose path » = compose.yaml. Les variables (DOMAINE, RESEAU,
-# CERTRESOLVER) se saisissent dans « Environment variables » de la stack :
+# CERTRESOLVER, ENTREE) se saisissent dans « Environment variables » de la stack :
 # Portainer ne lit pas de `.env`, il n'est pas dans le dépôt.
 services:
   catalogue:
@@ -32,7 +32,7 @@ services:
       - "traefik.docker.network=${RESEAU:-traefik}"
 
       - "traefik.http.routers.418cloud.rule=Host(`${DOMAINE:?DOMAINE manquant}`)"
-      - "traefik.http.routers.418cloud.entrypoints=websecure"
+      - "traefik.http.routers.418cloud.entrypoints=${ENTREE:-websecure}"
       - "traefik.http.routers.418cloud.tls.certresolver=${CERTRESOLVER:-letsencrypt}"
       - "traefik.http.routers.418cloud.middlewares=418cloud-compress"
 

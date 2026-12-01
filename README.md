@@ -60,7 +60,7 @@ Derrière **Traefik**, qui termine le TLS et route sur le nom, déployé par
 1. *Stacks → Add stack → Repository* : l'URL du dépôt, la branche,
    *Compose path* `compose.yaml`.
 2. *Environment variables* : `DOMAINE` (obligatoire, ex. `cloud.418.com`),
-   `RESEAU`, `CERTRESOLVER` si leurs défauts ne conviennent pas.
+   `RESEAU`, `CERTRESOLVER`, `ENTREE` si leurs défauts ne conviennent pas.
 3. *Deploy*. Puis `curl -s https://cloud.418.com/sante`.
 
 Mettre à jour = pousser, puis *Pull and redeploy* : `pull_policy: build`
@@ -83,8 +83,9 @@ en moins**. Chaque Revit qui démarre tire ce fichier.
 | variable | défaut | où |
 |---|---|---|
 | `DOMAINE` | — | Portainer (ou `.env`), le nom routé par Traefik |
-| `RESEAU` | `traefik` | `.env`, le réseau que Traefik écoute |
-| `CERTRESOLVER` | `letsencrypt` | `.env`, le résolveur déclaré chez Traefik |
+| `RESEAU` | `traefik` | Portainer (ou `.env`), le réseau que Traefik écoute |
+| `CERTRESOLVER` | `letsencrypt` | Portainer (ou `.env`), le résolveur déclaré chez Traefik |
+| `ENTREE` | `websecure` | Portainer (ou `.env`), le point d'entrée HTTPS de Traefik |
 | `PORT` | `8418` | image — dans le conteneur, pas sur l'hôte |
 | `CATALOGUE` | `/app/api.json` | image — chemin du fichier servi |
 | `NEWS` | `/app/news` | image — dossier des pages de nouveautés |
