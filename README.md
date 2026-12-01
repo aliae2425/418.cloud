@@ -111,7 +111,7 @@ Un seul middleware Traefik, et il se mesure : **7 184 octets → 1 054 en gzip,
 | variable | défaut | où |
 |---|---|---|
 | `DOMAINE` | — | Portainer (ou `.env`), le nom routé par Traefik |
-| `RESEAU` | `traefik` | Portainer (ou `.env`), le réseau que Traefik écoute |
+| `RESEAU` | `proxy` | Portainer (ou `.env`), le réseau que Traefik écoute |
 | `CERTRESOLVER` | `letsencrypt` | Portainer (ou `.env`), le résolveur déclaré chez Traefik |
 | `ENTREE` | `websecure` | Portainer (ou `.env`), le point d'entrée HTTPS de Traefik |
 | `CATALOGUE` | `/srv/data/catalogue.json` | image — chemin du catalogue servi |

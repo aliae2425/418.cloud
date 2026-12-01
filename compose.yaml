@@ -29,7 +29,7 @@ services:
 
     labels:
       - "traefik.enable=true"
-      - "traefik.docker.network=${RESEAU:-traefik}"
+      - "traefik.docker.network=${RESEAU:-proxy}"
 
       - "traefik.http.routers.418cloud.rule=Host(`${DOMAINE:?DOMAINE manquant}`)"
       - "traefik.http.routers.418cloud.entrypoints=${ENTREE:-websecure}"
@@ -54,5 +54,5 @@ networks:
     # Le réseau que Traefik écoute déjà. Il n'est pas créé ici : s'il
     # manque, le déploiement échoue tout de suite plutôt que de monter un
     # conteneur que rien ne joindra.
-    name: ${RESEAU:-traefik}
+    name: ${RESEAU:-proxy}
     external: true
