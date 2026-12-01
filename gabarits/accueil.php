@@ -23,8 +23,6 @@
     <nav class="liens">
       <span>Dans le navigateur :</span>
       <a href="/" target="_blank" rel="noopener">418.cloud ↗</a>
-      <a href="/docs" target="_blank" rel="noopener">Documentation ↗</a>
-      <a href="/news/" target="_blank" rel="noopener">Toutes les nouveautés ↗</a>
     </nav>
   </div>
 </section>
