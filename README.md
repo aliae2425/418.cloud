@@ -87,7 +87,7 @@ Derrière **Traefik**, qui termine le TLS et route sur le nom, déployé par
 
 1. *Stacks → Add stack → Repository* : l'URL du dépôt, la branche,
    *Compose path* `compose.yaml`.
-2. *Environment variables* : `DOMAINE` (obligatoire, ex. `cloud.418.com`),
+2. *Environment variables* : `DOMAINE` (obligatoire, ex. `cloud.418.archi`),
    `RESEAU`, `CERTRESOLVER`, `ENTREE` si leurs défauts ne conviennent pas.
 3. *Deploy*. Puis `curl -s https://<domaine>/api/sante`.
 
