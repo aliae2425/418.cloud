@@ -1,6 +1,8 @@
-__pycache__/
-*.pyc
-.venv/
-
 # Décrit CE serveur, pas le projet.
 .env
+
+# Composer : ne sert qu'à générer la doc.
+vendor/
+
+# Généré par outils/docs.php (au build de l'image, ou à la main en local).
+contenu/docs.html

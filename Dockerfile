@@ -1,28 +1,42 @@
-FROM python:3.13-slim
+# --- 1. La doc : le README de l'extension, rendu en HTML une fois pour toutes.
+# Seul cet étage a besoin de Composer et d'une bibliothèque Markdown ; l'image
+# finale n'embarque que le HTML produit.
+FROM composer:2 AS docs
+WORKDIR /build
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-interaction --no-progress
+COPY outils/docs.php outils/
+# La doc de ce qui est LIVRÉ : la branche main de l'extension. ADD d'une URL
+# est revérifié à chaque build, donc « Pull and redeploy » suffit à la
+# rafraîchir.
+ARG DOCS_REF=main
+ADD https://raw.githubusercontent.com/aliae2425/418.extension/${DOCS_REF}/README.md README-extension.md
+RUN mkdir contenu && DOCS_REF=${DOCS_REF} php outils/docs.php README-extension.md contenu/docs.html
 
-# Pas de root. Si quelqu'un trouve un trou dans le service, autant qu'il ne
-# tombe pas sur un conteneur privilégié.
-RUN useradd --system --no-create-home --uid 10418 cloud
+# --- 2. Le service : nginx + php-fpm.
+FROM php:8.4-fpm-alpine
+RUN apk add --no-cache nginx
+COPY docker/nginx.conf /etc/nginx/nginx.conf
+COPY docker/fpm.conf /usr/local/etc/php-fpm.d/zzz-418.conf
 
 WORKDIR /srv
-COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+COPY public/ public/
+COPY src/ src/
+COPY gabarits/ gabarits/
+COPY contenu/news/ contenu/news/
+COPY data/catalogue.json data/
+COPY --from=docs /build/contenu/docs.html contenu/
 
-COPY app/ ./app/
-COPY site/ ./site/
-COPY data/catalogue.json ./data/
-USER cloud
-
-ENV PORT=8418 \
-    PYTHONUNBUFFERED=1
-
+# Pas de root : nginx écoute sur 8418 et écrit dans /tmp.
+USER www-data
 EXPOSE 8418
 
-# `/api/sante` relit le catalogue : un JSON cassé fait tomber le conteneur au
-# lieu de servir une liste vide en silence.
-HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-  CMD python -c "import urllib.request,os;urllib.request.urlopen('http://127.0.0.1:'+os.environ['PORT']+'/api/sante',timeout=2)"
+# `/api/sante` passe par nginx ET php-fpm, et relit le catalogue : si l'un
+# des trois tombe, le conteneur est déclaré malade.
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget -qO /dev/null http://127.0.0.1:8418/api/sante || exit 1
 
-# Derrière Traefik : --proxy-headers pour que les journaux voient le vrai
-# client et le vrai schéma, pas l'adresse du proxy.
-CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'"]
+# ponytail: deux processus sans superviseur ; si php-fpm meurt, nginx reste
+# et le healthcheck passe au rouge. Un superviseur (s6, supervisord) le jour
+# où il faudra redémarrer php-fpm sans redémarrer le conteneur.
+CMD ["sh", "-c", "php-fpm -D && exec nginx -e /dev/stderr -g 'daemon off;'"]

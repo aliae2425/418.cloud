@@ -1,0 +1,12 @@
+{
+    "name": "aliae2425/418.cloud",
+    "description": "Site et API de 418.extension",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "league/commonmark": "^2.10"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

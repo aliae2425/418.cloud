@@ -59,3 +59,38 @@ li { margin: 4px 0; }
 li strong { font-weight: 600; }
 a { color: var(--accent); }
 footer { color: var(--secondaire); font-size: 12px; margin: 4px 2px 8px; }
+code { font: 12.5px Consolas, "Cascadia Mono", monospace; }
+
+/* --- Pages du site (mise en page commune) -------------------------------- */
+.barre {
+  display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;
+  max-width: 960px; margin: 12px auto 16px; padding: 0 2px;
+}
+.barre a { text-decoration: none; color: var(--secondaire); }
+.barre a:hover { color: var(--accent); }
+.barre .marque { color: var(--texte); font-weight: 600; margin-right: auto; }
+.barre ~ .carte { max-width: 960px; margin-left: auto; margin-right: auto; }
+
+/* --- Documentation : le README de l'extension, sommaire à gauche ---------- */
+.doc {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px;
+  max-width: 1180px; margin: 0 auto 16px;
+}
+.doc .sommaire { position: sticky; top: 12px; align-self: start; }
+.doc .sommaire ul { list-style: none; padding: 0; }
+.doc .sommaire a { text-decoration: none; }
+.doc article h2 { font-size: 17px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--bordure); }
+.doc article h2:first-child { margin-top: 0; }
+.doc article h3 { font-size: 14px; margin: 18px 0 6px; }
+.doc article img { max-width: 100%; }
+.doc pre {
+  background: var(--fenetre); border: 1px solid var(--bordure); border-radius: 6px;
+  padding: 10px 12px; overflow-x: auto;
+}
+.doc table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+.doc th, .doc td { border: 1px solid var(--bordure); padding: 6px 10px; text-align: left; vertical-align: top; }
+.doc th { background: var(--fenetre); font-weight: 600; }
+@media (max-width: 760px) {
+  .doc { grid-template-columns: 1fr; }
+  .doc .sommaire { position: static; }
+}

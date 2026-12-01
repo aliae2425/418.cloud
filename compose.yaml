@@ -5,7 +5,7 @@
 services:
   catalogue:
     build: .
-    image: 418cloud/catalogue:latest
+    image: 418cloud/site:latest
     # Reconstruit à chaque « Pull and redeploy » : sans ça, Portainer
     # réutilise l'image déjà construite et le nouveau commit ne sert à rien.
     pull_policy: build
@@ -21,7 +21,7 @@ services:
       ORIGINE: "*"          # catalogue public : il ne dit rien qu'on cache
       DUREE: "900"
 
-    # AUCUN volume. `data/` et `site/` sont cuits dans l'image : Portainer
+    # AUCUN volume. `data/`, `contenu/` et la doc sont cuits dans l'image : Portainer
     # clone le dépôt dans SON conteneur, un montage relatif `./api.json`
     # pointerait vers un chemin que l'hôte n'a pas — Docker y créerait un
     # dossier vide et le service répondrait 503. Mettre à jour = commit,

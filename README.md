@@ -1,12 +1,15 @@
 # 418.cloud
 
-Le service de **418.extension** : un site et une API, en FastAPI, dans un
-conteneur.
+Le service de **418.extension** : un site et une API, en PHP derrière nginx,
+dans un conteneur.
 
+- **le site** (`/`, `/docs`, `/news/...`) — l'accueil, la documentation de
+  l'extension, et les pages de nouveautés que sa modale affiche ;
 - **l'API** (`/api/...`) — le catalogue des fournisseurs et des modèles que
-  l'extension sait employer, et la liste des nouveautés ;
-- **le site** (`/`, `/news/...`) — l'accueil et les pages de nouveautés que la
-  modale de l'extension affiche.
+  l'extension sait employer, et la liste des nouveautés.
+
+Au repos : un nginx et un maître php-fpm, quelques dizaines de Mo à eux deux.
+Les processus PHP ne naissent qu'avec les requêtes.
 
 ## Pourquoi pas models.dev directement
 
@@ -29,35 +32,37 @@ ce qu'on gère, on en retire ce qu'on ne gère pas.
 ## Ce qu'il y a
 
 ```
-app/            le serveur (FastAPI)
-├── main.py       assemble : API, site, /assets, adresses de compatibilité
-├── api.py        /api/catalogue · /api/news · /api/sante
-├── site.py       / · /news/<version>
-├── reponses.py   ETag + cache, communs à l'API et au site
-└── config.py     réglages lus dans l'environnement
-site/           ce que voit un navigateur
-├── index.html    l'accueil
-├── news/         une page par version (vX.Y.Z.html) + modele.html, la page type
-└── assets/       418.css (la DA de l'extension) · theme.js
+public/           la racine web : nginx sert /assets/ lui-même, tout le reste
+├── index.php       passe par ce point d'entrée unique (le routeur)
+└── assets/         418.css (la DA de l'extension) · theme.js
+src/
+├── http.php        CORS, ETag/304, cache, erreurs — communs à l'API et au site
+├── api.php         /api/catalogue · /api/news · /api/sante
+└── pages.php       / · /docs · /news/<version>
+gabarits/         page.php (mise en page commune) · accueil.php · docs.php
+contenu/news/     une page par version (vX.Y.Z.html) + modele.html, la page type
 data/
 ├── catalogue.json  servi par /api/catalogue. **Généré — ne pas l'éditer**
 └── maison.json     ce que models.dev ignore. Tenu à la main, et assumé
-outils/generer.py   fabrique catalogue.json — miroir filtré de models.dev + maison.json
-tests/              les routes, de bout en bout
+outils/
+├── generer.py      fabrique catalogue.json — miroir filtré de models.dev + maison.json
+└── docs.php        rend le README de l'extension en HTML (contenu/docs.html)
+docker/           nginx.conf · fpm.conf
+tests/routes.php  les routes, de bout en bout
 ```
 
-Deux dépendances, épinglées dans `requirements.txt` : `fastapi` et
-`uvicorn`. Le reste est de la bibliothèque standard.
+Aucune dépendance à l'exécution. Composer ne sert qu'à **générer la doc**, au
+build de l'image : l'image finale n'embarque que le HTML produit.
 
 ## Travailler en local
 
 ```bash
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8418   # http://localhost:8418
-python -m unittest discover tests           # demande aussi : pip install httpx
+composer install && php outils/docs.php          # la doc (facultatif)
+php -S localhost:8418 -t public public/index.php # http://localhost:8418
+php tests/routes.php                             # les routes, de bout en bout
 ```
 
-La documentation interactive de l'API est sur `/api/docs`.
+Le serveur intégré de PHP remplace nginx en local ; le routeur est le même.
 
 ## Mettre à jour le catalogue
 
@@ -109,13 +114,11 @@ Un seul middleware Traefik, et il se mesure : **7 184 octets → 1 054 en gzip,
 | `RESEAU` | `traefik` | Portainer (ou `.env`), le réseau que Traefik écoute |
 | `CERTRESOLVER` | `letsencrypt` | Portainer (ou `.env`), le résolveur déclaré chez Traefik |
 | `ENTREE` | `websecure` | Portainer (ou `.env`), le point d'entrée HTTPS de Traefik |
-| `PORT` | `8418` | image — dans le conteneur, pas sur l'hôte |
 | `CATALOGUE` | `/srv/data/catalogue.json` | image — chemin du catalogue servi |
-| `SITE` | `/srv/site` | image — dossier du site |
 | `ORIGINE` | `*` | compose — `Access-Control-Allow-Origin` |
 | `DUREE` | `900` | compose — `max-age`, en secondes |
 
-`data/` et `site/` sont **cuits dans l'image**, aucun volume : Portainer
+`data/`, `contenu/` et la doc sont **cuits dans l'image**, aucun volume : Portainer
 clone le dépôt dans son propre conteneur, un montage relatif pointerait vers
 un chemin que l'hôte n'a pas. Docker y créerait un dossier vide, et le
 service répondrait 503.
@@ -124,13 +127,13 @@ service répondrait 503.
 
 ```
 GET /api/catalogue    le catalogue      200 · 304 si l'ETag n'a pas bougé · 503 s'il est cassé
-GET /api/news         [{version, url}] des versions qui ont leur page
+GET /api/news         [{version, url}] des versions qui ont leur page, la plus récente d'abord
 GET /api/sante        pour les healthchecks (Docker et Traefik)
-GET /api/docs         la documentation interactive (OpenAPI)
 
 GET /                 l'accueil
-GET /news/<version>   site/news/<version>.html, ou la page type s'il n'y en a pas
-GET /assets/...       site/assets/
+GET /docs             la documentation de 418.extension
+GET /news/<version>   contenu/news/<version>.html, ou la page type s'il n'y en a pas
+GET /assets/...       public/assets/, servi par nginx
 
 GET /api.json         alias de /api/catalogue — des postes déployés l'ont en dur
 GET /sante            alias de /api/sante
@@ -148,7 +151,16 @@ conteneur au lieu de servir du vide en silence.
 L'`ETag` est **exposé** par CORS (`Access-Control-Expose-Headers`). Sans ça
 le navigateur le cache au script, et le `304` ne sert plus à rien.
 
----
+## La documentation
+
+`/docs` affiche le README de 418.extension, **branche `main`** : la doc de ce
+qui est livré. Il est récupéré et rendu au build de l'image, donc un *Pull
+and redeploy* suffit à la rafraîchir. Les liens relatifs du README (LICENSE,
+icônes…) sont réécrits vers GitHub. Un README qui contient des marqueurs de
+conflit git fait échouer le build plutôt que de publier une doc cassée.
+
+Une autre branche : argument de build `DOCS_REF` (`docker compose build
+--build-arg DOCS_REF=Developpement`).
 
 ## Le format
 
@@ -203,9 +215,9 @@ La modale « Nouveautés » de 418.extension ouvre `/news/v<version>`. Pour
 publier celles d'une version :
 
 ```bash
-cp site/news/modele.html site/news/v2.14.0.html   # remplir, puis commit + Pull and redeploy
+cp contenu/news/modele.html contenu/news/v2.14.0.html   # remplir, puis commit + Pull and redeploy
 ```
 
 La page apparaît d'elle-même dans `/api/news` et sur l'accueil. Tant qu'une
 version n'a pas sa page, c'est la page type qui s'affiche. Le nom est filtré
-(`[A-Za-z0-9_.-]`, sans `/`) : rien ne sort de `site/news/`.
+(`[A-Za-z0-9_.-]`, sans `/`) : rien ne sort de `contenu/news/`.
