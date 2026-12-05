@@ -58,12 +58,14 @@ verifier('news : liste JSON', is_array(json_decode(requete('/api/news')[2], true
 [$s, $h, $c] = requete('/');
 verifier('accueil HTML', $s === 200 && str_contains($h['content-type'], 'text/html') && str_contains($c, '418.cloud'));
 verifier('accueil : héros seul', str_contains($c, 'class="hero"') && !str_contains($c, 'id="fonctions"'));
-verifier('accueil : ?version → ses nouveautés', str_contains(requete('/?version=2.13.0')[2], 'href="/news/v2.13.0"'));
-verifier('accueil : version douteuse ignorée', !str_contains(requete('/?version=%22%3E%3Cx')[2], '<x'));
 verifier('fond servi', requete('/assets/fond.jpg')[0] === 200);
-[$s, , $c] = requete('/docs');
-verifier('docs 200', $s === 200 && str_contains($c, 'Documentation'));
+verifier('/docs supprimée', requete('/docs')[0] === 404);
+[$s, , $c] = requete('/wiki');
+verifier('wiki : sommaire + installation', $s === 200 && str_contains($c, 'wiki-nav') && str_contains($c, 'id="installation"'));
+$c = requete('/wiki?revit=1')[2];
+verifier('wiki Revit : sans installation', str_contains($c, 'class="wiki revit"') && !str_contains($c, 'id="installation"') && str_contains($c, 'id="export"'));
 verifier('version inconnue → page type', str_contains(requete('/news/v9.9.9?theme=sombre')[2], 'Page type'));
+verifier('news : mise en page du wiki', str_contains(requete('/news')[2], 'wiki-mise') && str_contains(requete('/news?revit=1')[2], 'class="wiki revit"'));
 verifier('/news seul → page type', str_contains(requete('/news')[2], 'Page type'));
 foreach (['/news/..%2Fsrc%2Fhttp', '/news/../src/http.php', '/../src/http.php', '/src/http.php'] as $chemin) {
     verifier("rien ne sort : $chemin", !str_contains(requete($chemin)[2], 'function reglage'));

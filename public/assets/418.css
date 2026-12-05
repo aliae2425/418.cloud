@@ -63,12 +63,15 @@ code { font: 12.5px Consolas, "Cascadia Mono", monospace; }
 
 /* --- Pages du site (mise en page commune) -------------------------------- */
 .barre {
-  display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;
-  max-width: 960px; margin: 12px auto 16px; padding: 0 2px;
+  position: sticky; top: 0; z-index: 2; margin: 0 -16px 20px;
+  background: var(--carte); border-bottom: 1px solid var(--bordure);
 }
-.barre a { text-decoration: none; color: var(--secondaire); }
+.barre nav { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+.barre a { padding: 14px 12px; text-decoration: none; color: var(--secondaire); border-bottom: 2px solid transparent; }
 .barre a:hover { color: var(--accent); }
-.barre .marque { color: var(--texte); font-weight: 600; margin-right: auto; }
+.barre a[aria-current] { color: var(--texte); border-bottom-color: var(--accent); }
+.barre .marque { color: var(--texte); font-weight: 600; margin-right: auto; padding-left: 0; }
+@media (max-width: 760px) { .barre { position: static; } }
 .barre ~ .carte { max-width: 960px; margin-left: auto; margin-right: auto; }
 
 /* --- Documentation : le README de l'extension, sommaire à gauche ---------- */
@@ -175,3 +178,60 @@ a.verre:hover { background: rgba(58, 64, 76, .85); border-color: rgba(255, 255, 
   .hero-titre, .hero-texte { grid-column: auto; grid-row: auto; }
   .hero-titre h1 { font-size: 64px; }
 }
+
+/* --- Wiki : sommaire à gauche, contenu au centre --- */
+.wiki-mise {
+  display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px;
+  max-width: 1280px; margin: 0 auto 32px;
+}
+.wiki-gauche {
+  position: sticky; top: 12px; align-self: start;
+  max-height: calc(100vh - 24px); overflow-y: auto;
+}
+.wiki-recherche {
+  width: 100%; padding: 8px 14px; font: inherit; color: inherit;
+  background: transparent; border: 1px solid var(--secondaire); border-radius: 999px;
+}
+.wiki-titre-nav { font-weight: 600; margin: 20px 0 8px; }
+.wiki-nav { display: grid; gap: 2px; }
+.wiki-nav a {
+  display: block; padding: 6px 10px; border-radius: 6px; text-decoration: none; color: var(--secondaire);
+}
+.wiki-nav a::before { content: "#"; margin-right: 8px; opacity: .6; }
+.wiki-nav a:hover { color: var(--accent); }
+.wiki-nav a.actif { background: color-mix(in srgb, var(--texte) 14%, transparent); color: var(--texte); }
+.wiki-nav a[hidden] { display: none; }
+.wiki-contenu h1 { font-size: 34px; line-height: 1.2; margin: 0 0 16px; }
+.wiki-info {
+  border: 2px solid var(--accent); border-radius: 6px; padding: 12px 16px; margin: 0 0 28px;
+}
+.wiki-contenu section { scroll-margin-top: 12px; margin-bottom: 32px; }
+.wiki h2 { font-size: 24px; margin: 0 0 10px; }
+.wiki h3 { font-size: 16px; margin: 18px 0 4px; }
+.wiki p { margin: 10px 0; }
+.wiki pre {
+  position: relative; background: var(--carte); border: 1px solid var(--bordure); border-radius: 6px;
+  padding: 14px 16px; overflow-x: auto;
+}
+.wiki .copier {
+  position: absolute; top: 6px; right: 6px; font: inherit; font-size: 12px; cursor: pointer;
+  color: var(--secondaire); background: var(--fenetre); border: 1px solid var(--bordure); border-radius: 4px;
+}
+.wiki table { border-collapse: collapse; width: 100%; margin: 8px 0; display: block; overflow-x: auto; }
+.wiki th, .wiki td { border: 1px solid var(--bordure); padding: 6px 10px; text-align: left; vertical-align: top; }
+.wiki th { background: var(--carte); font-weight: 600; }
+
+/* Étroit (téléphone) et Revit (?revit, volet étroit) : une colonne, sommaire
+   en bandeau défilant collé en haut . */
+.revit .barre { display: none; }
+.revit { padding: 0 10px; font-size: 13px; }
+@media (max-width: 760px) { .wiki-mise { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+.revit .wiki-mise { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (max-width: 760px) { .wiki-gauche { position: sticky; top: 0; z-index: 1; max-height: none; padding: 8px 0; background: var(--fenetre); overflow: visible; } .wiki-nav { display: flex; gap: 6px; overflow-x: auto; } .wiki-nav a { white-space: nowrap; border: 1px solid var(--bordure); border-radius: 999px; } .wiki-nav a::before, .wiki-recherche, .wiki-gauche .wiki-titre-nav { display: none; } }
+.revit .wiki-gauche { position: sticky; top: 0; z-index: 1; max-height: none; padding: 8px 0; background: var(--fenetre); overflow: visible; }
+.revit .wiki-nav { display: flex; gap: 6px; overflow-x: auto; }
+.revit .wiki-nav a { white-space: nowrap; border: 1px solid var(--bordure); border-radius: 999px; }
+.revit .wiki-nav a::before, .revit .wiki-recherche, .revit .wiki-gauche .wiki-titre-nav { display: none; }
+.revit .wiki-contenu h1 { font-size: 22px; }
+.revit .wiki h2 { font-size: 17px; }
+.revit .wiki-contenu section { scroll-margin-top: 52px; margin-bottom: 20px; }

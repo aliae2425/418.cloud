@@ -3,8 +3,8 @@
 Le service de **418.extension** : un site et une API, en PHP derrière nginx,
 dans un conteneur.
 
-- **le site** (`/`, `/docs`, `/news/...`) — l'accueil, la documentation de
-  l'extension, et les pages de nouveautés que sa modale affiche ;
+- **le site** (`/`, `/wiki`, `/news/...`) — l'accueil, le wiki des fonctionnalités
+  et les nouveautés ;
 - **l'API** (`/api/...`) — le catalogue des fournisseurs et des modèles que
   l'extension sait employer, et la liste des nouveautés.
 
@@ -38,26 +38,23 @@ public/           la racine web : nginx sert /assets/ lui-même, tout le reste
 src/
 ├── http.php        CORS, ETag/304, cache, erreurs — communs à l'API et au site
 ├── api.php         /api/catalogue · /api/news · /api/sante
-└── pages.php       / · /docs · /news/<version>
-gabarits/         page.php (mise en page commune) · accueil.php · docs.php
-contenu/news/     une page par version (vX.Y.Z.html) + modele.html, la page type
+└── pages.php       / · /wiki · /news/<version>
+gabarits/         page.php (mise en page commune) · accueil.php · wiki.php · news.php
+contenu/news/     un fragment HTML par version (vX.Y.Z.html) + modele.html, la page type
 data/
 ├── catalogue.json  servi par /api/catalogue. **Généré — ne pas l'éditer**
 └── maison.json     ce que models.dev ignore. Tenu à la main, et assumé
 outils/
-├── generer.py      fabrique catalogue.json — miroir filtré de models.dev + maison.json
-└── docs.php        rend le README de l'extension en HTML (contenu/docs.html)
+└── generer.py      fabrique catalogue.json — miroir filtré de models.dev + maison.json
 docker/           nginx.conf · fpm.conf
 tests/routes.php  les routes, de bout en bout
 ```
 
-Aucune dépendance à l'exécution. Composer ne sert qu'à **générer la doc**, au
-build de l'image : l'image finale n'embarque que le HTML produit.
+Aucune dépendance, ni à l'exécution ni au build.
 
 ## Travailler en local
 
 ```bash
-composer install && php outils/docs.php          # la doc (facultatif)
 php -S localhost:8418 -t public public/index.php # http://localhost:8418
 php tests/routes.php                             # les routes, de bout en bout
 ```
@@ -131,7 +128,7 @@ GET /api/news         [{version, url}] des versions qui ont leur page, la plus r
 GET /api/sante        pour les healthchecks (Docker et Traefik)
 
 GET /                 l'accueil
-GET /docs             la documentation de 418.extension
+GET /wiki             les fonctionnalités en détail ; ?revit pour la modale de l'extension
 GET /news/<version>   contenu/news/<version>.html, ou la page type s'il n'y en a pas
 GET /assets/...       public/assets/, servi par nginx
 
@@ -150,17 +147,6 @@ conteneur au lieu de servir du vide en silence.
 
 L'`ETag` est **exposé** par CORS (`Access-Control-Expose-Headers`). Sans ça
 le navigateur le cache au script, et le `304` ne sert plus à rien.
-
-## La documentation
-
-`/docs` affiche le README de 418.extension, **branche `main`** : la doc de ce
-qui est livré. Il est récupéré et rendu au build de l'image, donc un *Pull
-and redeploy* suffit à la rafraîchir. Les liens relatifs du README (LICENSE,
-icônes…) sont réécrits vers GitHub. Un README qui contient des marqueurs de
-conflit git fait échouer le build plutôt que de publier une doc cassée.
-
-Une autre branche : argument de build `DOCS_REF` (`docker compose build
---build-arg DOCS_REF=Developpement`).
 
 ## Le format
 
@@ -211,13 +197,14 @@ l'authentification. Pas avant que quelqu'un en ait besoin.
 
 ## Les nouveautés
 
-La modale « Nouveautés » de 418.extension ouvre `/news/v<version>`. Pour
-publier celles d'une version :
+`/news` : les versions à gauche, la page de la version à droite, comme le
+wiki. La modale de 418.extension ouvre `/news/v<version>?revit=1` (version
+étroite, sans la barre du site). Pour publier celles d'une version :
 
 ```bash
-cp contenu/news/modele.html contenu/news/v2.14.0.html   # remplir, puis commit + Pull and redeploy
+cp contenu/news/modele.html contenu/news/v2.14.0.html   # fragment HTML à remplir, puis commit + Pull and redeploy
 ```
 
-La page apparaît d'elle-même dans `/api/news` et sur l'accueil. Tant qu'une
+La page apparaît d'elle-même dans `/api/news` et dans le sommaire. `/news` seul affiche la plus récente. Tant qu'une
 version n'a pas sa page, c'est la page type qui s'affiche. Le nom est filtré
 (`[A-Za-z0-9_.-]`, sans `/`) : rien ne sort de `contenu/news/`.
