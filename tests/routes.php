@@ -71,6 +71,7 @@ foreach (['/news/..%2Fsrc%2Fhttp', '/news/../src/http.php', '/../src/http.php', 
     verifier("rien ne sort : $chemin", !str_contains(requete($chemin)[2], 'function reglage'));
 }
 verifier('assets servis', requete('/assets/418.css')[0] === 200);
+verifier('css : wiki, news et accueil présents', ($css = requete('/assets/418.css')[2]) && str_contains($css, '.wiki-mise') && str_contains($css, '.hero-pied') && str_contains($css, '.revit'));
 verifier('inconnu → 404', requete('/nimporte')[0] === 404);
 
 echo $echecs ? "\n$echecs échec(s)\n" : "\ntout passe\n";
