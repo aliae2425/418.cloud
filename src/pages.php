@@ -24,7 +24,8 @@ function rendre(string $nom, string $titre, array $vars = []): never
 
 function page_accueil(): never
 {
-    rendre('accueil', '418', ['classe' => 'accueil']);
+    $grille = isset($_GET['grille']);
+    rendre('accueil', '418', ['grille' => $grille, 'classe' => 'accueil' . ($grille ? ' grille' : '')]);
 }
 
 /** `?revit` : la modale de l'extension. Une colonne, sommaire en bandeau. */
