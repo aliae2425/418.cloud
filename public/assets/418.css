@@ -177,10 +177,14 @@ html:has(body.accueil) { background: #232631; }
 /* Basse : la modale « À propos » de l'extension (760 × 440, dont 44 de barre
    de titre, soit 396 de vue). Titre dès la ligne 1, tailles réduites. */
 @media (max-height: 480px) {
-  .hero-titre { grid-row: 1 / 4; }
-  .hero-titre h1 { font-size: 64px; }
-  .tagline { font-size: 18px; margin: 12px 0 16px; text-wrap: balance; }
-  .cta a { min-width: 150px; padding: 10px 16px; font-size: 14px; }
+  /* Aligné à gauche sur la marge des liens du pied : plus de vide à gauche,
+     un espace franc avant la théière. */
+  .hero-titre { grid-column: 1 / span 4; grid-row: 2 / 4; align-self: center; }
+  /* Tient dans les lignes 2 à 4 (~174 px à 396 de haut). */
+  .hero-titre h1 { font-size: 48px; }
+  .auteur { font-size: 13px; margin-top: 4px; }
+  .tagline { font-size: 15px; margin: 8px 0 10px; text-wrap: balance; }
+  .cta a { min-width: 130px; padding: 8px 14px; font-size: 13px; }
 }
 
 /* Étroit : une colonne, la théière derrière, voilée pour rester lisible. */
