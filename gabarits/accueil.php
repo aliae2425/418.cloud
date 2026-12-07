@@ -1,28 +1,24 @@
 <section class="hero">
   <div class="hero-titre">
     <h1>418</h1>
+    <p class="auteur">by Noam Carmi</p>
     <p class="tagline">Ce qu'un architecte refait dix fois par semaine, en un clic.</p>
-    <p class="auteur">par Aliae</p>
-  </div>
-
-  <div class="hero-texte">
-    <div class="hero-cartes">
-      <a class="verre" href="/docs">
-        <span class="etiquette">Documentation</span>
-        <strong>Installer et utiliser 418.extension</strong>
-        <span>Les outils, l'export, le nommage, les réglages.</span>
-      </a>
-      <a class="verre" href="<?= e($news) ?>">
-        <span class="etiquette">Dernier patch note</span>
-        <strong><?= $derniere ? 'Nouveautés de la ' . e($derniere) : 'Nouveautés' ?></strong>
-        <span>Ce qui a changé dans la dernière version.</span>
-      </a>
+    <div class="cta">
+      <a class="cta-principal" href="/wiki">Documentation</a>
+      <a class="cta-secondaire" href="/news/">Patch notes</a>
     </div>
-
-    <!-- target=_blank : dans Revit, l'extension ouvre ces liens dans le navigateur. -->
-    <nav class="liens">
-      <span>Dans le navigateur :</span>
-      <a href="/" target="_blank" rel="noopener">418.cloud ↗</a>
-    </nav>
   </div>
+
+  <!-- target=_blank : dans Revit, l'extension ouvre ces liens dans le navigateur. -->
+  <footer class="hero-pied">
+    <a href="https://github.com/aliae2425/418.extension" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="/" target="_blank" rel="noopener">Ouvrir dans le navigateur ↗</a>
+  </footer>
+
+  <?php if ($grille): ?>
+    <!-- /?grille : les 32 cellules du blocage, numérotées colonne·ligne. -->
+    <div class="cellules" aria-hidden="true">
+      <?php for ($l = 1; $l <= 4; $l++) for ($c = 1; $c <= 6; $c++): ?><span><?= "{$c}·{$l}" ?></span><?php endfor ?>
+    </div>
+  <?php endif ?>
 </section>

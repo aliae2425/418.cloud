@@ -1,58 +1,33 @@
-<!doctype html>
 <!--
-  Page type des nouveautés. Servie pour toute version qui n'a pas encore sa
-  propre page : copier ce fichier en `site/news/v<version>.html` et le remplir.
-
-  Calquée sur la DA de 418.extension (Colors.xaml / ColorsDark.xaml /
-  Styles.xaml) : la page s'affiche DANS la modale, sur son fond, et c'est elle
-  qui dessine les cartes (CardStyle : rayon 8, bordure 1, ombre légère).
-
-  Style et thème : /assets/418.css et /assets/theme.js, partagés avec le
-  reste du site. Aucune ressource externe.
+  Page type des nouveautés : servie pour toute version qui n'a pas encore sa
+  propre page. Copier ce fichier en `v<version>.html` et le remplir.
+  C'est un fragment : /news/<version> l'insère dans la mise en page du site
+  (sommaire des versions à gauche), sans <html> ni <head>.
 -->
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>418 · Nouveautés</title>
-  <script src="/assets/theme.js"></script>
-  <link rel="stylesheet" href="/assets/418.css">
-</head>
-<body>
-  <section class="carte">
-    <div class="entete">
-      <span class="version">vX.Y.Z</span>
-      <h1>Titre de la version</h1>
-    </div>
-    <p class="date">Date de sortie</p>
-    <p class="resume">Une phrase qui résume ce que la version change pour un architecte.</p>
-  </section>
+<h1>Page type</h1>
+<p class="wiki-info">Une phrase qui résume ce que la version change pour un architecte.</p>
 
-  <section class="carte">
-    <h2>Nouveau</h2>
-    <ul>
-      <li><strong>Outil</strong> — ce qu'il permet, en une ligne.</li>
-      <li><strong>Outil</strong> — ce qu'il permet, en une ligne.</li>
-    </ul>
-  </section>
+<section>
+  <h2>Nouveau</h2>
+  <ul>
+    <li><strong>Outil</strong> — ce qu'il permet, en une ligne.</li>
+    <li><strong>Outil</strong> — ce qu'il permet, en une ligne.</li>
+  </ul>
+</section>
 
-  <section class="carte">
-    <h2>Amélioré</h2>
-    <ul>
-      <li><strong>Outil</strong> — ce qui change à l'usage.</li>
-    </ul>
-  </section>
+<section>
+  <h2>Amélioré</h2>
+  <ul>
+    <li><strong>Outil</strong> — ce qui change à l'usage.</li>
+  </ul>
+</section>
 
-  <section class="carte">
-    <h2>Corrigé</h2>
-    <ul>
-      <li>Le défaut corrigé, tel que l'utilisateur le voyait.</li>
-    </ul>
-  </section>
+<section>
+  <h2>Corrigé</h2>
+  <ul>
+    <li>Le défaut corrigé, tel que l'utilisateur le voyait.</li>
+  </ul>
+</section>
 
-  <footer>
-    Historique complet :
-    <a href="https://github.com/aliae2425/418.extension/releases">les releases sur GitHub</a>.
-  </footer>
-</body>
-</html>
+<p>Historique complet :
+  <a href="https://github.com/aliae2425/418.extension/releases" target="_blank" rel="noopener">les releases sur GitHub</a>.</p>

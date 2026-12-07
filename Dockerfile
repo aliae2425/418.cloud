@@ -1,19 +1,4 @@
-# --- 1. La doc : le README de l'extension, rendu en HTML une fois pour toutes.
-# Seul cet étage a besoin de Composer et d'une bibliothèque Markdown ; l'image
-# finale n'embarque que le HTML produit.
-FROM composer:2 AS docs
-WORKDIR /build
-COPY composer.json composer.lock ./
-RUN composer install --no-dev --no-interaction --no-progress
-COPY outils/docs.php outils/
-# La doc de ce qui est LIVRÉ : la branche main de l'extension. ADD d'une URL
-# est revérifié à chaque build, donc « Pull and redeploy » suffit à la
-# rafraîchir.
-ARG DOCS_REF=main
-ADD https://raw.githubusercontent.com/aliae2425/418.extension/${DOCS_REF}/README.md README-extension.md
-RUN mkdir contenu && DOCS_REF=${DOCS_REF} php outils/docs.php README-extension.md contenu/docs.html
-
-# --- 2. Le service : nginx + php-fpm.
+# Le service : nginx + php-fpm.
 FROM php:8.4-fpm-alpine
 RUN apk add --no-cache nginx
 COPY docker/nginx.conf /etc/nginx/nginx.conf
@@ -25,7 +10,6 @@ COPY src/ src/
 COPY gabarits/ gabarits/
 COPY contenu/news/ contenu/news/
 COPY data/catalogue.json data/
-COPY --from=docs /build/contenu/docs.html contenu/
 
 # Pas de root : nginx écoute sur 8418 et écrit dans /tmp.
 USER www-data

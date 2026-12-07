@@ -34,7 +34,7 @@ $routes = [
     '/api/sante'     => 'api_sante',
     // Le site
     '/'              => 'page_accueil',
-    '/docs'          => 'page_docs',
+    '/wiki'          => 'page_wiki',
     // Adresses d'avant la réorganisation : des postes déployés les ont en
     // dur. Servies, pas redirigées — un client qui ne suit pas les
     // redirections, ou qui y perdrait son ETag, continue de marcher.

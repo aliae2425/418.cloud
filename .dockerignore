@@ -1,5 +1,3 @@
 .git
 .env
-vendor
-contenu/docs.html
 tests
