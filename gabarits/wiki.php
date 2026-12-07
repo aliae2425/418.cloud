@@ -13,13 +13,16 @@ que vous n'avez pas validé.</p>
 <table>
   <tr><th>Onglet</th><th>Bouton</th><th>Ce que ça fait</th></tr>
   <tr><td>Export</td><td><strong>Export</strong></td><td>PDF/DWG en lot, par jeu de feuilles ou feuille par feuille</td></tr>
-  <tr><td>Tools</td><td><strong>Dupliquer feuilles</strong></td><td>Duplique des feuilles avec leur contenu, en renommant à la volée</td></tr>
-  <tr><td>Tools</td><td><strong>Dupliquer vues</strong></td><td>Duplique des vues en N copies</td></tr>
-  <tr><td>Tools</td><td><strong>Renommer feuilles / vues</strong></td><td>Rechercher-remplacer, préfixe, suffixe</td></tr>
+  <tr><td>Duplicate</td><td><strong>Dupliquer jeu</strong></td><td>Duplique des jeux de feuilles : chaque copie forme un nouveau jeu, feuilles renommées en cascade</td></tr>
+  <tr><td>Duplicate</td><td><strong>Dupliquer feuilles</strong></td><td>Duplique des feuilles avec leur contenu, en renommant à la volée</td></tr>
+  <tr><td>Duplicate</td><td><strong>Dupliquer vues</strong></td><td>Duplique des vues en N copies (avec/sans détails, dépendantes)</td></tr>
+  <tr><td>Rename</td><td><strong>Renommer jeu</strong></td><td>Renomme des jeux de feuilles et, en cascade, leurs feuilles et les vues placées</td></tr>
+  <tr><td>Rename</td><td><strong>Renommer feuilles / vues</strong></td><td>Rechercher-remplacer, préfixe, suffixe</td></tr>
   <tr><td>Tools</td><td><strong>ImageCrop</strong></td><td>Découpe une image importée selon des zones de pochage</td></tr>
   <tr><td>Tools</td><td><strong>Importer SVG</strong></td><td>Importe un SVG dans la vue active</td></tr>
   <tr><td>Manage</td><td><strong>Matériaux</strong></td><td>Voir, éditer, remplacer, renommer</td></tr>
   <tr><td>Align</td><td><strong>8 boutons</strong></td><td>Aligner, centrer, répartir</td></tr>
+  <tr><td>418</td><td><strong>À propos</strong></td><td>Version, nouveautés, documentation</td></tr>
 </table>
 H],
   'export' => ['Export', <<<'H'
@@ -28,6 +31,9 @@ H],
 paramètre. Mappez une fois, dans <strong>Paramètres → Mappage des paramètres</strong>,
 trois paramètres Oui/Non : <strong>Export</strong> (le jeu part-il ?),
 <strong>Carnet</strong> (relié en un seul PDF ?) et <strong>DWG</strong>.</p>
+<p>Le crayon d'un jeu ouvre son ordre d'impression : un interrupteur par feuille
+retire une feuille de toutes les sorties du jeu (PDF, carnet, DWG). L'exclusion est
+mémorisée, le jeu modifié est bordé de jaune et se remet à zéro d'un clic.</p>
 <h3>Feuille par feuille — manuel</h3>
 <p>Toutes les feuilles, une case PDF et une case DWG par ligne. Recherche, filtres
 par jeu, sélection multiple. <strong>Combiné</strong> fusionne la sélection en un seul PDF.</p>
@@ -50,13 +56,21 @@ du texte libre et des jetons entre accolades.</p>
   <tr><td><code>{param:NOM}</code></td><td>un paramètre de la feuille</td></tr>
   <tr><td><code>{param_projet:NOM}</code></td><td>un paramètre des informations du projet</td></tr>
 </table>
-<p>Un jeton vide ou introuvable disparaît du nom. Les caractères interdits par
-Windows sont retirés.</p>
+<p>Tout jeton accepte un filtre après <code>|</code> : une expression régulière qui
+n'en garde qu'une partie (le premier groupe s'il y en a un, sinon la correspondance).</p>
+<pre>{numero|\d+}_{nom}              →  101_Plan RDC.pdf
+{numero|^[A-Z]+}_{titre}         →  A_Carnet DCE.pdf</pre>
+<p>Un jeton vide ou introuvable disparaît du nom, une expression invalide aussi.
+Les caractères interdits par Windows sont retirés.</p>
 H],
   'dupliquer' => ['Dupliquer et renommer', <<<'H'
 <p>Sélection → options → aperçu → validation. Vous choisissez ce qui suit la copie
 (vues, légendes, nomenclatures, détails), le mode de duplication et le renommage
-appliqué aux copies. Les renommages se relisent avant de s'appliquer.</p>
+appliqué aux copies ; le jeton <code>{i}</code> donne le rang de la copie. Les
+renommages se relisent avant de s'appliquer.</p>
+<p><strong>Jeux de feuilles.</strong> <em>Dupliquer jeu</em> crée un nouveau jeu par
+copie, avec ses feuilles. <em>Renommer jeu</em> renomme le jeu et, en cascade, le
+numéro et le nom de ses feuilles et le nom des vues qui y sont placées.</p>
 H],
   'images' => ['ImageCrop et SVG', <<<'H'
 <p><strong>ImageCrop.</strong> Dessinez des régions remplies par-dessus une image
@@ -74,6 +88,12 @@ H],
 <strong>éléments épinglés servent de référence</strong> : ils ne bougent pas. Si toute la
 sélection est épinglée, l'outil le dit et ne touche à rien. La répartition espace
 également les centres.</p>
+H],
+  'beta' => ['Outils en bêta', <<<'H'
+<p>Au dépôt mais pas finalisés : <strong>Audit</strong> (santé du modèle) et
+<strong>OpenArchi</strong> (chat ancré dans Revit). Ils n'apparaissent qu'avec
+<strong>pyRevit → Settings → « Load Beta Tools »</strong>, puis Reload. Ne comptez pas
+dessus en production.</p>
 H],
   'reglages' => ['Réglages', <<<'H'
 <p>Mappage, motifs de nommage, destination, setups : tout est mémorisé entre les
@@ -105,9 +125,13 @@ H]] + $sections;
 }
 ?>
 <div class="wiki-mise">
+  <!-- Icônes Lucide panel-left-close / panel-left-open (ISC). Fixe : voir 418.css. -->
+  <button class="wiki-bascule" type="button" data-menu aria-label="Masquer le menu" aria-expanded="true"><svg class="ic-fermer" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg><svg class="ic-ouvrir" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg></button>
   <aside class="wiki-gauche">
+    <div class="wiki-tete">
+      <span class="wiki-titre-nav">Sommaire</span>
+    </div>
     <input class="wiki-recherche" type="search" placeholder="Rechercher…" aria-label="Rechercher dans le wiki">
-    <p class="wiki-titre-nav">Sommaire</p>
     <nav class="wiki-nav" aria-label="Fonctionnalités">
       <?php foreach ($sections as $id => [$titre]): ?>
         <a href="#<?= e($id) ?>"><?= e($titre) ?></a>
