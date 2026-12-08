@@ -1,32 +1,16 @@
 /* DA de 418.extension (Colors.xaml / ColorsDark.xaml / Styles.xaml).
    Thème : data-theme="sombre|clair" posé par theme.js, sinon le système. */
 :root {
-  --fenetre: #F3F3F3;       /* WindowBackgroundBrush */
-  --carte: #FFFFFF;         /* CardBackgroundBrush */
-  --texte: #1A1A1A;         /* TextPrimaryBrush */
-  --secondaire: #5D5D5D;    /* TextSecondaryBrush */
-  --bordure: #E0E0E0;       /* ControlBorderBrush */
-  --accent: #0078D4;        /* AccentBrush */
-  --ombre: rgba(0, 0, 0, .05);   /* CardShadowOpacity */
+  color-scheme: light dark;  /* light-dark() : clair, sombre */
+  --fenetre: light-dark(#F3F3F3, #23272F);     /* WindowBackgroundBrush */
+  --carte: light-dark(#FFFFFF, #2C313A);       /* CardBackgroundBrush */
+  --texte: light-dark(#1A1A1A, #F3F3F3);       /* TextPrimaryBrush */
+  --secondaire: light-dark(#5D5D5D, #B0B0B0);  /* TextSecondaryBrush */
+  --bordure: light-dark(#E0E0E0, #444A57);     /* ControlBorderBrush */
+  --accent: #0078D4;                           /* AccentBrush */
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="clair"]) {
-    --fenetre: #23272F;
-    --carte: #2C313A;
-    --texte: #F3F3F3;
-    --secondaire: #B0B0B0;
-    --bordure: #444A57;
-    --ombre: rgba(0, 0, 0, .10);
-  }
-}
-:root[data-theme="sombre"] {
-  --fenetre: #23272F;
-  --carte: #2C313A;
-  --texte: #F3F3F3;
-  --secondaire: #B0B0B0;
-  --bordure: #444A57;
-  --ombre: rgba(0, 0, 0, .10);
-}
+:root[data-theme="clair"] { color-scheme: light; }
+:root[data-theme="sombre"] { color-scheme: dark; }
 * { box-sizing: border-box; }
 html { background: var(--fenetre); }
 /* Hauteur de la barre du site (mesurée par theme.js) ; 0 quand elle se cache. */
@@ -41,23 +25,7 @@ body {
   color: var(--texte);
   font: 14px/1.55 "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
 }
-.carte {
-  background: var(--carte);
-  border: 1px solid var(--bordure);
-  border-radius: 8px;
-  padding: 16px;
-  margin: 0 0 12px;
-  box-shadow: 0 2px 8px var(--ombre);
-}
-.entete { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.version {
-  background: var(--accent); color: #FFFFFF;
-  font-size: 11.5px; font-weight: 600;
-  padding: 2px 10px; border-radius: 999px;
-}
 h1 { font-size: 20px; font-weight: 600; margin: 0; }
-.date { color: var(--secondaire); font-size: 12.5px; margin: 6px 0 0; }
-.resume { margin: 12px 0 0; }
 h2 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
 ul { margin: 0; padding-left: 20px; }
 li { margin: 4px 0; }
@@ -77,31 +45,6 @@ code { font: 12.5px Consolas, "Cascadia Mono", monospace; }
 .barre a:hover { color: var(--accent); }
 .barre a[aria-current] { color: var(--texte); border-bottom-color: var(--accent); }
 .barre .marque { color: var(--texte); font-weight: 600; margin-right: auto; padding-left: 0; }
-.barre ~ .carte { max-width: 960px; margin-left: auto; margin-right: auto; }
-
-/* --- Documentation : le README de l'extension, sommaire à gauche ---------- */
-.doc {
-  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px;
-  max-width: 1180px; margin: 0 auto 16px;
-}
-.doc .sommaire { position: sticky; top: 12px; align-self: start; }
-.doc .sommaire ul { list-style: none; padding: 0; }
-.doc .sommaire a { text-decoration: none; }
-.doc article h2 { font-size: 17px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--bordure); }
-.doc article h2:first-child { margin-top: 0; }
-.doc article h3 { font-size: 14px; margin: 18px 0 6px; }
-.doc article img { max-width: 100%; }
-.doc pre {
-  background: var(--fenetre); border: 1px solid var(--bordure); border-radius: 6px;
-  padding: 10px 12px; overflow-x: auto;
-}
-.doc table { border-collapse: collapse; width: 100%; margin: 8px 0; }
-.doc th, .doc td { border: 1px solid var(--bordure); padding: 6px 10px; text-align: left; vertical-align: top; }
-.doc th { background: var(--fenetre); font-weight: 600; }
-@media (max-width: 760px) {
-  .doc { grid-template-columns: 1fr; }
-  .doc .sommaire { position: static; }
-}
 
 /* --- Accueil : une seule vue, la théière en fond, fondue dans le fond de la modale ------ */
 /* Toujours sombre : l'image l'est. #232631 = le fond de la fenêtre qui
@@ -118,14 +61,13 @@ body.accueil {
 html:has(body.accueil) { background: #232631; }
 .accueil .barre { display: none; }
 /* Grille de blocage : 6 colonnes × 4 lignes. La théière (image MIROIR) à droite,
-   le titre au-dessus d'elle, le texte à gauche. `/?grille` trace la grille. */
+   le titre au-dessus d'elle, le texte à gauche. */
 .hero {
   position: relative; isolation: isolate;
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr));
   gap: 0 24px;
   height: 100vh;
   padding: 32px max(32px, calc((100% - 1100px) / 2));
-  --marge: max(32px, calc((100% - 1100px) / 2));
 }
 /* Le fond est sur ::before, retourné d'un bloc (image ET fondus) : l'original
    a la théière à gauche, le texte à droite. Image à 80 % de la hauteur, calée
@@ -145,14 +87,6 @@ html:has(body.accueil) { background: #232631; }
 .hero-pied { grid-column: 1 / 7; grid-row: 4; align-self: end; display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 13px; }
 .hero-pied a { color: #6CB8FF; text-decoration: none; }
 .hero-pied a:hover { text-decoration: underline; }
-.cellules {
-  position: absolute; inset: 32px var(--marge); pointer-events: none;
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 0 24px;
-}
-.cellules span {
-  border: 1px solid rgba(108, 184, 255, .55); background: rgba(108, 184, 255, .06);
-  padding: 4px 8px; font: 12px Consolas, monospace; color: #6CB8FF;
-}
 /* Segoe UI Black : livrée avec Windows, donc présente partout où tourne Revit. */
 .hero-titre h1 {
   font: 900 96px/1 "Segoe UI Black", "Arial Black", sans-serif; letter-spacing: -2px;
@@ -236,11 +170,10 @@ html:has(body.accueil) { background: #232631; }
 .wiki-bascule .ic-ouvrir, .ferme .wiki-bascule .ic-fermer { display: none; }
 .ferme .wiki-bascule .ic-ouvrir { display: block; }
 .wiki-recherche {
-  width: 100%; padding: 8px 14px; font: inherit; color: inherit;
+  width: 100%; padding: 8px 14px; margin-bottom: 12px; font: inherit; color: inherit;
   background: transparent; border: 1px solid var(--secondaire); border-radius: 999px;
 }
 .wiki-titre-nav { font-weight: 600; }
-.wiki-recherche { margin-bottom: 12px; }
 .wiki-nav { display: grid; gap: 2px; }
 .wiki-nav a {
   display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 6px 10px; border-radius: 6px; text-decoration: none; color: var(--secondaire);

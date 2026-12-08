@@ -13,21 +13,15 @@ Le résultat est à NOUS : on y met ce qu'on gère, on en retire ce qu'on ne
 gère pas, et on ne dépend de personne pour ça.
 
     python outils/generer.py            # écrit data/catalogue.json
-    python outils/generer.py --verifier # dit ce qui changerait, n'écrit rien
+    git diff data/catalogue.json        # ce qui a changé
 
 Aucune dépendance : urllib et json, c'est tout.
 """
-from __future__ import unicode_literals
-import io
 import json
 import os
 import sys
 import time
-
-try:
-    from urllib.request import Request, urlopen
-except ImportError:                        # Python 2
-    from urllib2 import Request, urlopen
+from urllib.request import Request, urlopen
 
 SOURCE = 'https://models.dev/api.json'
 
@@ -66,9 +60,9 @@ ECARTE = ('audio', 'realtime', 'transcribe', 'tts', 'image', 'embedding',
           'moderation', 'search', 'codex')
 
 
-def tirer(url=SOURCE):
-    requete = Request(url, headers={'User-Agent': AGENT})
-    return json.loads(urlopen(requete, timeout=30).read().decode('utf-8'))
+def tirer():
+    requete = Request(SOURCE, headers={'User-Agent': AGENT})
+    return json.load(urlopen(requete, timeout=30))
 
 
 def convertir(brut):
@@ -120,10 +114,8 @@ def depuis_models_dev(amont):
 
 def maison():
     """Ce que models.dev ne décrit pas. Tenu à la main, et assumé."""
-    if not os.path.exists(MAISON):
-        return {}
-    with io.open(MAISON, encoding='utf-8') as ouvert:
-        return json.loads(ouvert.read())
+    with open(MAISON, encoding='utf-8') as ouvert:
+        return json.load(ouvert)
 
 
 def fabriquer():
@@ -154,11 +146,11 @@ def fabriquer():
     }
 
 
-def ecrire(charge, chemin=SORTIE):
+def ecrire(charge):
     # ensure_ascii=False : les noms de modèles portent des accents, et un
     # JSON échappé est illisible en revue.
     brut = json.dumps(charge, ensure_ascii=False, indent=2, sort_keys=True)
-    with io.open(chemin, 'w', encoding='utf-8') as ouvert:
+    with open(SORTIE, 'w', encoding='utf-8') as ouvert:
         ouvert.write(brut + '\n')
     return len(brut.encode('utf-8'))
 
@@ -168,10 +160,6 @@ def main():
     compte = sum(len(v.get('modeles') or {})
                  for f in charge['fournisseurs'].values()
                  for v in (f.get('connexions') or {}).values())
-    if '--verifier' in sys.argv:
-        print('{0} fournisseurs, {1} modèles — rien écrit'.format(
-            len(charge['fournisseurs']), compte))
-        return 0
     taille = ecrire(charge)
     print('catalogue.json : {0} fournisseurs, {1} modèles, {2:.1f} ko'.format(
         len(charge['fournisseurs']), compte, taille / 1024.0))

@@ -30,7 +30,7 @@ function requete(string $chemin, array $entetes = [], string $methode = 'GET'): 
     return [$statut, $h, (string) $corps];
 }
 
-for ($i = 0; $i < 50 && requete('/api/sante')[0] !== 200; $i++) {
+for ($i = 0; $i < 50 && requete('/api.json')[0] !== 200; $i++) {
     usleep(100_000);
 }
 
@@ -42,24 +42,18 @@ function verifier(string $nom, bool $ok): void
     $echecs += $ok ? 0 : 1;
 }
 
-[$s, $h, $c] = requete('/api/catalogue');
+[$s, $h, $c] = requete('/api.json');
 verifier('catalogue 200 + JSON', $s === 200 && isset(json_decode($c, true)['fournisseurs']));
-verifier('alias /api.json identique', requete('/api.json')[2] === $c);
-verifier('ETag → 304 sans corps', requete('/api/catalogue', ['If-None-Match: ' . $h['etag']])[0] === 304);
-verifier('ETag affaibli → 304', requete('/api/catalogue', ['If-None-Match: W/' . $h['etag']])[0] === 304);
+verifier('ETag → 304 sans corps', requete('/api.json', ['If-None-Match: ' . $h['etag']])[0] === 304);
+verifier('ETag affaibli → 304', requete('/api.json', ['If-None-Match: W/' . $h['etag']])[0] === 304);
 verifier('CORS expose l\'ETag', ($h['access-control-allow-origin'] ?? '') === '*'
     && stripos($h['access-control-expose-headers'] ?? '', 'etag') !== false);
-verifier('préflight 204', requete('/api/catalogue', [], 'OPTIONS')[0] === 204);
-verifier('POST refusé', requete('/api/catalogue', [], 'POST')[0] === 405);
-
-verifier('santé + alias', requete('/api/sante')[2] === '{"ok":true}' && requete('/sante')[0] === 200);
-verifier('news : liste JSON', is_array(json_decode(requete('/api/news')[2], true)));
+verifier('POST refusé', requete('/api.json', [], 'POST')[0] === 405);
 
 [$s, $h, $c] = requete('/');
 verifier('accueil HTML', $s === 200 && str_contains($h['content-type'], 'text/html') && str_contains($c, '418.cloud'));
-verifier('accueil : héros seul', str_contains($c, 'class="hero"') && !str_contains($c, 'id="fonctions"'));
+verifier('accueil : héros', str_contains($c, 'class="hero"'));
 verifier('fond servi', requete('/assets/fond.jpg')[0] === 200);
-verifier('/docs supprimée', requete('/docs')[0] === 404);
 [$s, , $c] = requete('/wiki');
 verifier('wiki : sommaire + installation', $s === 200 && str_contains($c, 'wiki-nav') && str_contains($c, 'id="installation"'));
 $c = requete('/wiki?revit=1')[2];
@@ -68,7 +62,7 @@ verifier('version inconnue → page type', str_contains(requete('/news/v9.9.9?th
 verifier('news : mise en page du wiki', str_contains(requete('/news')[2], 'wiki-mise') && str_contains(requete('/news?revit=1')[2], 'class="wiki revit"'));
 verifier('/news seul → page type', str_contains(requete('/news')[2], 'Page type'));
 foreach (['/news/..%2Fsrc%2Fhttp', '/news/../src/http.php', '/../src/http.php', '/src/http.php'] as $chemin) {
-    verifier("rien ne sort : $chemin", !str_contains(requete($chemin)[2], 'function reglage'));
+    verifier("rien ne sort : $chemin", !str_contains(requete($chemin)[2], 'function avec_cache'));
 }
 verifier('assets servis', requete('/assets/418.css')[0] === 200);
 verifier('css : wiki, news et accueil présents', ($css = requete('/assets/418.css')[2]) && str_contains($css, '.wiki-mise') && str_contains($css, '.hero-pied') && str_contains($css, '.revit'));

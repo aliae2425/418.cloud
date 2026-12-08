@@ -17,10 +17,6 @@ services:
     networks:
       - traefik
 
-    environment:
-      ORIGINE: "*"          # catalogue public : il ne dit rien qu'on cache
-      DUREE: "900"
-
     # AUCUN volume. `data/`, `contenu/` et la doc sont cuits dans l'image : Portainer
     # clone le dépôt dans SON conteneur, un montage relatif `./api.json`
     # pointerait vers un chemin que l'hôte n'a pas — Docker y créerait un
@@ -46,7 +42,7 @@ services:
 
       # Le `healthcheck` du Dockerfile suffit à Docker. Celui-ci dit à
       # Traefik de ne pas router vers un conteneur qui relit un JSON cassé.
-      - "traefik.http.services.418cloud.loadbalancer.healthcheck.path=/api/sante"
+      - "traefik.http.services.418cloud.loadbalancer.healthcheck.path=/api.json"
       - "traefik.http.services.418cloud.loadbalancer.healthcheck.interval=30s"
 
 networks:

@@ -6,13 +6,6 @@ declare(strict_types=1);
 
 const RACINE = __DIR__ . '/..';
 
-/** Réglage lu dans l'environnement (php-fpm le transmet : clear_env = no). */
-function reglage(string $cle, string $defaut): string
-{
-    $valeur = getenv($cle);
-    return $valeur === false || $valeur === '' ? $defaut : $valeur;
-}
-
 /**
  * Le volet de l'extension tourne sur une origine locale servie par WebView2 ;
  * sans CORS, le navigateur refuse de lire la réponse. L'ETag doit être
@@ -20,18 +13,8 @@ function reglage(string $cle, string $defaut): string
  */
 function cors(): void
 {
-    header('Access-Control-Allow-Origin: ' . reglage('ORIGINE', '*'));
+    header('Access-Control-Allow-Origin: *'); // catalogue public : il ne dit rien qu'on cache
     header('Access-Control-Expose-Headers: ETag');
-}
-
-function preflight(): never
-{
-    http_response_code(204);
-    cors();
-    header('Access-Control-Allow-Methods: GET, HEAD');
-    header('Access-Control-Allow-Headers: If-None-Match');
-    header('Access-Control-Max-Age: 86400');
-    exit;
 }
 
 /**
@@ -44,7 +27,7 @@ function avec_cache(string $corps, string $type): never
     $etag = '"' . substr(hash('sha256', $corps), 0, 16) . '"';
     cors();
     header('ETag: ' . $etag);
-    header('Cache-Control: public, max-age=' . (int) reglage('DUREE', '900'));
+    header('Cache-Control: public, max-age=900');
     // Un proxy qui compresse peut affaiblir l'ETag (W/"…") : même empreinte.
     $recu = preg_replace('#^W/#', '', $_SERVER['HTTP_IF_NONE_MATCH'] ?? '');
     if ($recu === $etag) {

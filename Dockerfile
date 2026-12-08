@@ -15,10 +15,10 @@ COPY data/catalogue.json data/
 USER www-data
 EXPOSE 8418
 
-# `/api/sante` passe par nginx ET php-fpm, et relit le catalogue : si l'un
+# `/api.json` passe par nginx ET php-fpm, et relit le catalogue : si l'un
 # des trois tombe, le conteneur est déclaré malade.
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget -qO /dev/null http://127.0.0.1:8418/api/sante || exit 1
+  CMD wget -qO /dev/null http://127.0.0.1:8418/api.json || exit 1
 
 # ponytail: deux processus sans superviseur ; si php-fpm meurt, nginx reste
 # et le healthcheck passe au rouge. Un superviseur (s6, supervisord) le jour

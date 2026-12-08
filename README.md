@@ -5,8 +5,8 @@ dans un conteneur.
 
 - **le site** (`/`, `/wiki`, `/news/...`) — l'accueil, le wiki des fonctionnalités
   et les nouveautés ;
-- **l'API** (`/api/...`) — le catalogue des fournisseurs et des modèles que
-  l'extension sait employer, et la liste des nouveautés.
+- **l'API** (`/api.json`) — le catalogue des fournisseurs et des modèles que
+  l'extension sait employer.
 
 Au repos : un nginx et un maître php-fpm, quelques dizaines de Mo à eux deux.
 Les processus PHP ne naissent qu'avec les requêtes.
@@ -37,12 +37,12 @@ public/           la racine web : nginx sert /assets/ lui-même, tout le reste
 └── assets/         418.css (la DA de l'extension) · theme.js
 src/
 ├── http.php        CORS, ETag/304, cache, erreurs — communs à l'API et au site
-├── api.php         /api/catalogue · /api/news · /api/sante
+├── api.php         /api.json
 └── pages.php       / · /wiki · /news/<version>
 gabarits/         page.php (mise en page commune) · accueil.php · wiki.php · news.php
 contenu/news/     un fragment HTML par version (vX.Y.Z.html) + modele.html, la page type
 data/
-├── catalogue.json  servi par /api/catalogue. **Généré — ne pas l'éditer**
+├── catalogue.json  servi par /api.json. **Généré — ne pas l'éditer**
 └── maison.json     ce que models.dev ignore. Tenu à la main, et assumé
 outils/
 └── generer.py      fabrique catalogue.json — miroir filtré de models.dev + maison.json
@@ -64,9 +64,8 @@ Le serveur intégré de PHP remplace nginx en local ; le routeur est le même.
 ## Mettre à jour le catalogue
 
 ```bash
-python outils/generer.py --verifier   # dit ce qui changerait, n'écrit rien
 python outils/generer.py              # écrit data/catalogue.json
-git diff data/catalogue.json          # relire AVANT de pousser
+git diff data/catalogue.json          # ce qui change : relire AVANT de pousser
 ```
 
 Ajouter un fournisseur : une entrée dans `SERVIS` (`outils/generer.py`) s'il
@@ -86,7 +85,7 @@ Derrière **Traefik**, qui termine le TLS et route sur le nom, déployé par
    *Compose path* `compose.yaml`.
 2. *Environment variables* : `DOMAINE` (obligatoire, ex. `cloud.418.archi`),
    `RESEAU`, `CERTRESOLVER`, `ENTREE` si leurs défauts ne conviennent pas.
-3. *Deploy*. Puis `curl -s https://<domaine>/api/sante`.
+3. *Deploy*. Puis `curl -s https://<domaine>/api.json`.
 
 Mettre à jour = pousser, puis *Pull and redeploy* : `pull_policy: build`
 reconstruit l'image à chaque fois.
@@ -94,16 +93,8 @@ reconstruit l'image à chaque fois.
 Sans Portainer, la même chose à la main : `cp .env.exemple .env`, remplir,
 `docker compose up -d --build`.
 
-**Aucun port n'est publié sur l'hôte.** Traefik joint le conteneur par le
-réseau partagé ; publier un port ouvrirait une seconde porte, en clair, qui
-contournerait le TLS et les middlewares.
-
-Le réseau est déclaré `external` : s'il manque, `up` échoue tout de suite
-plutôt que de monter un conteneur que rien ne joindra. `docker network ls`
-dira son nom — `traefik` chez beaucoup, `proxy` chez d'autres.
-
-Un seul middleware Traefik, et il se mesure : **7 184 octets → 1 054 en gzip,
-85 % en moins** sur le catalogue. Chaque Revit qui démarre le tire.
+Les choix de `compose.yaml` (aucun port publié, aucun volume, réseau
+`external`, compression) sont commentés dans le fichier.
 
 | variable | défaut | où |
 |---|---|---|
@@ -111,34 +102,18 @@ Un seul middleware Traefik, et il se mesure : **7 184 octets → 1 054 en gzip,
 | `RESEAU` | `proxy` | Portainer (ou `.env`), le réseau que Traefik écoute |
 | `CERTRESOLVER` | `letsencrypt` | Portainer (ou `.env`), le résolveur déclaré chez Traefik |
 | `ENTREE` | `websecure` | Portainer (ou `.env`), le point d'entrée HTTPS de Traefik |
-| `CATALOGUE` | `/srv/data/catalogue.json` | image — chemin du catalogue servi |
-| `ORIGINE` | `*` | compose — `Access-Control-Allow-Origin` |
-| `DUREE` | `900` | compose — `max-age`, en secondes |
-
-`data/`, `contenu/` et la doc sont **cuits dans l'image**, aucun volume : Portainer
-clone le dépôt dans son propre conteneur, un montage relatif pointerait vers
-un chemin que l'hôte n'a pas. Docker y créerait un dossier vide, et le
-service répondrait 503.
 
 ## Les routes
 
 ```
-GET /api/catalogue    le catalogue      200 · 304 si l'ETag n'a pas bougé · 503 s'il est cassé
-GET /api/news         [{version, url}] des versions qui ont leur page, la plus récente d'abord
-GET /api/sante        pour les healthchecks (Docker et Traefik)
+GET /api.json         le catalogue      200 · 304 si l'ETag n'a pas bougé · 503 s'il est cassé
+                      sert aussi aux healthchecks (Docker et Traefik)
 
 GET /                 l'accueil
 GET /wiki             les fonctionnalités en détail ; ?revit pour la modale de l'extension
 GET /news/<version>   contenu/news/<version>.html, ou la page type s'il n'y en a pas
 GET /assets/...       public/assets/, servi par nginx
-
-GET /api.json         alias de /api/catalogue — des postes déployés l'ont en dur
-GET /sante            alias de /api/sante
 ```
-
-Les alias sont **servis**, pas redirigés : un client qui ne suit pas les
-redirections, ou qui y perdrait son ETag, continue de marcher. Les retirer le
-jour où plus aucune version de l'extension ne les appelle.
 
 `503` sur un catalogue illisible est délibéré : un service qui répond `200`
 avec une liste vide est pire qu'un service qui dit franchement qu'il n'a
@@ -150,40 +125,10 @@ le navigateur le cache au script, et le `304` ne sert plus à rien.
 
 ## Le format
 
-```jsonc
-{
-  "version": 1,
-  "genere": "2026-10-09T13:06:26Z",
-  "source": "https://models.dev/api.json",
-  "fournisseurs": {
-    "openai": {
-      "nom": "OpenAI",
-      "connexion": "cle",            // 'cle' | 'abonnement'
-      "env": ["OPENAI_API_KEY"],
-      "doc": "https://platform.openai.com/docs",
-      "modeles": {
-        "gpt-5.6": {
-          "nom": "GPT-5.6",
-          "outils": true,            // sans ça, inutile dans ce volet
-          "pieces": true,            // images ou PDF en entrée
-          "raisonnement": true,
-          "limite": { "contexte": 1050000, "sortie": 128000 },
-          "cout": { "entree": 4, "sortie": 20, "cache": 0.4 },
-          "sorti": "2026-02-11",
-          "defaut": true             // facultatif : le choisi par défaut
-        }
-      }
-    }
-  }
-}
-```
-
-Les coûts sont en **dollars par million de jetons**, comme chez models.dev.
-Sur l'abonnement ils valent zéro : le forfait est payé, afficher un prix au
-jeton serait faux.
-
-`version` existe pour que le client refuse un format qu'il ne sait pas lire
-plutôt que d'en tirer n'importe quoi.
+Voir [`data/catalogue.json`](data/catalogue.json) et `fabriquer()` dans
+`outils/generer.py`. Les coûts sont en **dollars par million de jetons**, comme
+chez models.dev ; `version` existe pour que le client refuse un format qu'il ne
+sait pas lire plutôt que d'en tirer n'importe quoi.
 
 ## Ce que ce service ne fait PAS
 
@@ -205,6 +150,6 @@ wiki. La modale de 418.extension ouvre `/news/v<version>?revit=1` (version
 cp contenu/news/modele.html contenu/news/v2.14.0.html   # fragment HTML à remplir, puis commit + Pull and redeploy
 ```
 
-La page apparaît d'elle-même dans `/api/news` et dans le sommaire. `/news` seul affiche la plus récente. Tant qu'une
+La page apparaît d'elle-même dans le sommaire. `/news` seul affiche la plus récente. Tant qu'une
 version n'a pas sa page, c'est la page type qui s'affiche. Le nom est filtré
 (`[A-Za-z0-9_.-]`, sans `/`) : rien ne sort de `contenu/news/`.

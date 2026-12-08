@@ -10,10 +10,15 @@ declare(strict_types=1);
 
 const HTML = 'text/html; charset=utf-8';
 
-/** Rend `gabarits/<nom>.php` dans la mise en page commune. */
-function rendre(string $nom, string $titre, array $vars = []): never
+/**
+ * Rend `gabarits/<nom>.php` dans la mise en page commune. `?revit` : la
+ * modale de l'extension (classe `revit` sur le body, rendu étroit).
+ */
+function rendre(string $nom, string $titre, string $classe, array $vars = []): never
 {
     extract($vars);
+    $revit = isset($_GET['revit']);
+    $classe .= $revit ? ' revit' : '';
     ob_start();
     require RACINE . "/gabarits/$nom.php";
     $contenu = ob_get_clean();
@@ -24,15 +29,12 @@ function rendre(string $nom, string $titre, array $vars = []): never
 
 function page_accueil(): never
 {
-    $grille = isset($_GET['grille']);
-    rendre('accueil', '418', ['grille' => $grille, 'classe' => 'accueil' . ($grille ? ' grille' : '')]);
+    rendre('accueil', '418', 'accueil');
 }
 
-/** `?revit` : la modale de l'extension. Une colonne, sommaire en bandeau. */
 function page_wiki(): never
 {
-    $revit = isset($_GET['revit']);
-    rendre('wiki', '418 · Wiki', ['revit' => $revit, 'classe' => 'wiki' . ($revit ? ' revit' : '')]);
+    rendre('wiki', '418 · Wiki', 'wiki');
 }
 
 /**
@@ -49,12 +51,9 @@ function page_news(string $version): never
         $courante = $versions[0] ?? '';
     }
     $fichier = RACINE . '/contenu/news/' . ($courante ?: 'modele') . '.html';
-    $revit = isset($_GET['revit']);
-    rendre('news', '418 · Nouveautés', [
+    rendre('news', '418 · Nouveautés', 'wiki', [
         'versions' => $versions,
         'courante' => $courante,
         'contenu_news' => (string) file_get_contents($fichier),
-        'revit' => $revit,
-        'classe' => 'wiki' . ($revit ? ' revit' : ''),
     ]);
 }

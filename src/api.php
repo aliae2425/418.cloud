@@ -1,10 +1,8 @@
 <?php
 /*
- * L'API, sous /api : ce que l'extension lit.
+ * L'API : ce que l'extension lit.
  *
- *     GET /api/catalogue   fournisseurs et modèles
- *     GET /api/news        les versions qui ont une page de nouveautés
- *     GET /api/sante       pour les healthchecks
+ *     GET /api.json   fournisseurs et modèles ; sert aussi aux healthchecks
  */
 declare(strict_types=1);
 
@@ -15,7 +13,7 @@ declare(strict_types=1);
  */
 function lire_catalogue(): string
 {
-    $fichier = reglage('CATALOGUE', RACINE . '/data/catalogue.json');
+    $fichier = RACINE . '/data/catalogue.json';
     $brut = @file_get_contents($fichier);
     if ($brut === false) {
         throw new RuntimeException("introuvable : $fichier");
@@ -35,6 +33,10 @@ function versions_news(): array
     return $versions;
 }
 
+/**
+ * Relit le catalogue à chaque appel : un JSON cassé fait tomber le conteneur
+ * (Docker) et sortir de la rotation (Traefik) au lieu de servir du vide.
+ */
 function api_catalogue(): never
 {
     try {
@@ -43,24 +45,4 @@ function api_catalogue(): never
         erreur(503, 'catalogue illisible : ' . $e->getMessage());
     }
     avec_cache($brut, 'application/json; charset=utf-8');
-}
-
-function api_news(): never
-{
-    json(array_map(
-        fn (string $v) => ['version' => $v, 'url' => "/news/$v"],
-        versions_news()
-    ));
-}
-
-function api_sante(): never
-{
-    // Relit le catalogue : un JSON cassé fait tomber le conteneur (Docker)
-    // et sortir de la rotation (Traefik) au lieu de servir du vide.
-    try {
-        lire_catalogue();
-    } catch (Throwable $e) {
-        erreur(503, 'catalogue illisible : ' . $e->getMessage());
-    }
-    json(['ok' => true]);
 }
