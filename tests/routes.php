@@ -85,6 +85,35 @@ verifier('santé 200', requete("$site/sante")[0] === 200);
 verifier('santé 503 sans catalogue', requete('http://127.0.0.1:8496/sante')[0] === 503);
 verifier('inconnu → 404', requete("$site/nimporte")[0] === 404);
 
+// Étape 2 : l'API de contenu, d'abord sur une base vide.
+[$s, $h, $c] = requete("$site/api/wiki?format=1");
+verifier('base vide : wiki 404 en JSON', $s === 404 && isset(json_decode($c, true)['erreur']));
+verifier('base vide : aucune version', json_decode(requete("$site/api/news?format=1")[2], true) === ['format' => 1, 'versions' => []]);
+
+(new PDO('sqlite:'.$base))->exec(file_get_contents("$racine/tests/donnees.sql"));
+
+[$s, $h, $c] = requete("$site/api/wiki");
+verifier('format absent → 400', $s === 400 && isset(json_decode($c, true)['erreur']));
+verifier('format 2 → 400', requete("$site/api/wiki?format=2")[0] === 400);
+[$s, $h, $c] = requete("$site/api/wiki?format=1");
+$wiki = json_decode($c, true);
+verifier('wiki 200, format 1', $s === 200 && $wiki['format'] === 1 && $wiki['cle'] === 'wiki');
+verifier('wiki : sans la section web seulement', array_column($wiki['sections'], 'ancre') === ['export']);
+$html = $wiki['sections'][0]['html'];
+verifier('image en URL absolue', str_contains($html, 'src="http://127.0.0.1:8495/medias/x.png"'));
+verifier('lien interne absolu', str_contains($html, 'href="http://127.0.0.1:8495/wiki#nommage"'));
+verifier('ancre relative', str_contains($html, 'href="#export"'));
+verifier('bloc code échappé', str_contains($html, '&lt;script&gt;') && !str_contains($html, '<script>'));
+verifier('bloc inconnu ignoré', substr_count($html, '<p>') === 2);
+verifier('API : CORS et ETag', ($h['access-control-allow-origin'] ?? '') === '*' && isset($h['etag']));
+verifier('API : ETag → 304', requete("$site/api/wiki?format=1", ['If-None-Match: '.$h['etag']])[0] === 304);
+verifier('API : revalidation à chaque requête', str_contains($h['cache-control'] ?? '', 'no-cache'));
+verifier('versions triées, sans brouillon', json_decode(requete("$site/api/news?format=1")[2], true)['versions'] === ['v2.10.0', 'v2.9.0']);
+verifier('note 200', json_decode(requete("$site/api/news/v2.10.0?format=1")[2], true)['titre'] === 'Nouveautés v2.10.0');
+verifier('note brouillon → 404', requete("$site/api/news/v2.11.0?format=1")[0] === 404);
+verifier('note inconnue → 404', requete("$site/api/news/v9.9.9?format=1")[0] === 404);
+verifier('le wiki n\'est pas une note', requete("$site/api/news/wiki?format=1")[0] === 404);
+
 echo $echecs ? "\n$echecs échec(s)\n" : "\ntout passe\n";
 @unlink($base);
 exit($echecs ? 1 : 0);
