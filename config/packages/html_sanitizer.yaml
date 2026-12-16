@@ -1,0 +1,33 @@
+framework:
+    html_sanitizer:
+        sanitizers:
+            # Le HTML d'un bloc texte, filtré à l'enregistrement : il s'affiche
+            # ensuite tel quel sur le site, dans l'API et dans Revit.
+            contenu:
+                allow_elements:
+                    p: []
+                    h3: []
+                    h4: []
+                    ul: []
+                    ol: []
+                    li: []
+                    strong: []
+                    em: []
+                    code: []
+                    br: []
+                    blockquote: []
+                    table: []
+                    thead: []
+                    tbody: []
+                    tr: []
+                    th: ['colspan', 'rowspan']
+                    td: ['colspan', 'rowspan']
+                    a: ['href']
+                    img: ['src', 'alt', 'width', 'height']
+                # Liens : https, mailto, #ancre et chemins du site (/wiki#export).
+                allowed_link_schemes: ['https', 'mailto']
+                allow_relative_links: true
+                # Images : seulement celles envoyées depuis l'admin (/medias/…).
+                allow_relative_medias: true
+                with_attribute_sanitizers:
+                    - App\Security\SrcMedias

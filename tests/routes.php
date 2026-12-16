@@ -133,6 +133,18 @@ verifier('CSS servie', requete("$site/assets/418.css")[0] === 200);
 [$s, $h] = requete("$site/nimporte/ou");
 verifier('inconnu → 404 HTML', $s === 404 && str_contains($h['content-type'] ?? '', 'text/html'));
 
+// Étape 4 : l'administration, vue de l'extérieur (le reste : tests/noyau.php).
+[$s, $h] = requete("$site/admin");
+verifier('admin → connexion', in_array($s, [301, 302], true) && str_ends_with($h['location'] ?? '', '/login'));
+verifier('admin : privé, sans CORS', str_contains($h['cache-control'] ?? '', 'no-store') && !isset($h['access-control-allow-origin']));
+[$s, $h, $c] = requete("$site/login");
+verifier('connexion : formulaire', $s === 200 && str_contains($c, 'name="_password"'));
+verifier('connexion : privé, sans CORS', str_contains($h['cache-control'] ?? '', 'private') && str_contains($h['cache-control'] ?? '', 'no-store') && !isset($h['access-control-allow-origin']));
+[$s, $h] = requete("$site/admin/medias", [], 'POST');
+verifier("envoi d'image sans session → connexion", in_array($s, [301, 302], true) && str_ends_with($h['location'] ?? '', '/login'));
+verifier('code TOTP sans mot de passe → refusé', requete("$site/2fa")[0] !== 200);
+verifier('TinyMCE servi', requete("$site/assets/vendor/tinymce/tinymce.min.js")[0] === 200);
+
 echo $echecs ? "\n$echecs échec(s)\n" : "\ntout passe\n";
 @unlink($base);
 exit($echecs ? 1 : 0);

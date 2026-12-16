@@ -31,6 +31,10 @@ services:
       # Traefik est sur le réseau partagé : on fait confiance aux adresses
       # privées pour X-Forwarded-*.
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-private_ranges}
+      # L'administrateur. Dans Portainer, doubler les $ du hash ($$2y$$13$$…).
+      ADMIN_NOM: ${ADMIN_NOM:?ADMIN_NOM manquant}
+      ADMIN_HASH: ${ADMIN_HASH:?ADMIN_HASH manquant}
+      ADMIN_TOTP: ${ADMIN_TOTP:?ADMIN_TOTP manquant}
 
     labels:
       - "traefik.enable=true"

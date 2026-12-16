@@ -1,0 +1,6 @@
+{% extends '@!EasyAdmin/layout.html.twig' %}
+{# Jeton CSRF lu par admin.js pour l'envoi d'images depuis TinyMCE. #}
+{% block head_metas %}
+  {{ parent() }}
+  <meta name="csrf-medias" content="{{ csrf_token('medias') }}">
+{% endblock %}

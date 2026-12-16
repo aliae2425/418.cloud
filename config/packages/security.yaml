@@ -1,0 +1,54 @@
+security:
+    password_hashers:
+        App\Security\Admin: 'auto'
+
+    providers:
+        # Un seul administrateur, décrit par les variables ADMIN_* de la pile.
+        admin:
+            id: App\Security\AdminFournisseur
+
+    firewalls:
+        dev:
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|bundles|medias)/)
+            security: false
+        main:
+            # Seulement l'admin : ailleurs, aucune session, donc les réponses
+            # publiques gardent leur cache (le catalogue, 15 min).
+            pattern: ^/(admin|login|2fa|logout)
+            lazy: true
+            provider: admin
+            form_login:
+                login_path: connexion
+                check_path: connexion
+                default_target_path: /admin
+                enable_csrf: true
+            # Le mot de passe : 5 essais par 15 minutes (par nom + IP, et par IP).
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+            # Puis le code TOTP, limité lui aussi : voir App\Security\EchecTotp.
+            two_factor:
+                auth_form_path: 2fa_login
+                check_path: 2fa_login_check
+                failure_handler: App\Security\EchecTotp
+                default_target_path: /admin
+                enable_csrf: true
+            logout:
+                path: /logout
+                target: /
+                enable_csrf: true
+
+    # Seule la première règle qui correspond s'applique.
+    access_control:
+        - { path: ^/logout, roles: PUBLIC_ACCESS }
+        - { path: ^/2fa, roles: IS_AUTHENTICATED_2FA_IN_PROGRESS }
+        - { path: ^/admin, roles: ROLE_ADMIN }
+
+when@test:
+    security:
+        password_hashers:
+            App\Security\Admin:
+                algorithm: auto
+                cost: 4
+                time_cost: 3
+                memory_cost: 10

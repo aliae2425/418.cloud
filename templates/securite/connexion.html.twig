@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+{% block titre %}418 · Connexion{% endblock %}
+{% block contenu %}
+<main class="wiki-contenu connexion">
+  <h1>Connexion</h1>
+  {% for message in app.flashes('erreur') %}<p class="erreur">{{ message }}</p>{% endfor %}
+  {% if erreur %}<p class="erreur">{{ erreur.messageKey|trans(erreur.messageData, 'security') }}</p>{% endif %}
+  <form method="post" action="{{ path('connexion') }}">
+    <p><label for="nom">Nom</label><br>
+      <input id="nom" type="text" name="_username" value="{{ dernier_nom }}" autocomplete="username" required autofocus></p>
+    <p><label for="mdp">Mot de passe</label><br>
+      <input id="mdp" type="password" name="_password" autocomplete="current-password" required></p>
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+    <p><button class="cta-principal" type="submit">Se connecter</button></p>
+  </form>
+</main>
+{% endblock %}

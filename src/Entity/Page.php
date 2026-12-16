@@ -7,6 +7,8 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 /**
  * Le wiki (une seule page, `cle = wiki`) ou une patch note (`cle = v2.16.0`).
@@ -26,6 +28,7 @@ class Page
     private TypePage $type = TypePage::News;
 
     #[ORM\Column(length: 64, unique: true)]
+    #[Assert\Regex('/^'.self::REGEX_VERSION.'$/', message: 'Version invalide (ex. : v2.16.0).')]
     private string $cle = '';
 
     #[ORM\Column(length: 255)]
@@ -56,6 +59,15 @@ class Page
     public function toucher(): void
     {
         $this->majLe = new \DateTimeImmutable();
+    }
+
+    /** `/news/wiki` ne doit pas exister : une note ne prend pas la clé du wiki. */
+    #[Assert\Callback]
+    public function verifierCle(ExecutionContextInterface $contexte): void
+    {
+        if ($this->type === TypePage::News && $this->cle === 'wiki') {
+            $contexte->buildViolation('« wiki » est réservé au wiki.')->atPath('cle')->addViolation();
+        }
     }
 
     public function getId(): ?int { return $this->id; }

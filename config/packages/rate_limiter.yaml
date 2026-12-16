@@ -1,0 +1,8 @@
+framework:
+    rate_limiter:
+        # Codes TOTP faux, par adresse IP. Au 5ᵉ, déconnexion et 15 minutes
+        # de blocage (App\Security\EchecTotp, App\EventListener\BlocageTotp).
+        totp:
+            policy: fixed_window
+            limit: 5
+            interval: '15 minutes'
