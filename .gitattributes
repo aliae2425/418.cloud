@@ -1,0 +1,3 @@
+# Scripts exécutés dans le conteneur Linux : jamais de CRLF.
+*.sh text eol=lf
+bin/console text eol=lf

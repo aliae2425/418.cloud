@@ -1,7 +1,8 @@
 # Déployé par Portainer : Stacks → Add stack → Repository, ce dépôt,
-# « Compose path » = compose.yaml. Les variables (DOMAINE, RESEAU,
-# CERTRESOLVER, ENTREE) se saisissent dans « Environment variables » de la stack :
-# Portainer ne lit pas de `.env`, il n'est pas dans le dépôt.
+# « Compose path » = compose.yaml. Les variables (DOMAINE, APP_SECRET, RESEAU,
+# CERTRESOLVER, ENTREE…) se saisissent dans « Environment variables » de la
+# stack. En manuel : `docker compose --env-file .env.pile up -d --build`
+# (`.env`, lui, appartient à Symfony).
 services:
   catalogue:
     build: .
@@ -17,11 +18,19 @@ services:
     networks:
       - traefik
 
-    # AUCUN volume. `data/`, `contenu/` et la doc sont cuits dans l'image : Portainer
-    # clone le dépôt dans SON conteneur, un montage relatif `./api.json`
-    # pointerait vers un chemin que l'hôte n'a pas — Docker y créerait un
-    # dossier vide et le service répondrait 503. Mettre à jour = commit,
-    # puis « Pull and redeploy ».
+    # UN volume nommé, pour la base et les images de l'admin. Pas de montage
+    # relatif : Portainer clone le dépôt dans SON conteneur, un chemin comme
+    # `./donnees` pointerait vers un dossier que l'hôte n'a pas. Le code, le
+    # catalogue et le cache restent cuits dans l'image.
+    # ATTENTION : supprimer la stack « avec ses volumes » efface le contenu.
+    volumes:
+      - donnees:/srv/var/donnees
+
+    environment:
+      APP_SECRET: ${APP_SECRET:?APP_SECRET manquant}
+      # Traefik est sur le réseau partagé : on fait confiance aux adresses
+      # privées pour X-Forwarded-*.
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-private_ranges}
 
     labels:
       - "traefik.enable=true"
@@ -41,9 +50,13 @@ services:
       - "traefik.http.middlewares.418cloud-compress.compress=true"
 
       # Le `healthcheck` du Dockerfile suffit à Docker. Celui-ci dit à
-      # Traefik de ne pas router vers un conteneur qui relit un JSON cassé.
-      - "traefik.http.services.418cloud.loadbalancer.healthcheck.path=/api.json"
+      # Traefik de ne pas router vers un conteneur dont la base ou le
+      # catalogue est cassé.
+      - "traefik.http.services.418cloud.loadbalancer.healthcheck.path=/sante"
       - "traefik.http.services.418cloud.loadbalancer.healthcheck.interval=30s"
+
+volumes:
+  donnees:
 
 networks:
   traefik:

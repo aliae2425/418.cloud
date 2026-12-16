@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "418.cloud", "runtimeExecutable": "php", "runtimeArgs": ["-S", "localhost:8418", "-t", "public", "outils/routeur.php"], "port": 8418 }
+  ]
+}
