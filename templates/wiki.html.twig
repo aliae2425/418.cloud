@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+{% block titre %}418 · Wiki{% endblock %}
+{% block classe %}wiki{% endblock %}
+{% block contenu %}
+<div class="wiki-mise">
+{% include '_menu.html.twig' with {
+  nav: 'Sommaire',
+  recherche: true,
+  liens: sections|map(s => {href: '#' ~ s.ancre, texte: s.titre, actif: false}),
+} %}
+  <main class="wiki-contenu">
+    {% if page %}
+      <h1>{{ page.titre }}</h1>
+      {% for s in sections %}{{ rendu.section(s)|raw }}{% endfor %}
+    {% else %}
+      <h1>Wiki en préparation</h1>
+      <p class="wiki-info">La documentation arrive bientôt.</p>
+    {% endif %}
+  </main>
+</div>
+<script>
+// Recherche : filtre le sommaire. Sommaire : la section lue est surlignée.
+// Copier : un bouton sur chaque bloc de code.
+const liens = [...document.querySelectorAll('.wiki-nav a')];
+document.querySelector('.wiki-recherche').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  const ids = new Set([...document.querySelectorAll('.wiki-contenu section')]
+    .filter(s => s.textContent.toLowerCase().includes(q)).map(s => '#' + s.id));
+  liens.forEach(a => a.hidden = !ids.has(a.getAttribute('href')));
+});
+const obs = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) liens.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + en.target.id));
+}), {rootMargin: '0px 0px -70% 0px'});
+document.querySelectorAll('.wiki-contenu section').forEach(s => obs.observe(s));
+document.querySelectorAll('.wiki pre').forEach(pre => {
+  const b = document.createElement('button');
+  b.className = 'copier'; b.textContent = 'Copier';
+  b.onclick = () => navigator.clipboard.writeText(pre.firstChild.textContent).then(() => {
+    b.textContent = 'Copié'; setTimeout(() => b.textContent = 'Copier', 1500);
+  });
+  pre.append(b);
+});
+</script>
+{% endblock %}

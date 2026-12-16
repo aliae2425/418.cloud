@@ -114,6 +114,25 @@ verifier('note brouillon → 404', requete("$site/api/news/v2.11.0?format=1")[0]
 verifier('note inconnue → 404', requete("$site/api/news/v9.9.9?format=1")[0] === 404);
 verifier('le wiki n\'est pas une note', requete("$site/api/news/wiki?format=1")[0] === 404);
 
+// Étape 3 : le site HTML.
+[$s, $h, $c] = requete("$site/?version=2.16.0&theme=sombre");
+verifier('accueil HTML', $s === 200 && str_contains($h['content-type'] ?? '', 'text/html') && str_contains($c, 'class="hero"'));
+verifier('accueil : theme.js avant la CSS', strpos($c, 'theme.js') < strpos($c, '418.css'));
+verifier('pages : pas de CORS', !isset($h['access-control-allow-origin']));
+[$s, , $c] = requete("$site/wiki");
+verifier('wiki : sommaire, recherche, sections', $s === 200 && str_contains($c, 'wiki-nav') && str_contains($c, 'wiki-recherche') && str_contains($c, 'id="export"'));
+verifier('wiki : section web seulement présente', str_contains($c, 'id="installation"'));
+verifier('wiki : liens restés relatifs', str_contains($c, 'src="/medias/x.png"'));
+verifier('wiki/ sans redirection', requete("$site/wiki/")[0] === 200);
+[$s, , $c] = requete("$site/news/");
+verifier('news/ : la plus récente', $s === 200 && str_contains($c, 'Nouveautés v2.10.0') && !str_contains($c, 'v2.11.0'));
+verifier('news sans barre', requete("$site/news")[0] === 200);
+[$s, , $c] = requete("$site/news/v9.9.9?theme=clair");
+verifier('version inconnue → 200 pas encore de note', $s === 200 && str_contains($c, 'Pas encore de note'));
+verifier('CSS servie', requete("$site/assets/418.css")[0] === 200);
+[$s, $h] = requete("$site/nimporte/ou");
+verifier('inconnu → 404 HTML', $s === 404 && str_contains($h['content-type'] ?? '', 'text/html'));
+
 echo $echecs ? "\n$echecs échec(s)\n" : "\ntout passe\n";
 @unlink($base);
 exit($echecs ? 1 : 0);

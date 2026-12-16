@@ -1,23 +1,24 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
-
-        {% block javascripts %}
-        {% endblock %}
-
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}418{% endblock %}</title>
+  {# Avant la CSS : le thème est posé avant le premier rendu, sans éclair. #}
+  <script src="/assets/theme.js"></script>
+  <link rel="stylesheet" href="/assets/418.css">
+</head>
+<body class="{% block classe %}{% endblock %}">
+  {% set ici = app.request.pathInfo %}
+  <header class="barre">
+    <nav>
+      <a class="marque" href="/">418.cloud</a>
+      <a href="/wiki"{{ ici starts with '/wiki' ? ' aria-current="page"' }}>Documentation</a>
+      <a href="/news/"{{ ici starts with '/news' ? ' aria-current="page"' }}>Nouveautés</a>
+      <!-- target=_blank : dans Revit, l'extension ouvre ces liens dans le navigateur. -->
+      <a href="https://github.com/aliae2425/418.extension/issues/new" target="_blank" rel="noopener">Boîte à idées ↗</a>
+    </nav>
+  </header>
+  {% block contenu %}{% endblock %}
+</body>
 </html>
