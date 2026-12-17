@@ -6,7 +6,7 @@
 * { box-sizing: border-box; }
 html { background: var(--fenetre); }
 /* Hauteur de la barre du site (mesurée par theme.js) ; 0 quand elle se cache. */
-:root { --barre: var(--hbarre, 53px); --bord: 16px; }
+:root { --barre: var(--hbarre, 53px); }
 html.defile { --barre: 0px; }
 html.defile .barre { transform: translateY(-100%); }
 body {
@@ -77,14 +77,6 @@ code { font: var(--police-code); }
 }
 .hero .bouton { min-width: 170px; padding: 14px 20px; font-size: 16px; }
 
-/* Moins haute que la modale (vitrine) : le bord gauche de l'image
-   apparaîtrait ; un fondu de plus le noie dans la nuit. */
-.hero--vitrine { height: min(86vh, 780px); min-height: 520px; }
-.hero--vitrine::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(to right, var(--nuit) 30%, transparent 58%);
-}
-
 /* Basse : la modale « À propos » de l'extension (760 × 440, dont 44 de barre
    de titre, soit 396 de vue). Titre à gauche, tailles réduites. */
 @media (max-height: 480px) {
@@ -96,7 +88,7 @@ code { font: var(--police-code); }
 }
 /* Étroit : une colonne, la théière derrière, voilée pour rester lisible. */
 @media (max-width: 640px) {
-  .hero, .hero--vitrine { display: block; height: auto; min-height: 70vh; padding: 32px 16px; }
+  .hero { display: block; height: auto; min-height: 70vh; padding: 32px 16px; }
   .hero::before {
     transform: none;
     background: linear-gradient(rgba(35, 38, 49, .8), rgba(35, 38, 49, .8)),
@@ -111,27 +103,8 @@ body.accueil { height: 100vh; overflow: hidden; }
 .accueil .barre { display: none; }
 @media (max-width: 640px) { body.accueil { height: auto; overflow: auto; } }
 
-/* --- Vitrine : l'accueil du navigateur ---------------------------------------------- */
-.vitrine-corps { max-width: 1100px; margin: 0 auto; padding: 0 32px 24px; }
-.section { padding: 56px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
-.section:first-child { border-top: 0; padding-top: 24px; }
-.section h2 { font-size: 30px; line-height: 1.2; font-weight: 700; margin: 0 0 10px; text-wrap: balance; max-width: 34ch; }
-.section .cartes { margin-top: 28px; }
-.chapeau { color: var(--secondaire); font-size: 16px; margin: 0 0 20px; }
-.colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; }
-.colonnes h2 { font-size: 24px; }
-.pied {
-  display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; margin: 0; padding: 28px 16px 36px;
-  border-top: 1px solid rgba(255, 255, 255, .08); color: var(--secondaire); font-size: 13px;
-}
-.pied a { text-decoration: none; }
-.pied a:hover { text-decoration: underline; }
-@media (max-width: 640px) {
-  .vitrine-corps { padding: 0 16px 16px; }
-  .section h2 { font-size: 24px; }
-}
-
 /* --- Connexion à l'admin : une carte sur la scène de l'accueil --------------------- */
+.chapeau { color: var(--secondaire); font-size: 16px; margin: 0 0 20px; }
 .connexion .barre { display: none; }
 .connexion-scene {
   position: relative; isolation: isolate; min-height: 100vh;
@@ -159,57 +132,3 @@ body.accueil { height: 100vh; overflow: hidden; }
 .connexion-retour { margin: 18px 0 0; font-size: 13px; }
 .connexion-retour a { color: var(--secondaire); text-decoration: none; }
 .connexion-retour a:hover { color: var(--lien); }
-
-/* --- Wiki et nouveautés : menu à gauche (2/6), contenu à droite (4/6) ------------
-   Le menu se replie en tiroir vers la gauche (.ferme, posé par theme.js) et
-   le contenu prend la place. Un seul bouton, fixe, replie et rouvre ; quand
-   la page défile, la barre du site se cache et le bouton monte à sa place. */
-.wiki-mise {
-  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr); gap: 40px;
-  --colle: calc(var(--barre) + 24px); /* sous la barre du site */
-  max-width: 1280px; margin: 0 auto 32px;
-  transition: grid-template-columns .3s ease, column-gap .3s ease;
-}
-.wiki-mise.ferme { grid-template-columns: minmax(0, 0fr) minmax(0, 4fr); column-gap: 0; }
-.wiki-gauche {
-  position: sticky; top: var(--colle); align-self: start;
-  max-height: calc(100vh - var(--colle) - 12px); overflow: hidden auto;
-  transition: transform .3s ease, opacity .3s ease;
-}
-.ferme .wiki-gauche { transform: translateX(-100%); opacity: 0; }
-.wiki-tete { margin: 6px 0 12px 44px; white-space: nowrap; } /* à côté du bouton */
-.wiki-bascule {
-  position: fixed; z-index: 3; top: var(--colle); transition: top .3s ease;
-  left: calc(var(--bord) + max(0px, (100% - 2 * var(--bord) - 1280px) / 2));
-  display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; flex: none;
-  border: 0; border-radius: 6px; background: transparent; color: var(--secondaire); cursor: pointer;
-}
-.wiki-bascule:hover { color: var(--texte); background: color-mix(in srgb, var(--texte) 10%, transparent); }
-.wiki-contenu { transition: padding-left .3s ease; }
-.ferme .wiki-contenu { padding-left: 44px; }
-.wiki-bascule .ic-ouvrir, .ferme .wiki-bascule .ic-fermer { display: none; }
-.ferme .wiki-bascule .ic-ouvrir { display: block; }
-.wiki-recherche {
-  width: 100%; padding: 8px 14px; margin-bottom: 12px; font: inherit; color: inherit;
-  background: transparent; border: 1px solid var(--secondaire); border-radius: 999px;
-}
-.wiki-titre-nav { font-weight: 600; }
-.wiki-nav { display: grid; gap: 2px; }
-.wiki-nav a {
-  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 6px 10px; border-radius: 6px; text-decoration: none; color: var(--secondaire);
-}
-.wiki-nav a::before { content: "#"; margin-right: 8px; opacity: .6; }
-.wiki-nav a:hover { color: var(--lien); }
-.wiki-nav a.actif { background: color-mix(in srgb, var(--texte) 14%, transparent); color: var(--texte); }
-.wiki-nav a[hidden] { display: none; }
-.wiki-contenu h1 { font-size: 34px; line-height: 1.2; margin: 0 0 16px; }
-.wiki-info { border: 2px solid var(--accent); border-radius: 6px; padding: 12px 16px; margin: 0 0 28px; }
-.wiki-contenu section { scroll-margin-top: var(--colle); margin-bottom: 32px; }
-.wiki h2 { font-size: 24px; margin: 0 0 10px; }
-.wiki h3 { font-size: 16px; margin: 18px 0 4px; }
-.wiki p { margin: 10px 0; }
-.wiki img { max-width: 100%; height: auto; border-radius: 6px; }
-.wiki table { border-collapse: collapse; width: 100%; margin: 8px 0; display: block; overflow-x: auto; }
-.wiki th, .wiki td { border: 1px solid var(--bordure); padding: 6px 10px; text-align: left; vertical-align: top; }
-.wiki th { background: var(--carte); font-weight: 600; }
-@media (max-width: 760px) { .wiki-mise { gap: 16px; } }

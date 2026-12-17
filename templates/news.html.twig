@@ -1,24 +1,29 @@
-{% extends 'base.html.twig' %}
+{% extends 'site.html.twig' %}
 {% block titre %}418 · Nouveautés{% endblock %}
-{% block classe %}wiki{% endblock %}
 {% block contenu %}
-<div class="wiki-mise">
-{% include '_menu.html.twig' with {
-  nav: 'Versions',
-  liens: versions|map(v => {href: '/news/' ~ v, texte: v, actif: page and v == page.cle}),
-} %}
-  <main class="wiki-contenu">
+<div class="mq-int mq-page mq-page--deux">
+  <aside class="mq-page-nav" aria-label="Versions">
+    <p class="mq-page-nav-titre">Versions</p>
+    <ul>
+      {% for v in versions %}
+        <li><a href="/news/{{ v }}"{{ page and v == page.cle ? ' aria-current="page"' }}>{{ v }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+
+  <article class="mq-page-contenu">
+    <nav class="mq-fil" aria-label="Fil d'Ariane"><a href="/">418</a><span>/</span><a href="/news/">Nouveautés</a></nav>
     {% if page %}
       <h1>{{ page.titre }}</h1>
       {% for s in sections %}{{ rendu.section(s)|raw }}{% endfor %}
     {% elseif demandee %}
       <h1>Pas encore de note pour {{ demandee }}</h1>
-      <p class="wiki-info">Les nouveautés de cette version ne sont pas encore publiées.</p>
+      <p class="mq-chapeau">Les nouveautés de cette version ne sont pas encore publiées.</p>
     {% else %}
       <h1>Aucune note</h1>
-      <p class="wiki-info">Aucune note de version n'est encore publiée.</p>
+      <p class="mq-chapeau">Aucune note de version n'est encore publiée.</p>
     {% endif %}
-    <p class="wiki-info"><a href="https://github.com/aliae2425/418.extension/releases" target="_blank" rel="noopener">Toutes les versions sur GitHub ↗</a></p>
-  </main>
+    <p><a class="lien-fleche" href="https://github.com/aliae2425/418.extension/releases" target="_blank" rel="noopener">Toutes les versions sur GitHub</a></p>
+  </article>
 </div>
 {% endblock %}

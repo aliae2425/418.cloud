@@ -1,61 +1,87 @@
-{% extends 'base.html.twig' %}
-{# La vitrine, pour un navigateur. Revit a sa propre vue : accueil_revit.html.twig. #}
-{% block classe %}vitrine nuit{% endblock %}
+{% extends 'site.html.twig' %}
+{# L'accueil du navigateur. Revit a sa propre vue : accueil_revit.html.twig. #}
 {% block contenu %}
-<twig:Hero variante="vitrine">
-  <twig:block name="boutons">
-    <twig:Bouton href="/wiki">Documentation</twig:Bouton>
-    <twig:Bouton href="#installer" variante="verre">Installer</twig:Bouton>
-  </twig:block>
-</twig:Hero>
-
-{% set outils = [
-  {ancre: 'export', onglet: 'Export', titre: 'PDF et DWG en lot', texte: 'Par jeu de feuilles ou feuille par feuille, carnets reliés compris.'},
-  {ancre: 'dupliquer', onglet: 'Duplicate', titre: 'Dupliquer jeux, feuilles et vues', texte: 'Chaque copie renommée en cascade, avec ou sans détails.'},
-  {ancre: 'nommage', onglet: 'Rename', titre: 'Renommer en cascade', texte: 'Jeux, feuilles et vues placées ; rechercher-remplacer, préfixe, suffixe.'},
-  {ancre: 'images', onglet: 'Tools', titre: 'ImageCrop et import SVG', texte: 'Découper une image selon des zones de pochage, importer un SVG.'},
-  {ancre: 'materiaux', onglet: 'Manage', titre: 'Matériaux', texte: 'Voir, éditer, remplacer, renommer.'},
-  {ancre: 'align', onglet: 'Align', titre: 'Aligner, centrer, répartir', texte: "Huit boutons pour mettre de l'ordre dans une vue."},
-] %}
-
-<main class="vitrine-corps">
-  <section class="section">
-    <twig:Surtitre>Ce que fait 418</twig:Surtitre>
-    <h2>Les gestes de chaque semaine, derrière un bouton et un aperçu.</h2>
-    <p class="chapeau">Rien n'est modifié dans le modèle tant que vous n'avez pas validé.</p>
-    <ul class="cartes">
-      {% for o in outils %}
-        <li><twig:Carte href="/wiki#{{ o.ancre }}" etiquette="{{ o.onglet }}" titre="{{ o.titre }}">{{ o.texte }}</twig:Carte></li>
-      {% endfor %}
-    </ul>
+<main>
+  {# --- Hero : texte sur 5 colonnes calé en bas, vue éclatée au trait sur 7 --- #}
+  <section class="mq-hero">
+    <div class="mq-int mq-grille">
+      <div class="c-5 mq-hero-texte">
+        {% if notes %}
+          <a class="mq-annonce" href="/news/{{ notes[0].cle }}"><twig:Pastille>Nouveau</twig:Pastille> {{ notes[0].titre }} →</a>
+        {% endif %}
+        <h1>Ce qu'un architecte refait dix fois par semaine, <span class="mq-attenue">en un clic.</span></h1>
+        <p class="mq-chapeau">Exporter, dupliquer, renommer, aligner : les gestes de la semaine dans Revit, derrière un bouton. Chaque outil montre un aperçu ; rien ne change dans le modèle tant que vous n'avez pas validé.</p>
+        <div class="boutons">
+          <twig:Bouton href="#installer">Installer</twig:Bouton>
+          <twig:Bouton href="/wiki" variante="verre">Lire la documentation</twig:Bouton>
+        </div>
+        <p class="mq-note">Revit 2026+ · Windows · pyRevit · Gratuit, licence MIT</p>
+      </div>
+      <div class="c-7 mq-axo-cadre">
+        {% include '_axo.svg.twig' %}
+      </div>
+    </div>
   </section>
 
-  <section class="section colonnes">
-    <div>
-      <twig:Surtitre>Dernière version</twig:Surtitre>
-      {% if derniere %}
-        <h2>{{ derniere.titre }}</h2>
-        <p class="chapeau">Publiée le {{ derniere.majLe|date('d/m/Y') }}.</p>
-        <p><a class="lien-fleche" href="/news/{{ derniere.cle }}">Lire les nouveautés</a></p>
+  {# --- Les 4 thèmes en 4 cases de 3/12, sous le hero --- #}
+  <section class="mq-quoi" id="fonctions">
+    <div class="mq-int">
+      <div class="mq-grille mq-quoi-liste">
+        {% for t in [
+          {ancre: 'export', titre: 'Exporter', texte: 'PDF et DWG en lot, par jeu de feuilles ou feuille par feuille, fusionnés si besoin. Les noms de fichiers suivent vos gabarits : le même export donne deux fois le même résultat.', icone: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'},
+          {ancre: 'dupliquer', titre: 'Dupliquer et renommer', texte: 'Un jeu de feuilles dupliqué ou renommé entraîne ses feuilles et les vues placées, en cascade. Préfixe, suffixe, rechercher-remplacer.', icone: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 13v8M13 17h8"/>'},
+          {ancre: 'align', titre: 'Mettre en page', texte: 'Aligner, centrer et répartir sur les éléments épinglés. Recadrer une image selon des zones de pochage, importer un SVG, ranger les matériaux.', icone: '<path d="M4 4v16"/><rect x="8" y="6" width="10" height="4" rx="1"/><rect x="8" y="14" width="6" height="4" rx="1"/>'},
+          {ancre: 'openarchi', titre: 'OpenArchi', beta: true, texte: 'Un chat dans Revit, qui voit la maquette et peut y toucher. Ce qu\'il écrit s\'annule par Ctrl+Z ; l\'irréversible attend votre accord.', icone: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>'},
+        ] %}
+          <article class="c-3 mq-quoi-item">
+            <span class="mq-quoi-icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ t.icone|raw }}</svg></span>
+            <h3>{{ t.titre }}{% if t.beta|default(false) %} <twig:Pastille etat="attente">Bêta</twig:Pastille>{% endif %}</h3>
+            <p>{{ t.texte }}</p>
+            <a class="lien-fleche" href="/wiki#{{ t.ancre }}">En savoir plus</a>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# --- Nouveautés : les 3 dernières notes publiées --- #}
+  <section class="mq-section">
+    <div class="mq-int">
+      <div class="mq-section-tete mq-section-tete--ligne">
+        <div>
+          <twig:Surtitre>Nouveautés</twig:Surtitre>
+          <h2>Les dernières versions</h2>
+        </div>
+        <a class="lien-fleche" href="{{ notes ? '/news/' : 'https://github.com/aliae2425/418.extension/releases' }}">Toutes les notes</a>
+      </div>
+      {% if notes %}
+        <ul class="cartes">
+          {% for note in notes %}
+            <li>
+              <twig:Carte href="/news/{{ note.cle }}" :etiquette="note.cle">
+                <strong class="carte-titre">{{ note.titre }}</strong>
+                <span class="mq-date">{{ note.majLe|date('d/m/Y') }}</span>
+              </twig:Carte>
+            </li>
+          {% endfor %}
+        </ul>
       {% else %}
-        <h2>Les patch notes arrivent.</h2>
-        <p class="chapeau">En attendant, l'historique est sur GitHub.</p>
-        <p><a class="lien-fleche" href="https://github.com/aliae2425/418.extension/releases" target="_blank" rel="noopener">Versions sur GitHub</a></p>
+        <p class="mq-chapeau">Les notes de version arrivent ; en attendant, l'historique est sur GitHub.</p>
       {% endif %}
     </div>
-    <div id="installer">
-      <twig:Surtitre>Installer</twig:Surtitre>
-      <h2>Revit 2026 et pyRevit, puis une ligne.</h2>
-      <twig:BlocCode code="pyrevit extend ui 418 https://github.com/aliae2425/418.extension.git" />
-      <p class="chapeau">Dans Revit : <strong>pyRevit → Reload</strong>. Mise à jour :
-        <code>pyrevit extensions update 418</code>.</p>
+  </section>
+
+  {# --- Installer --- #}
+  <section class="mq-section" id="installer">
+    <div class="mq-int">
+      <div class="mq-bandeau">
+        <div>
+          <h2>Prêt en une ligne.</h2>
+          <p class="mq-chapeau">Avec Revit 2026 et pyRevit installés : la commande, puis <strong>pyRevit › Reload</strong> dans Revit. Mise à jour : <code>pyrevit extensions update 418</code>.</p>
+        </div>
+        <twig:BlocCode code="pyrevit extend ui 418 https://github.com/aliae2425/418.extension.git" />
+      </div>
     </div>
   </section>
 </main>
-
-<footer class="pied">
-  <span>418 · by Aliae</span>
-  <a href="https://github.com/aliae2425/418.extension" target="_blank" rel="noopener">GitHub ↗</a>
-  <a href="https://github.com/aliae2425/418.extension/issues/new" target="_blank" rel="noopener">Boîte à idées ↗</a>
-</footer>
 {% endblock %}

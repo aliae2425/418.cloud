@@ -117,14 +117,15 @@ verifier('le wiki n\'est pas une note', requete("$site/api/news/wiki?format=1")[
 // Étape 3 : le site HTML.
 [$s, $h, $c] = requete("$site/?version=2.16.0&theme=sombre");
 verifier('accueil HTML', $s === 200 && str_contains($h['content-type'] ?? '', 'text/html') && str_contains($c, 'class="hero"'));
-verifier('accueil Revit : vue compacte', str_contains($c, 'class="accueil nuit"') && !str_contains($c, 'vitrine-corps'));
+verifier('accueil Revit : vue compacte', str_contains($c, 'class="accueil nuit"') && !str_contains($c, 'mq-entete'));
 verifier('accueil : theme.js avant la CSS', strpos($c, 'theme.js') < strpos($c, '418.css'));
 [$s, , $c] = requete("$site/");
-verifier('accueil navigateur : vitrine', $s === 200 && str_contains($c, 'class="vitrine nuit"') && str_contains($c, 'id="installer"'));
-verifier('vitrine : dernière note', str_contains($c, 'Nouveautés v2.10.0'));
+verifier('accueil navigateur : site', $s === 200 && str_contains($c, 'class="mq nuit"') && str_contains($c, 'id="installer"') && str_contains($c, 'id="fonctions"'));
+verifier('accueil : les notes publiées, sans brouillon', str_contains($c, 'Nouveautés v2.10.0') && str_contains($c, '/news/v2.9.0') && !str_contains($c, 'v2.11.0'));
+verifier('accueil : meta description', str_contains($c, '<meta name="description"'));
 verifier('pages : pas de CORS', !isset($h['access-control-allow-origin']));
 [$s, , $c] = requete("$site/wiki");
-verifier('wiki : sommaire, recherche, sections', $s === 200 && str_contains($c, 'wiki-nav') && str_contains($c, 'wiki-recherche') && str_contains($c, 'id="export"'));
+verifier('wiki : sommaire, filtre, sections', $s === 200 && str_contains($c, 'mq-page-nav') && str_contains($c, 'mq-filtre') && str_contains($c, 'id="export"'));
 verifier('wiki : section web seulement présente', str_contains($c, 'id="installation"'));
 verifier('wiki : liens restés relatifs', str_contains($c, 'src="/medias/x.png"'));
 verifier('wiki/ sans redirection', requete("$site/wiki/")[0] === 200);
@@ -133,7 +134,7 @@ verifier('news/ : la plus récente', $s === 200 && str_contains($c, 'Nouveautés
 verifier('news sans barre', requete("$site/news")[0] === 200);
 [$s, , $c] = requete("$site/news/v9.9.9?theme=clair");
 verifier('version inconnue → 200 pas encore de note', $s === 200 && str_contains($c, 'Pas encore de note'));
-verifier('CSS servie', requete("$site/assets/418.css")[0] === 200);
+verifier('CSS servie', requete("$site/assets/418.css")[0] === 200 && requete("$site/assets/site.css")[0] === 200);
 [$s, $h] = requete("$site/nimporte/ou");
 verifier('inconnu → 404 HTML', $s === 404 && str_contains($h['content-type'] ?? '', 'text/html'));
 
@@ -149,11 +150,7 @@ verifier("envoi d'image sans session → connexion", in_array($s, [301, 302], tr
 verifier('code TOTP sans mot de passe → refusé', requete("$site/2fa")[0] !== 200);
 verifier('TinyMCE servi', requete("$site/assets/vendor/tinymce/tinymce.min.js")[0] === 200);
 
-// Maquettes (développement et tests seulement).
-foreach (['/maquette', '/maquette/doc', '/maquette/doc/page'] as $chemin) {
-    [$s, $h] = requete("$site$chemin");
-    verifier("maquette $chemin", $s === 200 && str_contains($h['x-robots-tag'] ?? '', 'noindex'));
-}
+verifier('maquette retirée', requete("$site/maquette")[0] === 404);
 
 echo $echecs ? "\n$echecs échec(s)\n" : "\ntout passe\n";
 @unlink($base);

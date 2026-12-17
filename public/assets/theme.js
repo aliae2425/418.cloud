@@ -10,20 +10,9 @@ if (theme === 'sombre' || theme === 'clair') {
   document.documentElement.setAttribute('data-theme', theme);
 }
 
-// Menu du wiki et des nouveautés : [data-menu] le replie ou le rouvre. Le menu
-// replié sort du parcours clavier (inert).
-document.addEventListener('click', function (e) {
-  var b = e.target.closest('[data-menu]');
-  if (!b) return;
-  var m = b.closest('.wiki-mise'), ferme = m.classList.toggle('ferme');
-  m.querySelector('.wiki-gauche').inert = ferme;
-  b.setAttribute('aria-expanded', String(!ferme));
-  b.setAttribute('aria-label', ferme ? 'Afficher le menu' : 'Masquer le menu');
-});
-
-// La barre du site se cache dès que la page défile (html.defile) ; le bouton
-// du menu et le menu montent à sa place. Sa hauteur est mesurée : elle
-// change quand les liens passent à la ligne.
+// La barre du site (base.html.twig) se cache dès que la page défile
+// (html.defile). Sa hauteur est mesurée : elle change quand les liens
+// passent à la ligne.
 function defiler() {
   var barre = document.querySelector('.barre');
   if (!barre) return;

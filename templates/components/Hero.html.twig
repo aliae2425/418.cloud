@@ -1,10 +1,9 @@
 {#
-  La scène de l'accueil : la théière, « 418 », le slogan. `variante` : ''
-  (modale Revit, une seule vue) ou 'vitrine'. Bloc `boutons` sous le
-  slogan, bloc `pied` en bas de la grille. Le body doit porter `nuit`.
+  La scène de la théière : « 418 », le slogan (accueil Revit, pages d'erreur).
+  Bloc `boutons` sous le slogan, bloc `pied` en bas de la grille. Le body doit porter `nuit`.
 #}
-{% props variante = '', titre = '418', auteur = true, tagline = 'Ce qu\'un architecte refait dix fois par semaine, en un clic.' %}
-<section {{ attributes.defaults({class: 'hero' ~ (variante ? ' hero--' ~ variante)}) }}>
+{% props titre = '418', auteur = true, tagline = 'Ce qu\'un architecte refait dix fois par semaine, en un clic.' %}
+<section {{ attributes.defaults({class: 'hero'}) }}>
   <div class="hero-titre">
     <h1 class="marque">{{ titre }}</h1>
     {% if auteur %}<p class="auteur">by Aliae</p>{% endif %}

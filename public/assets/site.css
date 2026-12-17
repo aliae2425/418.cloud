@@ -1,17 +1,13 @@
-/* Maquette de mise en page (/maquette) : sombre, inspirée de symfony.com.
+/* Le site public (site.html.twig) : sombre, inspiré de symfony.com.
    Ne pose que la mise en page ; couleurs et composants viennent de
-   composants.css (le body porte .nuit). */
+   composants.css (le body porte .nuit). Préfixe mq- : hérité de la maquette. */
 
 * { box-sizing: border-box; }
 html { background: var(--nuit); scroll-behavior: smooth; }
-body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.6 var(--police); }
+body.mq { min-height: 100vh; display: flex; flex-direction: column; margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.6 var(--police); }
 /* Spécificité nulle : les composants (bouton, logo, carte) gardent leur couleur. */
 :where(.mq) a { color: var(--lien); }
 .mq h1, .mq h2, .mq h3 { color: var(--texte); text-wrap: balance; line-height: 1.15; }
-.mq kbd {
-  font: 11px var(--police); padding: 2px 6px; border-radius: 5px;
-  color: var(--secondaire); border: 1px solid var(--bordure); background: rgba(255, 255, 255, .04);
-}
 .mq code { font: var(--police-code); }
 
 /* Largeur commune. */
@@ -60,32 +56,23 @@ body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.
 .mq-nav { display: flex; gap: 4px; }
 .mq-nav a { padding: 8px 12px; border-radius: 8px; color: var(--secondaire); text-decoration: none; font-weight: 500; }
 .mq-nav a:hover, .mq-nav a[aria-current] { color: var(--texte); background: rgba(255, 255, 255, .06); }
-.mq-recherche {
-  margin-left: auto; display: flex; align-items: center; gap: 10px; min-width: 220px;
-  padding: 8px 10px 8px 12px; border-radius: 10px; cursor: pointer; font: inherit; font-size: 14px;
-  color: var(--secondaire); background: rgba(255, 255, 255, .04); border: 1px solid var(--bordure);
-}
-.mq-recherche span { flex: 1; text-align: left; }
-.mq-recherche:hover { border-color: rgba(255, 255, 255, .28); }
-.mq-icone { color: var(--secondaire); display: inline-grid; }
+.mq-icone { margin-left: auto; color: var(--secondaire); display: inline-grid; }
 .mq-icone:hover { color: var(--texte); }
 .mq-entete .bouton { min-width: 0; padding: 8px 16px; font-size: 14px; box-shadow: none; }
 
 /* --- Hero ---------------------------------------------------------------------- */
-.mq-hero { position: relative; overflow: hidden; padding: 96px 0 104px; }
-.mq-hero { padding: 56px 0 96px; }
+.mq-hero { position: relative; overflow: hidden; padding: 56px 0 96px; }
 .mq-hero .mq-grille { align-items: end; row-gap: 32px; }
 .mq-hero-texte { position: relative; z-index: 1; padding-bottom: 24px; }
 .mq-attenue { color: var(--secondaire); opacity: .7; }
-/* Halo bleu derrière le titre, la théière en filigrane à droite. */
+/* Halo bleu derrière le titre. */
 .mq-hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
     radial-gradient(ellipse 60% 50% at 20% 10%, rgba(0, 120, 212, .28), transparent 70%),
     radial-gradient(ellipse 50% 60% at 90% 70%, rgba(108, 184, 255, .12), transparent 70%);
 }
-.mq-hero h1 { font-size: clamp(40px, 5.4vw, 68px); line-height: 1.04; font-weight: 800; letter-spacing: -.02em; margin: 20px 0; }
-.mq-degrade { background: linear-gradient(90deg, #6CB8FF, #0078D4 60%, #A8D4FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mq-hero h1 { font-size: clamp(36px, 4.2vw, 56px); line-height: 1.04; font-weight: 800; letter-spacing: -.02em; margin: 20px 0; }
 .mq-annonce {
   display: inline-flex; align-items: center; gap: 10px; padding: 4px 14px 4px 4px; border-radius: 999px;
   font-size: 13px; color: var(--secondaire) !important; text-decoration: none;
@@ -94,23 +81,7 @@ body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.
 .mq-annonce:hover { border-color: rgba(108, 184, 255, .5); }
 .mq-note { margin: 20px 0 0; font-size: 13px; color: var(--secondaire); }
 
-/* --- Cartes de fonctionnalités ---------------------------------------------------- */
-.mq-cartes { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.mq-icone-carte {
-  display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 12px;
-  border-radius: 10px; font-weight: 800; color: #FFFFFF;
-  background: linear-gradient(135deg, #0078D4, #6CB8FF);
-}
-.mq-cartes .mq-icone-carte { order: -1; }
 .mq-date { margin-top: 10px; font-size: 13px; color: var(--secondaire); }
-
-/* --- Section alternée ------------------------------------------------------------ */
-.mq-visuel {
-  aspect-ratio: 16 / 10; display: grid; place-items: center; border-radius: var(--rayon-grand);
-  color: var(--secondaire); font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
-  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .03) 0 12px, transparent 12px 24px), #1B1E26;
-  border: 1px dashed var(--bordure);
-}
 
 /* --- Bandeau d'appel -------------------------------------------------------------- */
 .mq-bandeau {
@@ -120,9 +91,10 @@ body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.
 }
 .mq-bandeau h2 { font-size: 32px; margin: 0 0 8px; }
 .mq-bandeau .mq-chapeau { margin: 0; }
+.mq-bandeau .mq-chapeau code { white-space: nowrap; }
 
 /* --- Pied de page ------------------------------------------------------------------ */
-.mq-pied { border-top: 1px solid rgba(255, 255, 255, .08); background: #1B1E26; }
+.mq-pied { margin-top: auto; border-top: 1px solid rgba(255, 255, 255, .08); background: #1B1E26; }
 .mq-pied-int { width: min(100% - 48px, 1200px); margin-inline: auto; padding: 56px 0 40px; display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 32px; }
 .mq-pied-marque p { color: var(--secondaire); max-width: 30ch; font-size: 14px; }
 .mq-pied-titre { margin: 0 0 12px; font-weight: 700; font-size: 13px; color: var(--texte); }
@@ -135,91 +107,41 @@ body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.
   border-top: 1px solid rgba(255, 255, 255, .08); color: var(--secondaire); font-size: 13px;
 }
 
-/* --- Index de la documentation ------------------------------------------------------ */
-.mq-doc-hero { position: relative; padding: 80px 0 24px; text-align: center; }
-.mq-doc-hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(ellipse 50% 70% at 50% 0%, rgba(0, 120, 212, .25), transparent 70%);
-}
-.mq-doc-hero h1 { font-size: clamp(36px, 4.5vw, 54px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; margin: 0 auto 16px; max-width: 18ch; }
-.mq-doc-hero .mq-chapeau { margin-inline: auto; }
-.mq-grande-recherche {
-  display: flex; align-items: center; gap: 12px; max-width: 640px; margin: 0 auto; padding: 14px 18px;
-  border-radius: var(--rayon-grand); color: var(--secondaire);
-  background: #1B1E26; border: 1px solid var(--bordure); box-shadow: 0 16px 40px rgba(0, 0, 0, .35);
-}
-.mq-grande-recherche:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 120, 212, .35); }
-.mq-grande-recherche input { flex: 1; font: inherit; font-size: 16px; color: var(--texte); background: none; border: 0; outline: none; }
-.mq-sujets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; font-size: 13px; color: var(--secondaire); align-items: center; }
-.mq-sujets a { padding: 4px 12px; border-radius: 999px; text-decoration: none; color: var(--texte); background: rgba(255, 255, 255, .05); border: 1px solid var(--bordure); }
-.mq-sujets a:hover { border-color: rgba(108, 184, 255, .5); }
-.mq-doc-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
-.mq-rubrique { padding: 28px; gap: 8px; }
-.mq-rubrique h2 { font-size: 20px; margin: 0; }
-.mq-rubrique h2 a { color: var(--texte); text-decoration: none; }
-.mq-rubrique h2 a:hover { color: var(--lien); }
-.mq-rubrique p { margin: 0 0 8px; }
-.mq-rubrique ul { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; }
-.mq-rubrique li { margin: 0; }
-.mq-rubrique li a { color: var(--secondaire); text-decoration: none; }
-.mq-rubrique li a::before { content: "›"; margin-right: 8px; color: var(--lien); }
-.mq-rubrique li a:hover { color: var(--texte); }
-.mq-rubrique .lien-fleche { margin-top: auto; }
-
-/* --- Page type : navigation | contenu | sommaire ----------------------------------- */
-.mq-page { display: grid; grid-template-columns: 240px minmax(0, 1fr) 200px; gap: 48px; padding: 40px 0 80px; }
-.mq-page-nav, .mq-page-toc { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 104px); overflow: auto; font-size: 14px; }
+/* --- Documentation et nouveautés : navigation | contenu --------------------------- */
+.mq-page { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; padding: 40px 0 80px; }
+.mq-page-nav { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 104px); overflow: auto; font-size: 14px; }
 .mq-filtre input {
   width: 100%; margin-bottom: 20px; padding: 8px 12px; border-radius: 8px; font: inherit;
   color: var(--texte); background: rgba(255, 255, 255, .04); border: 1px solid var(--bordure); outline: none;
 }
 .mq-page-nav-titre { margin: 20px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--texte); }
 .mq-page-nav-titre:first-of-type { margin-top: 0; }
-.mq-page-nav ul, .mq-page-toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
-.mq-page-nav li, .mq-page-toc li { margin: 0; }
+.mq-page-nav ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.mq-page-nav li { margin: 0; }
+.mq-page-nav li[hidden] { display: none; }
 .mq-page-nav a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--secondaire); text-decoration: none; }
 .mq-page-nav a:hover { color: var(--texte); background: rgba(255, 255, 255, .04); }
 .mq-page-nav a[aria-current] { color: #FFFFFF; background: rgba(0, 120, 212, .22); box-shadow: inset 2px 0 0 var(--accent); }
-.mq-page-toc { border-left: 1px solid var(--bordure); padding-left: 16px; }
-.mq-page-toc a { display: block; padding: 4px 0; color: var(--secondaire); text-decoration: none; }
-.mq-page-toc a:hover, .mq-page-toc a[aria-current] { color: var(--lien); }
 .mq-modifier { display: inline-block; margin-top: 20px; font-size: 13px; color: var(--secondaire) !important; text-decoration: none; }
 
 .mq-fil { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--secondaire); margin-bottom: 16px; }
 .mq-fil a { color: var(--secondaire); text-decoration: none; }
 .mq-fil a:hover { color: var(--lien); }
-.mq-page-tete { display: flex; align-items: center; gap: 12px; }
-.mq-page-tete h1 { font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; margin: 0 0 12px; }
+.mq-page-contenu h1 { font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; margin: 0 0 12px; }
 .mq-page-contenu { min-width: 0; }
 .mq-page-contenu h2 { font-size: 26px; margin: 48px 0 12px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .08); scroll-margin-top: 88px; }
 .mq-page-contenu h3 { font-size: 18px; margin: 28px 0 8px; }
 .mq-page-contenu p { color: #D7DEE8; }
-.mq-page-contenu .mq-visuel { aspect-ratio: 16 / 9; margin: 20px 0; }
+.mq-page-contenu section { scroll-margin-top: 88px; }
+.mq-page-contenu section > h2:first-child { margin-top: 32px; }
+.mq-page-contenu img { max-width: 100%; height: auto; border-radius: var(--rayon); }
 .mq-page-contenu table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
 .mq-page-contenu th, .mq-page-contenu td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--bordure); }
 .mq-page-contenu th { color: var(--texte); font-weight: 600; background: rgba(255, 255, 255, .03); }
 
-.mq-encadre { margin: 20px 0; padding: 14px 18px; border-radius: var(--rayon); border-left: 4px solid; background: rgba(255, 255, 255, .03); }
-.mq-encadre strong { display: block; margin-bottom: 4px; }
-.mq-encadre p { margin: 0; }
-.mq-encadre--note { border-color: var(--accent); }
-.mq-encadre--note strong { color: var(--lien); }
-.mq-encadre--astuce { border-color: #2EA057; }
-.mq-encadre--astuce strong { color: var(--ok-texte); }
-.mq-encadre--attention { border-color: #D69100; }
-.mq-encadre--attention strong { color: var(--attente-texte); }
-
-.mq-suite { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
-.mq-suite-droite { text-align: right; align-items: flex-end; }
-
 /* --- Étroit ----------------------------------------------------------------------- */
-@media (max-width: 1100px) {
-  .mq-page { grid-template-columns: 220px minmax(0, 1fr); }
-  .mq-page-toc { display: none; }
-}
 @media (max-width: 900px) {
-  .mq-nav, .mq-recherche span, .mq-recherche kbd { display: none; }
-  .mq-recherche { min-width: 0; }
+  .mq-nav { display: none; }
   .mq-bandeau { grid-template-columns: 1fr; }
   .mq-pied-int { grid-template-columns: 1fr 1fr; }
   .mq-page { grid-template-columns: 1fr; }
@@ -228,7 +150,6 @@ body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.
 @media (max-width: 560px) {
   .mq-section { padding: 56px 0; }
   .mq-bandeau { padding: 28px; }
-  .mq-suite { grid-template-columns: 1fr; }
 }
 
 /* --- Vue éclatée au trait (hero, colonnes 6 à 12) -------------------------------

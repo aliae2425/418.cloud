@@ -1,35 +1,39 @@
-{% extends 'base.html.twig' %}
-{% block titre %}418 · Wiki{% endblock %}
-{% block classe %}wiki{% endblock %}
+{% extends 'site.html.twig' %}
+{% block titre %}418 · Documentation{% endblock %}
 {% block contenu %}
-<div class="wiki-mise">
-{% include '_menu.html.twig' with {
-  nav: 'Sommaire',
-  recherche: true,
-  liens: sections|map(s => {href: '#' ~ s.ancre, texte: s.titre, actif: false}),
-} %}
-  <main class="wiki-contenu">
+<div class="mq-int mq-page mq-page--deux">
+  <aside class="mq-page-nav" aria-label="Sommaire">
+    <label class="mq-filtre"><input type="search" placeholder="Filtrer…" aria-label="Filtrer la documentation"></label>
+    <p class="mq-page-nav-titre">Sommaire</p>
+    <ul>
+      {% for s in sections %}<li><a href="#{{ s.ancre }}">{{ s.titre }}</a></li>{% endfor %}
+    </ul>
+  </aside>
+
+  <article class="mq-page-contenu">
+    <nav class="mq-fil" aria-label="Fil d'Ariane"><a href="/">418</a><span>/</span><span aria-current="page">Documentation</span></nav>
     {% if page %}
       <h1>{{ page.titre }}</h1>
       {% for s in sections %}{{ rendu.section(s)|raw }}{% endfor %}
     {% else %}
-      <h1>Wiki en préparation</h1>
-      <p class="wiki-info">La documentation arrive bientôt.</p>
+      <h1>Documentation en préparation</h1>
+      <p class="mq-chapeau">La documentation arrive bientôt.</p>
     {% endif %}
-  </main>
+  </article>
 </div>
 <script>
-// Recherche : filtre le sommaire. Sommaire : la section lue est surlignée.
-const liens = [...document.querySelectorAll('.wiki-nav a')];
-document.querySelector('.wiki-recherche').addEventListener('input', e => {
+// Filtre : ne garde au sommaire que les sections qui contiennent le texte.
+// Défilement : la section lue est marquée au sommaire.
+const liens = [...document.querySelectorAll('.mq-page-nav a')];
+const sections = [...document.querySelectorAll('.mq-page-contenu section')];
+document.querySelector('.mq-filtre input').addEventListener('input', e => {
   const q = e.target.value.toLowerCase();
-  const ids = new Set([...document.querySelectorAll('.wiki-contenu section')]
-    .filter(s => s.textContent.toLowerCase().includes(q)).map(s => '#' + s.id));
-  liens.forEach(a => a.hidden = !ids.has(a.getAttribute('href')));
+  const ids = new Set(sections.filter(s => s.textContent.toLowerCase().includes(q)).map(s => '#' + s.id));
+  liens.forEach(a => a.parentElement.hidden = !ids.has(a.getAttribute('href')));
 });
 const obs = new IntersectionObserver(es => es.forEach(en => {
-  if (en.isIntersecting) liens.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + en.target.id));
+  if (en.isIntersecting) liens.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
 }), {rootMargin: '0px 0px -70% 0px'});
-document.querySelectorAll('.wiki-contenu section').forEach(s => obs.observe(s));
+sections.forEach(s => obs.observe(s));
 </script>
 {% endblock %}
