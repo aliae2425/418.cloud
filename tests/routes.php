@@ -149,6 +149,12 @@ verifier("envoi d'image sans session → connexion", in_array($s, [301, 302], tr
 verifier('code TOTP sans mot de passe → refusé', requete("$site/2fa")[0] !== 200);
 verifier('TinyMCE servi', requete("$site/assets/vendor/tinymce/tinymce.min.js")[0] === 200);
 
+// Maquettes (développement et tests seulement).
+foreach (['/maquette', '/maquette/doc', '/maquette/doc/page'] as $chemin) {
+    [$s, $h] = requete("$site$chemin");
+    verifier("maquette $chemin", $s === 200 && str_contains($h['x-robots-tag'] ?? '', 'noindex'));
+}
+
 echo $echecs ? "\n$echecs échec(s)\n" : "\ntout passe\n";
 @unlink($base);
 exit($echecs ? 1 : 0);

@@ -1,0 +1,114 @@
+{% extends 'maquette/base.html.twig' %}
+{% block titre %}418 · Maquette · Accueil{% endblock %}
+{% block contenu %}
+<main>
+  {# --- Hero : le titre à gauche, une fenêtre de code à droite --- #}
+  <section class="mq-hero">
+    <div class="mq-int mq-hero-int">
+      <div>
+        <a class="mq-annonce" href="#"><twig:Pastille>Nouveau</twig:Pastille> Lorem ipsum 2.16 est disponible →</a>
+        <h1>Lorem ipsum <span class="mq-degrade">dolor sit amet</span>, en un clic.</h1>
+        <p class="mq-chapeau">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+        <div class="boutons">
+          <twig:Bouton href="#installer">Commencer</twig:Bouton>
+          <twig:Bouton href="{{ path('maquette_doc') }}" variante="verre">Lire la documentation</twig:Bouton>
+        </div>
+        <p class="mq-note">Lorem ipsum · Revit 2026 · pyRevit 5</p>
+      </div>
+      <div class="mq-terminal" aria-hidden="true">
+        <div class="mq-terminal-barre"><i></i><i></i><i></i><span>Terminal</span></div>
+        <pre><code><span class="mq-c">$</span> pyrevit extend ui 418 https://github.com/lorem/ipsum.git
+<span class="mq-g">✓</span> Lorem ipsum dolor sit amet
+<span class="mq-g">✓</span> Consectetur adipiscing elit
+<span class="mq-c">$</span> pyrevit extensions update 418
+<span class="mq-g">✓</span> 418 v2.16.0 — sed do eiusmod</code></pre>
+      </div>
+    </div>
+  </section>
+
+  {# --- Chiffres --- #}
+  <section class="mq-chiffres">
+    <div class="mq-int">
+      {% for chiffre, legende in {'12': 'outils', '8': 'onglets', '0': 'modification sans aperçu', '2026': 'Revit'} %}
+        <div><strong class="marque">{{ chiffre }}</strong><span>{{ legende }}</span></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  {# --- Fonctionnalités --- #}
+  <section class="mq-section" id="fonctions">
+    <div class="mq-int">
+      <div class="mq-section-tete">
+        <twig:Surtitre>Fonctionnalités</twig:Surtitre>
+        <h2>Lorem ipsum dolor sit amet, consectetur adipiscing.</h2>
+        <p class="mq-chapeau">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+      <ul class="cartes mq-cartes">
+        {% for i, f in ['Export', 'Duplicate', 'Rename', 'Tools', 'Manage', 'Align'] %}
+          <li>
+            <twig:Carte href="#" :etiquette="f" titre="Lorem ipsum dolor">
+              <span class="mq-icone-carte" aria-hidden="true">{{ i + 1 }}</span>
+              Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+            </twig:Carte>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  {# --- Deux colonnes : texte + visuel --- #}
+  <section class="mq-section mq-alterne">
+    <div class="mq-int mq-deux">
+      <div>
+        <twig:Surtitre>Aperçu avant tout</twig:Surtitre>
+        <h2>Ut enim ad minim veniam, quis nostrud exercitation.</h2>
+        <p class="mq-chapeau">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        <ul class="mq-coches">
+          <li>Excepteur sint occaecat cupidatat non proident</li>
+          <li>Sunt in culpa qui officia deserunt mollit</li>
+          <li>Anim id est laborum, sed ut perspiciatis</li>
+        </ul>
+        <a class="lien-fleche" href="#">Lorem ipsum</a>
+      </div>
+      <div class="mq-visuel" role="img" aria-label="Capture d'écran (à venir)"><span>Capture 16:10</span></div>
+    </div>
+  </section>
+
+  {# --- Nouveautés --- #}
+  <section class="mq-section">
+    <div class="mq-int">
+      <div class="mq-section-tete mq-section-tete--ligne">
+        <div>
+          <twig:Surtitre>Nouveautés</twig:Surtitre>
+          <h2>Les dernières versions</h2>
+        </div>
+        <a class="lien-fleche" href="#">Toutes les notes</a>
+      </div>
+      <ul class="cartes">
+        {% for i, v in ['2.16.0', '2.15.0', '2.14.0'] %}
+          <li>
+            <twig:Carte href="#" :etiquette="'v' ~ v">
+              <strong class="carte-titre">Lorem ipsum dolor sit amet</strong>
+              <span>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.</span>
+              <span class="mq-date">{{ 18 - i * 6 }} décembre 2026</span>
+            </twig:Carte>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  {# --- Bandeau d'appel --- #}
+  <section class="mq-section" id="installer">
+    <div class="mq-int">
+      <div class="mq-bandeau">
+        <div>
+          <h2>Lorem ipsum, prêt en une ligne.</h2>
+          <p class="mq-chapeau">Nemo enim ipsam voluptatem quia voluptas sit aspernatur.</p>
+        </div>
+        <twig:BlocCode code="pyrevit extend ui 418 https://github.com/lorem/ipsum.git" />
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

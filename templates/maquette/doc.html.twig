@@ -1,0 +1,58 @@
+{% extends 'maquette/base.html.twig' %}
+{% block titre %}418 · Maquette · Documentation{% endblock %}
+{% block contenu %}
+<main>
+  <section class="mq-doc-hero">
+    <div class="mq-int">
+      <twig:Surtitre>Documentation</twig:Surtitre>
+      <h1>Lorem ipsum, tout ce qu'il faut savoir.</h1>
+      <p class="mq-chapeau">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <label class="mq-grande-recherche">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="Rechercher dans la documentation…">
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="mq-sujets">
+        <span>Sujets fréquents :</span>
+        {% for s in ['Export PDF', 'Jeux de feuilles', 'Nommage', 'Paramètres', 'Dépannage'] %}<a href="#">{{ s }}</a>{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="mq-section">
+    <div class="mq-int">
+      <div class="mq-doc-grille">
+        {% for rubrique in [
+          {titre: 'Démarrer', icone: '1', texte: 'Installer, configurer et lancer un premier lorem ipsum.'},
+          {titre: 'Guides', icone: '2', texte: 'Pas à pas pour les gestes de chaque semaine.'},
+          {titre: 'Outils', icone: '3', texte: 'Chaque bouton du ruban, en détail.'},
+          {titre: 'Référence', icone: '4', texte: 'Paramètres, réglages et formats de nommage.'},
+          {titre: 'Dépannage', icone: '5', texte: 'Quand quelque chose ne se passe pas comme prévu.'},
+          {titre: 'Contribuer', icone: '6', texte: 'Signaler un problème, proposer une idée.'},
+        ] %}
+          <article class="carte mq-rubrique">
+            <span class="mq-icone-carte" aria-hidden="true">{{ rubrique.icone }}</span>
+            <h2><a href="{{ path('maquette_page') }}">{{ rubrique.titre }}</a></h2>
+            <p>{{ rubrique.texte }}</p>
+            <ul>
+              {% for i in 1..4 %}<li><a href="{{ path('maquette_page') }}">Lorem ipsum dolor {{ i }}</a></li>{% endfor %}
+            </ul>
+            <a class="lien-fleche" href="{{ path('maquette_page') }}">Voir tout</a>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="mq-section">
+    <div class="mq-int mq-deux">
+      <twig:Carte href="#" etiquette="Nouveautés" titre="Quoi de neuf dans la 2.16 ?">
+        Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.
+      </twig:Carte>
+      <twig:Carte href="#" etiquette="Aide" titre="Une question, une idée ?">
+        Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.
+      </twig:Carte>
+    </div>
+  </section>
+</main>
+{% endblock %}
