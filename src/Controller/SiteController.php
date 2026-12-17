@@ -35,10 +35,11 @@ final class SiteController
         if ($requete->query->has('version')) {
             return $this->page('accueil_revit.html.twig');
         }
-        // Les 3 dernières notes publiées, la plus récente d'abord.
-        $notes = array_map(fn ($v) => $this->pages->publiee(TypePage::News, $v), array_slice($this->pages->versionsPubliees(), 0, 3));
+        $versions = $this->pages->versionsPubliees();
 
-        return $this->page('accueil.html.twig', ['notes' => array_filter($notes)]);
+        return $this->page('accueil.html.twig', [
+            'derniere' => $versions ? $this->pages->publiee(TypePage::News, $versions[0]) : null,
+        ]);
     }
 
     #[Route('/wiki{barre}', name: 'wiki', requirements: ['barre' => '/?'], defaults: ['barre' => ''])]

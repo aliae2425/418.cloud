@@ -121,7 +121,8 @@ verifier('accueil Revit : vue compacte', str_contains($c, 'class="accueil nuit"'
 verifier('accueil : theme.js avant la CSS', strpos($c, 'theme.js') < strpos($c, '418.css'));
 [$s, , $c] = requete("$site/");
 verifier('accueil navigateur : site', $s === 200 && str_contains($c, 'class="mq nuit"') && str_contains($c, 'id="installer"') && str_contains($c, 'id="fonctions"'));
-verifier('accueil : les notes publiées, sans brouillon', str_contains($c, 'Nouveautés v2.10.0') && str_contains($c, '/news/v2.9.0') && !str_contains($c, 'v2.11.0'));
+verifier('accueil : annonce de la dernière note, sans brouillon', str_contains($c, 'Nouveautés v2.10.0') && !str_contains($c, 'v2.11.0'));
+verifier('accueil : bien démarrer → sections de la doc', str_contains($c, 'id="demarrer"') && str_contains($c, 'href="/wiki#export"'));
 verifier('accueil : meta description', str_contains($c, '<meta name="description"'));
 verifier('pages : pas de CORS', !isset($h['access-control-allow-origin']));
 [$s, , $c] = requete("$site/wiki");

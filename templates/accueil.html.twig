@@ -6,8 +6,8 @@
   <section class="mq-hero">
     <div class="mq-int mq-grille">
       <div class="c-5 mq-hero-texte">
-        {% if notes %}
-          <a class="mq-annonce" href="/news/{{ notes[0].cle }}"><twig:Pastille>Nouveau</twig:Pastille> {{ notes[0].titre }} →</a>
+        {% if derniere %}
+          <a class="mq-annonce" href="/news/{{ derniere.cle }}"><twig:Pastille>Nouveau</twig:Pastille> {{ derniere.titre }} →</a>
         {% endif %}
         <h1>Ce qu'un architecte refait dix fois par semaine, <span class="mq-attenue">en un clic.</span></h1>
         <p class="mq-chapeau">Exporter, dupliquer, renommer, aligner : les gestes de la semaine dans Revit, derrière un bouton. Chaque outil montre un aperçu ; rien ne change dans le modèle tant que vous n'avez pas validé.</p>
@@ -44,63 +44,50 @@
     </div>
   </section>
 
-  {# --- Nouveautés : les 3 dernières notes publiées --- #}
-  <section class="mq-section">
+  {# --- Bien démarrer : façon « Get started » de symfony.com. Une grande carte
+       (le premier export) sur 2 × 2, les autres outils phares autour ; chaque
+       carte mène à sa section de la documentation. --- #}
+  <section class="mq-section" id="demarrer">
     <div class="mq-int">
       <div class="mq-section-tete mq-section-tete--ligne">
-        <div>
-          <twig:Surtitre>Nouveautés</twig:Surtitre>
-          <h2>Les dernières versions</h2>
-        </div>
-        <a class="lien-fleche" href="{{ notes ? '/news/' : 'https://github.com/aliae2425/418.extension/releases' }}">Toutes les notes</a>
-      </div>
-      {% if notes %}
-        <ul class="cartes">
-          {% for note in notes %}
-            <li>
-              <twig:Carte href="/news/{{ note.cle }}" :etiquette="note.cle">
-                <strong class="carte-titre">{{ note.titre }}</strong>
-                <span class="mq-date">{{ note.majLe|date('d/m/Y') }}</span>
-              </twig:Carte>
-            </li>
-          {% endfor %}
-        </ul>
-      {% else %}
-        <p class="mq-chapeau">Les notes de version arrivent ; en attendant, l'historique est sur GitHub.</p>
-      {% endif %}
-    </div>
-  </section>
-
-  {# --- Démarrer : façon « Get started » de symfony.com. Une grande carte
-       (installer) sur 2 × 2, quatre petites autour. --- #}
-  <section class="mq-section" id="installer">
-    <div class="mq-int">
-      <div class="mq-section-tete mq-section-tete--ligne">
-        <h2>Démarrer avec 418</h2>
-        <p class="mq-chapeau">Une commande, un Reload, et l'onglet 418 apparaît dans le ruban.</p>
+        <h2>Bien démarrer</h2>
+        <p class="mq-chapeau">Les outils phares, pas à pas, dans la documentation.</p>
       </div>
       <div class="mq-start">
         <div class="mq-start-item mq-start-item--grand">
-          <strong class="mq-start-titre">Installer en une ligne</strong>
-          <p>Avec Revit 2026 et pyRevit installés : la commande, puis <strong>pyRevit › Reload</strong> dans Revit. Mise à jour : <code>pyrevit extensions update 418</code>.</p>
-          <twig:BlocCode code="pyrevit extend ui 418 https://github.com/aliae2425/418.extension.git" />
+          <strong class="mq-start-titre">Votre premier export</strong>
+          <p>Cocher les jeux de feuilles, choisir le gabarit de nom, relire l'aperçu, exporter. Le carnet en PDF, les plans en DWG, en une seule passe.</p>
           <div class="boutons">
-            <twig:Bouton href="/wiki#installation">Guide d'installation</twig:Bouton>
+            <twig:Bouton href="/wiki#export">Suivre le guide</twig:Bouton>
           </div>
-          <a class="mq-start-second" href="https://github.com/aliae2425/418.extension/releases" target="_blank" rel="noopener">ou télécharger le ZIP sur GitHub ↗</a>
+          <a class="mq-start-second" href="/wiki">ou parcourir toute la documentation</a>
         </div>
         {% for i in [
-          {titre: 'Lire la documentation', texte: 'Chaque outil du ruban, ses réglages et ses jetons de nommage.', href: '/wiki', icone: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/>'},
-          {titre: 'Les nouveautés', texte: 'Ce qui change à chaque version : nouveau, amélioré, corrigé.', href: '/news/', icone: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'},
-          {titre: 'Boîte à idées', texte: 'Un geste qui manque, un bug ? Ouvrez une issue sur GitHub.', href: 'https://github.com/aliae2425/418.extension/issues/new', icone: '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/>'},
-          {titre: 'Le code source', texte: 'Gratuit et ouvert, sous licence MIT. Lisez-le, forkez-le.', href: 'https://github.com/aliae2425/418.extension', icone: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>'},
+          {titre: 'Dupliquer un jeu', texte: 'Préparer la phase suivante : le jeu, ses feuilles et ses vues copiés d’un coup.', ancre: 'dupliquer', icone: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/>'},
+          {titre: 'Renommer en cascade', texte: 'Le nom du jeu se propage aux feuilles et aux vues placées. Jetons et rechercher-remplacer.', ancre: 'nommage', icone: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>'},
+          {titre: 'Mettre en page', texte: 'Aligner et répartir sur les éléments épinglés, recadrer une image, importer un SVG.', ancre: 'align', icone: '<path d="M4 4v16"/><rect x="8" y="6" width="10" height="4" rx="1"/><rect x="8" y="14" width="6" height="4" rx="1"/>'},
+          {titre: 'OpenArchi', beta: true, texte: 'Demander à Revit en français ; l’irréversible attend votre accord.', ancre: 'openarchi', icone: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/>'},
         ] %}
           <div class="mq-start-item">
-            <a class="mq-start-titre" href="{{ i.href }}"{{ i.href starts with 'http' ? ' target="_blank" rel="noopener"' }}>{{ i.titre }}{{ i.href starts with 'http' ? ' ↗' }}</a>
+            <a class="mq-start-titre" href="/wiki#{{ i.ancre }}">{{ i.titre }}</a>
+            {% if i.beta|default(false) %}<twig:Pastille etat="attente" class="mq-start-pastille">Bêta</twig:Pastille>{% endif %}
             <p>{{ i.texte }}</p>
             <svg class="mq-start-icone" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ i.icone|raw }}</svg>
           </div>
         {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# --- Installation rapide --- #}
+  <section class="mq-section" id="installer">
+    <div class="mq-int">
+      <div class="mq-bandeau">
+        <div>
+          <h2>Installation rapide</h2>
+          <p class="mq-chapeau">Avec Revit 2026 et pyRevit installés : la commande, puis <strong>pyRevit › Reload</strong> dans Revit. Mise à jour : <code>pyrevit extensions update 418</code>. <a href="/wiki#installation">Guide détaillé</a> · <a href="https://github.com/aliae2425/418.extension/releases" target="_blank" rel="noopener">ZIP sur GitHub ↗</a></p>
+        </div>
+        <twig:BlocCode code="pyrevit extend ui 418 https://github.com/aliae2425/418.extension.git" />
       </div>
     </div>
   </section>
