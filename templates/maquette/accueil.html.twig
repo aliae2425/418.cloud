@@ -2,29 +2,21 @@
 {% block titre %}418 · Maquette · Accueil{% endblock %}
 {% block contenu %}
 <main>
-  {# --- Hero : texte sur 7 colonnes, axonométrie des panneaux sur 5 --- #}
+  {# --- Hero : texte sur 5 colonnes calé en bas, vue éclatée au trait sur 7 --- #}
   <section class="mq-hero">
     <div class="mq-int mq-grille">
-      <div class="c-7 mq-hero-texte">
+      <div class="c-5 mq-hero-texte">
         <a class="mq-annonce" href="#"><twig:Pastille>Nouveau</twig:Pastille> Lorem ipsum 2.16 est disponible →</a>
-        <h1>Lorem ipsum <span class="mq-degrade">dolor sit amet</span>, en un clic.</h1>
-        <p class="mq-chapeau">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+        <h1>Lorem ipsum dolor <span class="mq-attenue">sit amet, en un clic.</span></h1>
+        <p class="mq-chapeau">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
         <div class="boutons">
           <twig:Bouton href="#installer">Commencer</twig:Bouton>
           <twig:Bouton href="{{ path('maquette_doc') }}" variante="verre">Lire la documentation</twig:Bouton>
         </div>
         <p class="mq-note">Lorem ipsum · Revit 2026 · pyRevit 5</p>
       </div>
-      <div class="c-5 mq-axo-cadre">
-        {# Les panneaux empilés en axonométrie (vue isométrique, sans perspective). #}
-        {# Axonométrie : un sol isométrique (rotateX 60° rotateZ -45°) ; les
-           panneaux s'y dressent (rotateX -90°), du fond (--n: 0) vers l'avant. #}
-        <div class="mq-axo">
-          <div class="mq-axo-sol"></div>
-          <div class="mq-axo-plan" style="--n: 0">{% include 'maquette/_panneau.html.twig' with {titre: 'Matériaux', sorte: 'grille', lignes: 8, rail: ['Liste', 'Édition']} %}</div>
-          <div class="mq-axo-plan" style="--n: 1">{% include 'maquette/_panneau.html.twig' with {titre: 'Renommer', rail: ['Sélection', 'Nommage'], actif: 1, lignes: 7} %}</div>
-          <div class="mq-axo-plan" style="--n: 2">{% include 'maquette/_panneau.html.twig' with {titre: 'Export', rail: ['Jeux', 'Feuilles'], lignes: 7} %}</div>
-        </div>
+      <div class="c-7 mq-axo-cadre">
+        {% include 'maquette/_axo.svg.twig' %}
       </div>
     </div>
   </section>

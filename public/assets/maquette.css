@@ -73,7 +73,10 @@ body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.
 
 /* --- Hero ---------------------------------------------------------------------- */
 .mq-hero { position: relative; overflow: hidden; padding: 96px 0 104px; }
-.mq-hero .mq-grille { align-items: center; row-gap: 56px; }
+.mq-hero { padding: 56px 0 96px; }
+.mq-hero .mq-grille { align-items: end; row-gap: 32px; }
+.mq-hero-texte { position: relative; z-index: 1; padding-bottom: 24px; }
+.mq-attenue { color: var(--secondaire); opacity: .7; }
 /* Halo bleu derrière le titre, la théière en filigrane à droite. */
 .mq-hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -231,51 +234,23 @@ body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.
   .mq-suite { grid-template-columns: 1fr; }
 }
 
-/* --- Axonométrie des panneaux (hero, colonnes 8 à 12) ----------------------------
-   Projection isométrique sans perspective : le sol est tourné de 60° autour
-   de X puis de -45° autour de Z. Chaque panneau se dresse sur le sol
-   (rotateX -90°, pivot en bas), sur une ligne de profondeur --n × 32 %.
-   Au survol, les panneaux s'écartent. */
-.mq-axo-cadre { display: grid; place-items: center; min-height: 540px; }
-.mq-axo {
-  --pas: 30%;                     /* écart entre deux panneaux, sur le sol */
-  position: relative; width: 62%; max-width: 300px; aspect-ratio: 1;
-  margin-top: 140px;              /* les panneaux montent : on descend le sol */
-  transform: rotateX(60deg) rotateZ(-45deg); transform-style: preserve-3d;
-  transition: --pas .6s;
+/* --- Vue éclatée au trait (hero, colonnes 6 à 12) -------------------------------
+   Un SVG isométrique (_axo.svg.twig) : il déborde à gauche et à droite pour que
+   la grille au sol file sous le texte et hors de la colonne. Au survol, les
+   couches de la pile s'écartent. */
+.mq-axo-cadre { position: relative; min-height: 640px; }
+.mq-axo-svg {
+  position: absolute; top: -40px; bottom: -80px; left: -32%; width: calc(132% + 8vw);
+  height: calc(100% + 120px); overflow: visible;
 }
-.mq-axo:hover { --pas: 40%; }
-.mq-axo-sol {
-  position: absolute; inset: -18%; border-radius: 8px;
-  background:
-    linear-gradient(rgba(108, 184, 255, .10) 1px, transparent 1px) 0 0 / 10% 10%,
-    linear-gradient(90deg, rgba(108, 184, 255, .10) 1px, transparent 1px) 0 0 / 10% 10%,
-    radial-gradient(closest-side, rgba(0, 120, 212, .25), transparent);
-  mask: radial-gradient(closest-side, #000 55%, transparent);
+.mq-axo-svg [class^="axo-c"] { transition: transform .6s ease; }
+.mq-axo-cadre:hover .axo-c2 { transform: translateY(-14px); }
+.mq-axo-cadre:hover .axo-c3 { transform: translateY(-30px); }
+.mq-axo-cadre:hover .axo-c4 { transform: translateY(-50px); }
+@media (prefers-reduced-motion: no-preference) {
+  .axo-c4 { animation: axo-flotte 4s ease-in-out infinite alternate; }
 }
-.mq-axo-plan {
-  position: absolute; left: 4%; width: 92%; height: 125%;
-  /* Le bas du panneau posé sur sa ligne du sol, puis dressé. */
-  bottom: calc(100% - 12% - var(--n) * var(--pas));
-  transform-origin: 50% 100%;
-  transform: rotateX(-90deg);
-  transition: bottom .6s ease;
-}
-/* L'ombre du panneau, couchée sur le sol devant lui. */
-.mq-axo-plan::after {
-  content: ""; position: absolute; left: 4%; right: 4%; bottom: 0; height: 14%;
-  transform-origin: 50% 100%; transform: rotateX(90deg);
-  background: radial-gradient(closest-side, rgba(0, 0, 0, .55), transparent);
-}
-.mq-axo-plan .pn { height: 100%; box-shadow: 0 0 0 1px rgba(108, 184, 255, .18), 0 20px 50px rgba(0, 0, 0, .45); }
-/* Étroit et haut : le rail passe au-dessus du contenu. */
-.mq-axo-plan .pn-corps { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-.mq-axo-plan .pn-rail { display: flex; gap: 4px; padding: 8px; border-right: 0; border-bottom: 1px solid #444A57; }
-.mq-axo-plan .pn-rail li { padding: 4px 6px; }
-.mq-axo-plan .pn-grille { grid-template-columns: repeat(2, 1fr); }
-/* Les plans du fond, plus loin : éteints. */
-.mq-axo-plan[style*="--n: 0"] .pn { filter: brightness(.62); }
-.mq-axo-plan[style*="--n: 1"] .pn { filter: brightness(.8); }
+@keyframes axo-flotte { to { translate: 0 -8px; } }
 
 /* --- Faux panneau de 418 (en attendant les captures) ------------------------------ */
 .pn {
@@ -327,7 +302,8 @@ body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.
 }
 .mq-theme-visuel .pn { aspect-ratio: 16 / 10; font-size: 13px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
 @media (max-width: 900px) {
-  .mq-axo-cadre { min-height: 380px; }
+  .mq-axo-cadre { min-height: 420px; }
+  .mq-axo-svg { left: -10%; width: 120%; }
   .mq-theme--inverse .mq-theme-texte, .mq-theme--inverse .mq-theme-visuel { grid-column: 1 / -1; grid-row: auto; }
   .mq-theme { padding: 64px 0; }
 }
