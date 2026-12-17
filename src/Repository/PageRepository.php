@@ -36,20 +36,22 @@ class PageRepository extends ServiceEntityRepository
     }
 
     /**
-     * Les clés des notes publiées, de la plus récente à la plus ancienne.
+     * Les notes publiées, de la plus récente à la plus ancienne.
      * Tri en PHP : `ORDER BY` mettrait v2.9.0 après v2.10.0.
      *
-     * @return list<string>
+     * @return list<Page>
      */
+    public function notesPubliees(): array
+    {
+        $notes = $this->findBy(['type' => TypePage::News, 'publiee' => true]);
+        usort($notes, fn (Page $a, Page $b) => version_compare(ltrim($b->getCle(), 'v'), ltrim($a->getCle(), 'v')));
+
+        return $notes;
+    }
+
+    /** @return list<string> les clés de notesPubliees() */
     public function versionsPubliees(): array
     {
-        $cles = array_column($this->createQueryBuilder('p')
-            ->select('p.cle')
-            ->where('p.type = :type AND p.publiee = true')
-            ->setParameter('type', TypePage::News)
-            ->getQuery()->getArrayResult(), 'cle');
-        usort($cles, fn ($a, $b) => version_compare(ltrim($b, 'v'), ltrim($a, 'v')));
-
-        return $cles;
+        return array_map(fn (Page $p) => $p->getCle(), $this->notesPubliees());
     }
 }

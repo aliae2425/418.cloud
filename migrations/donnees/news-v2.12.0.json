@@ -7,14 +7,33 @@
   "date": "2026-11-04 12:47:56",
   "sections": [
     {
-      "ancre": "ameliore",
-      "titre": "Amélioré",
+      "ancre": "en-bref",
+      "titre": "En bref",
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Dupliquer</strong> : nouveau jeton <code>{i}</code>, qui numérote toutes les copies à la suite, alors que <code>{n}</code> repart à 1 pour chaque source. <a href=\"/wiki/nommage\">Voir la doc</a></li></ul>"
+          "html": "<p>Un nouveau jeton, {i}, numérote toutes les copies à la suite dans Dupliquer.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": []
+    },
+    {
+      "ancre": "jeton-i",
+      "titre": "Jeton {i}",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Dans <strong>Dupliquer feuilles</strong> et <strong>Dupliquer vues</strong> (onglet 418 › panneau Tools), page de nommage, champs Préfixe, Remplacer et Suffixe.</p><p><code>{n}</code> repart à 1 pour chaque élément source ; <code>{i}</code> compte toutes les copies créées, à la suite. Avec deux feuilles dupliquées deux fois chacune, <code>{n}</code> donne 1, 2, 1, 2 et <code>{i}</code> donne 1, 2, 3, 4. L'aperçu le montre avant la création.</p><p>Dans Renommer et Matériaux, <code>{i}</code> vaut <code>{n}</code> : le rang de la ligne.</p><p>En savoir plus : <a href=\"/wiki/nommage#jetons-renommer\">Jetons de Renommer et Dupliquer</a></p>"
         }
       ]
     }

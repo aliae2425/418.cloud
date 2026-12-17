@@ -7,6 +7,18 @@
   "date": "2026-08-31 11:11:27",
   "sections": [
     {
+      "ancre": "en-bref",
+      "titre": "En bref",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Correctif de l'export feuille par feuille : ce qui est affiché est désormais ce qui est exporté.</p>"
+        }
+      ]
+    },
+    {
       "ancre": "corrige",
       "titre": "Corrigé",
       "niveau": 1,
@@ -14,7 +26,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Export</strong> : en export manuel, seules les feuilles visibles après filtre et recherche partent à l'export (auparavant, tout le document).</li><li><strong>Export</strong> : nouvelle case « Masquer les non sélectionnées » pour vérifier exactement ce qui sera exporté.</li></ul>"
+          "html": "<ul><li><strong>Export</strong> : en export feuille par feuille, seules les feuilles visibles après filtre et recherche partent à l'export. Auparavant, tout le document partait.</li><li><strong>Export</strong> : nouvelle case <strong>Masquer les non sélectionnées</strong>, pour ne garder à l'écran que les feuilles cochées PDF ou DWG et vérifier exactement ce qui sortira.</li></ul>"
         }
       ]
     }

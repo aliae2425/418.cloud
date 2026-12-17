@@ -7,14 +7,33 @@
   "date": "2026-11-30 11:24:39",
   "sections": [
     {
-      "ancre": "ameliore",
-      "titre": "Amélioré",
+      "ancre": "en-bref",
+      "titre": "En bref",
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Export</strong> : les jetons de nommage acceptent un filtre <code>{jeton|regex}</code> pour n'extraire qu'une partie de la valeur (par exemple <code>{numero|\\d+}</code>). <a href=\"/wiki/nommage\">Voir la doc</a></li></ul>"
+          "html": "<p>Les noms de fichiers d'Export peuvent reprendre une partie seulement d'une valeur, grâce à un filtre par expression régulière.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": []
+    },
+    {
+      "ancre": "filtre-regex",
+      "titre": "Filtre regex dans les jetons",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Dans Export, page <strong>Paramètres</strong> › <strong>Nommage des fichiers</strong>, cliquez le crayon pour ouvrir l'éditeur. Tout jeton accepte un filtre après une barre verticale : <code>{jeton|regex}</code>.</p><ol><li>Cliquez le badge <strong>extrait (regex)</strong> : le gabarit <code>{jeton|regex}</code> s'insère au curseur.</li><li>Remplacez <code>jeton</code> par le jeton voulu, et <code>regex</code> par l'expression.</li><li>Relisez l'aperçu, qui suit chaque frappe, puis cliquez <strong>Enregistrer</strong>.</li></ol><p>Si la regex a un groupe entre parenthèses, 418 garde le premier groupe ; sinon, toute la correspondance. Exemples : <code>{numero|\\d+}</code> transforme A101 en 101, <code>{param:Phase|^\\w+}</code> ne garde que le premier mot du paramètre Phase. Si rien ne correspond, ou si la regex est invalide, le jeton donne un texte vide, et l'erreur est notée dans <code>data/418.log</code>.</p><p>En savoir plus : <a href=\"/wiki/nommage#filtre-regex\">Le filtre regex</a></p>"
         }
       ]
     },
@@ -26,7 +45,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Démarrage</strong> : l'option « Load Beta Tools » de pyRevit est de nouveau lue correctement au chargement de l'extension.</li></ul>"
+          "html": "<ul><li><strong>Démarrage</strong> : l'option <strong>Load Beta Tools</strong> de pyRevit est de nouveau lue correctement au chargement de l'extension.</li></ul>"
         }
       ]
     }

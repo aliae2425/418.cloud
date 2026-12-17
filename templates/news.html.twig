@@ -1,21 +1,48 @@
 {% extends 'site.html.twig' %}
-{% block titre %}418 · Nouveautés{% endblock %}
+{% block titre %}{{ page ? page.titre ~ ' · ' : '' }}418 · Nouveautés{% endblock %}
 {% block contenu %}
 <div class="mq-int mq-page">
+  {# --- Les versions, par mois ; sous la note lue, ses sections (comme la doc) --- #}
+  {% set noms = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] %}
   <aside class="mq-page-nav" aria-label="Versions">
-    <p class="mq-page-nav-titre">Versions</p>
-    <ul>
-      {% for v in versions %}
-        <li><a href="/news/{{ v }}"{{ page and v == page.cle ? ' aria-current="page"' }}>{{ v }}</a></li>
-      {% endfor %}
-    </ul>
+    {% set mois = null %}
+    {% for n in notes %}
+      {% set m = noms[n.majLe|date('n') - 1]|capitalize ~ ' ' ~ n.majLe|date('Y') %}
+      {% if m != mois %}
+        {% if mois is not null %}</ul>{% endif %}
+        {% set mois = m %}
+        <p class="mq-page-nav-titre">{{ m }}</p>
+        <ul>
+      {% endif %}
+      <li>
+        <a href="/news/{{ n.cle }}"{{ page and n.cle == page.cle ? ' aria-current="page"' }}>{{ n.cle }}</a>
+        {% if page and n.cle == page.cle and sections %}
+          <ul class="mq-page-toc">
+            {% for s in sections %}<li><a class="niveau-{{ s.niveau }}" href="#{{ s.ancre }}">{{ s.titre }}</a></li>{% endfor %}
+          </ul>
+        {% endif %}
+      </li>
+      {% if loop.last %}</ul>{% endif %}
+    {% endfor %}
   </aside>
 
   <article class="mq-page-contenu">
-    <nav class="mq-fil" aria-label="Fil d'Ariane"><a href="/">418</a><span>/</span><a href="/news/">Nouveautés</a></nav>
+    <nav class="mq-fil" aria-label="Fil d'Ariane">
+      <a href="/news/">Nouveautés</a>{% if page %}<span>/</span><span aria-current="page">{{ page.cle }}</span>{% endif %}
+    </nav>
     {% if page %}
       <h1>{{ page.titre }}</h1>
+      <p class="mq-maj">Publiée le {{ page.majLe|date('j') }} {{ noms[page.majLe|date('n') - 1] }} {{ page.majLe|date('Y') }}</p>
       {% for s in sections %}{{ rendu.section(s)|raw }}{% endfor %}
+
+      <nav class="mq-suite" aria-label="Versions voisines">
+        {% if precedente %}
+          <a class="carte carte--lien" href="/news/{{ precedente.cle }}"><span class="carte-etiquette">← Version précédente</span><strong class="carte-titre">{{ precedente.titre }}</strong></a>
+        {% else %}<span></span>{% endif %}
+        {% if suivante %}
+          <a class="carte carte--lien mq-suite-droite" href="/news/{{ suivante.cle }}"><span class="carte-etiquette">Version suivante →</span><strong class="carte-titre">{{ suivante.titre }}</strong></a>
+        {% endif %}
+      </nav>
     {% elseif demandee %}
       <h1>Pas encore de note pour {{ demandee }}</h1>
       <p class="mq-chapeau">Les nouveautés de cette version ne sont pas encore publiées.</p>
@@ -26,4 +53,11 @@
     <p><a class="lien-fleche" href="https://github.com/aliae2425/418.extension/releases" target="_blank" rel="noopener">Toutes les versions sur GitHub</a></p>
   </article>
 </div>
+<script>
+const liens = [...document.querySelectorAll('.mq-page-toc a')];
+const obs = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) liens.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
+}), {rootMargin: '0px 0px -70% 0px'});
+document.querySelectorAll('.mq-page-contenu section').forEach(s => obs.observe(s));
+</script>
 {% endblock %}

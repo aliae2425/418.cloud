@@ -7,26 +7,49 @@
   "date": "2026-09-18 17:00:00",
   "sections": [
     {
-      "ancre": "nouveau",
-      "titre": "Nouveau",
+      "ancre": "en-bref",
+      "titre": "En bref",
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Audit</strong> : tableau de bord de la maquette (avertissements, purge, vues et feuilles, imports CAD, nommage) avec score et rapport HTML, visible avec l'option « Load Beta Tools » de pyRevit (bêta). <a href=\"/wiki/audit\">Voir la doc</a></li></ul>"
+          "html": "<p>Dupliquer feuilles crée plusieurs copies d'un coup, dans l'ordre naturel des numéros. Audit, un bilan de santé du modèle, est disponible avec les outils bêta de pyRevit.</p>"
         }
       ]
     },
     {
-      "ancre": "ameliore",
-      "titre": "Amélioré",
+      "ancre": "nouveau",
+      "titre": "Nouveau",
       "niveau": 1,
+      "web_seulement": false,
+      "blocs": []
+    },
+    {
+      "ancre": "copies-multiples",
+      "titre": "Plusieurs copies par feuille",
+      "niveau": 2,
       "web_seulement": false,
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Dupliquer</strong> : nombre de copies par feuille, et tri naturel des numéros de feuilles et des noms de vues (A9 avant A10). <a href=\"/wiki/dupliquer\">Voir la doc</a></li><li><strong>Dupliquer</strong> : l'aperçu s'affiche sous le nommage et l'aide mentionne le jeton <code>{n}</code>.</li></ul>"
+          "html": "<p>Onglet 418 › panneau <strong>Tools</strong> › <strong>Dupliquer feuilles</strong>.</p><ol><li>Page <strong>Sélection</strong> : cochez les feuilles, puis <strong>Suivant</strong>.</li><li>Page <strong>Paramètres</strong> : choisissez le mode de duplication des vues et saisissez le nombre de <strong>Copies</strong> par feuille.</li><li>Page <strong>Nommage</strong> : réglez le numéro et le nom des copies. <code>{n}</code> donne le numéro de la copie : avec le suffixe <code>-{n}</code>, deux copies de A101 donnent A101-1 et A101-2.</li><li>Relisez l'aperçu, placé sous les champs de nommage, puis lancez la duplication.</li></ol><p>Les feuilles et les vues sont traitées dans l'ordre naturel : A9 avant A10.</p><p>En savoir plus : <a href=\"/wiki/dupliquer#dupliquer-feuilles\">Dupliquer feuilles</a></p>"
+        }
+      ]
+    },
+    {
+      "ancre": "audit",
+      "titre": "Audit du modèle (bêta)",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Onglet 418 › panneau <strong>Audit</strong> › <strong>Audit</strong>. Le panneau n'apparaît que si <strong>Load Beta Tools</strong> est coché dans les réglages de pyRevit.</p><ol><li>Cliquez <strong>Audit</strong> : l'analyse se lance avec une barre de progression.</li><li>Lisez la vue d'ensemble : un score sur 100, le nombre de problèmes et de problèmes critiques, leur répartition par thème (avertissements, imports et liens CAD, vues et feuilles, éléments à purger, nommage).</li><li>Parcourez les principaux problèmes critiques, puis le détail par thème. <strong>Voir</strong> sélectionne l'élément dans Revit.</li><li><strong>Exporter le rapport</strong> écrit un fichier HTML à transmettre tel quel. <strong>Relancer l'audit</strong> refait l'analyse.</li></ol><p>Audit relève, il ne corrige rien. Les règles (convention de nommage, gravités) s'adaptent avec un fichier <code>audit_rules.json</code> placé dans le dossier du bouton.</p><p>En savoir plus : <a href=\"/wiki/audit#utiliser\">Audit du modèle</a></p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la fenêtre Audit : le score, la répartition par thème et la liste des principaux problèmes critiques.</p></blockquote>"
         }
       ]
     }

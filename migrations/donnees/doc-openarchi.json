@@ -86,7 +86,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<p>Glissez des fichiers sur le volet : ils s'attachent au prochain message. Un <strong>×</strong> retire chacun. <strong>Ctrl+V</strong> d'une capture d'écran dans la saisie fait de même.</p><ul><li><strong>Images</strong> (png, jpg, gif, webp) : le modèle voit l'image.</li><li><strong>Autres fichiers</strong> (dwg, pdf, ifc, xlsx…) : seul leur chemin local est envoyé. Le modèle peut agir dessus avec ses outils, mais il ne lit pas leur contenu.</li></ul>"
+          "html": "<p>Glissez des fichiers sur le volet : ils s'attachent au prochain message. Un <strong>×</strong> retire chacun. <strong>Ctrl+V</strong> d'une capture d'écran dans la saisie fait de même.</p><ul><li><strong>Images</strong> (png, jpg, gif, webp) et <strong>PDF</strong> : le modèle reçoit le fichier lui-même, et voit l'image ou lit le PDF.</li><li><strong>Autres fichiers</strong> (dwg, ifc, xlsx…) : seul leur chemin local est envoyé. Le modèle peut agir dessus avec ses outils, mais il ne lit pas leur contenu.</li></ul>"
         }
       ]
     },

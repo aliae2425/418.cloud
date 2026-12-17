@@ -7,6 +7,41 @@
   "date": "2026-10-20 12:18:21",
   "sections": [
     {
+      "ancre": "en-bref",
+      "titre": "En bref",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Vous voyez et choisissez l'ordre des feuilles d'un carnet avant l'export. Par défaut, il suit l'ordre naturel des numéros.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": []
+    },
+    {
+      "ancre": "ordre-d-impression",
+      "titre": "Ordre d'impression",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Dans Export, page <strong>Par jeu</strong> : chaque carte liste ses feuilles dans l'ordre où elles sortiront. Pour le changer :</p><ol><li>Cliquez le bouton <strong>⇅</strong> de la carte. La fenêtre <strong>Ordre d'impression</strong> s'ouvre.</li><li>Glissez une ligne pour la déplacer, ou utilisez les flèches haut et bas.</li><li><strong>Trier par numéro</strong> revient à l'ordre naturel.</li><li>Cliquez <strong>Appliquer</strong>.</li></ol><p>En page <strong>Feuille par feuille</strong>, le bouton <strong>Ordre…</strong> ouvre la même fenêtre pour les feuilles affichées : c'est l'ordre des pages du PDF combiné.</p><p>En savoir plus : <a href=\"/wiki/export#ordre-et-feuilles-exclues\">Ordre d'impression</a></p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la fenêtre « Ordre d'impression » d'un jeu, une ligne en cours de glisser-déposer.</p></blockquote>"
+        }
+      ]
+    },
+    {
       "ancre": "ameliore",
       "titre": "Amélioré",
       "niveau": 1,
@@ -14,7 +49,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Export</strong> : les feuilles d'un carnet suivent un tri naturel (A9 avant A10, 20 avant 100), y compris le PDF combiné du mode manuel.</li><li><strong>Export</strong> : l'ordre d'impression d'un jeu se consulte et se réorganise dans une fenêtre dédiée, par glisser-déposer ou avec les flèches. <a href=\"/wiki/export\">Voir la doc</a></li></ul>"
+          "html": "<ul><li><strong>Export</strong> : les feuilles d'un carnet et du PDF combiné suivent l'ordre naturel des numéros (A9 avant A10, 20 avant 100), et non plus l'ordre alphabétique.</li></ul>"
         }
       ]
     }

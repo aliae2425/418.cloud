@@ -7,14 +7,61 @@
   "date": "2026-08-28 11:44:24",
   "sections": [
     {
-      "ancre": "nouveau",
-      "titre": "Nouveau",
+      "ancre": "en-bref",
+      "titre": "En bref",
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
         {
           "type": "texte",
-          "html": "<p>Un nouvel outil pour auditer, renommer et remplacer les matériaux de la maquette.</p><ul><li><strong>Matériaux</strong> : nouvel outil dans le panneau Manage, avec vignettes fidèles à Revit et compteur d'usages. <a href=\"/wiki/materiaux\">Voir la doc</a></li><li><strong>Matériaux</strong> : onglet Audit avec score sur 100, indicateurs et contrôle des hachures de coupe et de surface.</li><li><strong>Matériaux</strong> : renommage en masse (expression régulière, liste cochable) et remplacement d'un matériau par un autre dans la maquette, filtrable par catégorie.</li><li><strong>Matériaux</strong> : éditeur de matériau avec aperçu de hachure à plusieurs échelles, choix du motif dans une fenêtre avec recherche, sélecteur de couleur.</li></ul>"
+          "html": "<p>Un nouvel outil, Matériaux, réunit dans une fenêtre l'audit, l'édition, le renommage et le remplacement des matériaux du modèle. Aligner accepte désormais les éléments épinglés comme référence.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": []
+    },
+    {
+      "ancre": "materiaux",
+      "titre": "Matériaux",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Onglet 418 › panneau <strong>Manage</strong> › <strong>Matériaux</strong>. La fenêtre a quatre onglets sur le rail de gauche : <strong>Audit</strong>, <strong>Matériaux</strong>, <strong>Renommer</strong> et <strong>Remplacer</strong>. Chaque onglet garde sa propre sélection.</p><p><strong>Audit</strong> fait l'état des lieux à l'ouverture, sans rien modifier : matériaux utilisés ou non, sans instance, apparences partagées, noms proches, fiches sans classe ou sans motif. Un score sur 100 résume le tout ; les points retirés portent sur les non utilisés (50 au plus), les doublons (35 au plus) et les fiches incomplètes (15 au plus). Des groupes repliables listent les matériaux qui se ressemblent, et les hachures de coupe et de surface identiques.</p><p>En savoir plus : <a href=\"/wiki/materiaux#onglet-audit\">L'onglet Audit</a></p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'onglet Audit de Matériaux : le score sur 100, les compteurs et un groupe « Noms proches » déplié.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "editer-un-materiau",
+      "titre": "Éditer un matériau",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Dans l'onglet <strong>Matériaux</strong>, chaque matériau a sa carte, avec la vignette de son motif de surface et de coupe.</p><ol><li>Sélectionnez une carte, puis cliquez <strong>Éditer le matériau</strong>.</li><li>Modifiez l'identité (nom, classe), la couleur graphique, la transparence, l'apparence en rendu, ou les motifs de surface et de coupe.</li><li>Pour un motif, cliquez le champ : une fenêtre liste les motifs avec une recherche. Double-cliquez une ligne pour valider. La couleur ouvre un sélecteur.</li><li>Cliquez <strong>Enregistrer</strong>.</li></ol><p>L'aperçu des hachures est dessiné à partir de leur géométrie : un motif de dessin à sa taille réelle d'impression, un motif de modèle côte à côte à plusieurs échelles. Revit n'accepte un motif de modèle qu'au premier plan de surface : les autres emplacements ne le proposent pas.</p><p>En savoir plus : <a href=\"/wiki/materiaux#editeur\">Éditer un matériau</a></p>"
+        }
+      ]
+    },
+    {
+      "ancre": "renommer-et-remplacer",
+      "titre": "Renommer et remplacer des matériaux",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p><strong>Renommer</strong> : cochez les matériaux (le menu de sélection propose Tout, Aucun, Utilisés, Non utilisés, Sans instance), remplissez Préfixe, Rechercher, Remplacer par et Suffixe, relisez la colonne <strong>Nouveau nom</strong>, puis cliquez <strong>Renommer</strong>. Rechercher est toujours lu comme une expression régulière. <strong>Cochés seulement</strong> masque le reste de la liste.</p><p><strong>Remplacer</strong> : cochez à gauche les matériaux sources, cliquez à droite le matériau cible, réglez la portée par catégorie, puis cliquez <strong>Analyser</strong> pour voir ce qui sera touché, et <strong>Remplacer</strong>. Plusieurs sources pour une cible permettent de fusionner des doublons. Les couches des structures composées (murs, sols, toits, plafonds) sont prises en compte.</p><p>En savoir plus : <a href=\"/wiki/materiaux#onglet-remplacer\">L'onglet Remplacer</a></p>"
         }
       ]
     },
@@ -26,7 +73,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Aligner</strong> : les éléments épinglés servent désormais de référence fixe au lieu d'interrompre la commande.</li></ul>"
+          "html": "<ul><li><strong>Aligner</strong> : les éléments épinglés ne bloquent plus la commande. Ils restent en place et servent de référence : la cible est calculée sur eux, et en répartition chacun devient un point fixe.</li></ul>"
         }
       ]
     }

@@ -79,14 +79,18 @@ final class SiteController
     #[Route('/news/{version}', name: 'news_version', requirements: ['version' => Page::REGEX_VERSION])]
     public function news(?string $version = null): Response
     {
-        $versions = $this->pages->versionsPubliees();
-        $cle = $version ?? $versions[0] ?? null;
-        $page = $cle === null ? null : $this->pages->publiee(TypePage::News, $cle);
+        $notes = $this->pages->notesPubliees();
+        $i = $version === null ? ($notes ? 0 : false)
+            : array_search($version, array_map(fn (Page $p) => $p->getCle(), $notes), true);
+        $page = $i === false ? null : $notes[$i];
 
         return $this->page('news.html.twig', [
-            'versions' => $versions,
+            'notes' => $notes,
             'page' => $page,
             'demandee' => $page ? null : $version,
+            // Plus ancienne à gauche, plus récente à droite, comme une frise.
+            'precedente' => $page ? ($notes[$i + 1] ?? null) : null,
+            'suivante' => $page && $i > 0 ? $notes[$i - 1] : null,
             'sections' => $page ? $this->rendu->sections($page, pourApi: false) : [],
         ]);
     }

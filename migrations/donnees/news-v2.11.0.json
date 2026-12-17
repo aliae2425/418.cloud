@@ -7,14 +7,33 @@
   "date": "2026-10-20 15:41:36",
   "sections": [
     {
-      "ancre": "ameliore",
-      "titre": "Amélioré",
+      "ancre": "en-bref",
+      "titre": "En bref",
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Export</strong> : nouveau badge PDF entre EXPORT et CARNET. Le format devient un choix : un jeu peut désormais partir en DWG seul.</li></ul>"
+          "html": "<p>Un badge PDF rejoint les badges des jeux : le format devient un choix, et un jeu peut sortir en DWG seul.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": []
+    },
+    {
+      "ancre": "badge-pdf",
+      "titre": "Badge PDF",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Dans Export, page <strong>Par jeu</strong>, chaque carte porte désormais quatre badges, qui se lisent comme une phrase :</p><ul><li><strong>EXPORT</strong> : le jeu part ;</li><li><strong>PDF</strong> et <strong>DWG</strong> : sous quel format ;</li><li><strong>CARNET</strong> : le PDF est assemblé en un seul fichier.</li></ul><p>PDF est allumé par défaut, y compris sur les jeux déjà réglés : vos exports existants ne changent pas. Pour sortir un jeu en DWG seul, allumez EXPORT et DWG, et éteignez PDF.</p><p>En savoir plus : <a href=\"/wiki/badges-export#les-quatre-badges\">Les quatre badges</a></p>"
         }
       ]
     }

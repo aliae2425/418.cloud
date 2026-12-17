@@ -7,14 +7,49 @@
   "date": "2026-08-26 11:47:14",
   "sections": [
     {
-      "ancre": "nouveau",
-      "titre": "Nouveau",
+      "ancre": "en-bref",
+      "titre": "En bref",
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
         {
           "type": "texte",
-          "html": "<p>Deux nouveaux outils au ruban et des listes de sélection plus rapides à parcourir.</p><ul><li><strong>Aligner</strong> : alignement à gauche, à droite, en haut, en bas, au centre, et répartition horizontale ou verticale des éléments sélectionnés. <a href=\"/wiki/aligner\">Voir la doc</a></li><li><strong>Import SVG</strong> : importe un fichier SVG dans la vue à la largeur choisie, via un DXF temporaire décomposé en lignes. Un avertissement prévient avant une décomposition vouée à échouer. <a href=\"/wiki/images-svg\">Voir la doc</a></li></ul>"
+          "html": "<p>Deux outils de mise en page arrivent : Aligner, pour caler des éléments les uns sur les autres dans une vue, et Importer SVG, pour faire entrer un dessin vectoriel. Les listes de Dupliquer et Renommer gagnent une recherche et la sélection multiple.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": []
+    },
+    {
+      "ancre": "aligner",
+      "titre": "Aligner, centrer, répartir",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Onglet 418 › panneau <strong>Align</strong>, huit boutons : aligner à gauche, à droite, en haut, en bas, centrer horizontalement ou verticalement, répartir horizontalement ou verticalement.</p><ol><li>Dans la vue active, sélectionnez au moins 2 éléments (au moins 3 pour répartir).</li><li>Cliquez le bouton voulu. Le déplacement est immédiat, sans fenêtre.</li></ol><p>L'alignement se cale sur le bord extrême de la sélection : le plus à gauche, le plus haut… Centrer place le centre de chaque élément sur le milieu de l'étendue de la sélection. Répartir espace également les centres entre les deux éléments extrêmes, qui ne bougent pas. Les axes sont ceux de la vue active.</p><p>Tout tient en une transaction, « Aligner la sélection » : un Ctrl+Z l'annule en entier. Dans cette version, les éléments épinglés sont laissés de côté.</p><p>En savoir plus : <a href=\"/wiki/aligner#utiliser\">Aligner, centrer, répartir</a></p>"
+        }
+      ]
+    },
+    {
+      "ancre": "importer-svg",
+      "titre": "Importer SVG",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Onglet 418 › panneau <strong>Tools</strong> › <strong>Importer SVG</strong>. Revit ne lit pas le SVG : 418 le convertit en un DXF temporaire, l'importe dans la vue, puis lance sa décomposition en lignes Revit.</p><ol><li>Ouvrez un plan, une coupe, une élévation, une vue de détail ou une vue de dessin.</li><li>Cliquez <strong>Importer SVG</strong> et choisissez le fichier <code>.svg</code>.</li><li>Saisissez la largeur voulue, en millimètres (100 par défaut). Le ratio est conservé.</li><li>Cliquez dans la vue le point d'insertion : le coin haut-gauche du dessin.</li></ol><p>Seuls les contours sont importés : les remplissages, les textes et les images intégrées sont ignorés. Au-delà de 10 000 sommets, Revit ne sait pas décomposer l'import : 418 vous prévient et le laisse en un bloc. La largeur saisie est une largeur dans le modèle : sur une feuille, elle apparaît divisée par l'échelle de la vue.</p><p>En savoir plus : <a href=\"/wiki/images-svg#svg-utiliser\">Importer SVG</a></p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la fenêtre de largeur cible d'Importer SVG, avec le rappel de la taille du tracé source.</p></blockquote>"
         }
       ]
     },
@@ -26,7 +61,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Dupliquer</strong> et <strong>Renommer</strong> : recherche et sélection multiple avec Maj / Ctrl dans la page de sélection des feuilles et des vues.</li><li><strong>Dupliquer</strong> et <strong>Renommer</strong> : remplacement par expression régulière et jetons de nommage, avec aide au survol ; <code>{n}</code> numérote les copies.</li><li><strong>Export</strong> : la fenêtre de nommage propose les paramètres du projet comme jetons.</li></ul>"
+          "html": "<ul><li><strong>Dupliquer</strong> et <strong>Renommer</strong> : la page de sélection des feuilles et des vues a une recherche, et la sélection multiple avec Maj et Ctrl.</li><li><strong>Dupliquer</strong> et <strong>Renommer</strong> : le champ Rechercher accepte les expressions régulières, et une icône d'aide rappelle les jetons disponibles ; <code>{n}</code> numérote les copies.</li><li><strong>Export</strong> : l'éditeur de nommage des fichiers propose les paramètres des Informations du projet comme jetons.</li></ul>"
         }
       ]
     },
@@ -38,7 +73,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Export</strong> : l'export PDF/DWG refonctionne et le recadrage d'image est rétabli.</li><li><strong>Import SVG</strong> : l'import CAD est désépinglé avant décomposition, et le recalage ne peut plus faire échouer l'import.</li></ul>"
+          "html": "<ul><li><strong>Export</strong> : l'export PDF et DWG refonctionne, et ImageCrop est rétabli.</li></ul>"
         }
       ]
     }

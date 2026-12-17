@@ -7,14 +7,37 @@
   "date": "2026-10-06 16:42:46",
   "sections": [
     {
-      "ancre": "nouveau",
-      "titre": "Nouveau",
+      "ancre": "en-bref",
+      "titre": "En bref",
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>OpenArchi</strong> : panneau de discussion avec une IA connectée à la maquette : connexion ChatGPT par navigateur, commandes /connect, /model et /logout, autocomplétion, texte copiable (bêta). <a href=\"/wiki/openarchi\">Voir la doc</a></li></ul>"
+          "html": "<p>Première version d'OpenArchi, un chat dans Revit qui voit la maquette et peut y agir, réservé aux outils bêta. Le ruban reçoit de nouvelles icônes.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": []
+    },
+    {
+      "ancre": "openarchi",
+      "titre": "OpenArchi (bêta)",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Onglet 418 › panneau <strong>OpenArchi</strong> › <strong>Chat</strong>, avec <strong>Load Beta Tools</strong> coché dans pyRevit. Le bouton ouvre un volet ancrable : posez-le où vous voulez, il y reste.</p><ol><li>Tapez <code>/connect</code> : la liste s'ouvre au-dessus du champ de saisie.</li><li>Choisissez <strong>OpenAI › Navigateur</strong>. Le navigateur s'ouvre, vous vous connectez avec votre abonnement ChatGPT, puis le volet enchaîne sur le choix du modèle.</li><li>Posez votre question en français, par exemple « sur quelle vue je suis ? ».</li></ol><p>Le modèle dispose de 17 outils pour lire le projet ouvert ou le modifier, et les appelle seul. Le pied du volet indique le fournisseur, la connexion et le modèle. Les commandes : <code>/connect</code>, <code>/model</code> (ou <code>/model &lt;nom&gt;</code>), <code>/logout</code>, <code>/journal</code>, <code>/aide</code>. Tab complète, Entrée envoie. Le texte des réponses se sélectionne et se copie. Dans cette version, seule la connexion par navigateur donne accès aux outils ; les autres fournisseurs sont listés mais grisés.</p><p>En savoir plus : <a href=\"/wiki/openarchi#ou-le-trouver\">OpenArchi</a></p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : le volet OpenArchi ancré dans Revit, avec une question, la réponse et le pied du volet indiquant le modèle.</p></blockquote>"
         }
       ]
     },
@@ -26,7 +49,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Ruban</strong> : icônes redessinées, panneau Export replacé.</li><li><strong>Aligner</strong> : les infobulles décrivent ce que fait réellement chaque bouton.</li></ul>"
+          "html": "<ul><li><strong>Ruban</strong> : nouvelles icônes pour l'ensemble des boutons, et panneau Export replacé.</li><li><strong>Aligner</strong> : les infobulles décrivent ce que fait réellement chaque bouton (bord extrême de la sélection, et non de la vue).</li></ul>"
         }
       ]
     }

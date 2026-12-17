@@ -142,6 +142,7 @@ verifier('doc : précédente dans l\'ordre de lecture', str_contains($c, '← Pr
 verifier('doc : brouillon → 404', requete("$site/wiki/brouillon")[0] === 404);
 [$s, , $c] = requete("$site/news/");
 verifier('news/ : la plus récente', $s === 200 && str_contains($c, 'Nouveautés v2.10.0') && !str_contains($c, 'v2.11.0'));
+verifier('news : par mois, sections sous la note, version précédente', str_contains($c, '>Décembre 2026<') && str_contains($c, 'href="#nouveau"') && str_contains($c, '← Version précédente') && !str_contains($c, 'Version suivante →'));
 verifier('news sans barre', requete("$site/news")[0] === 200);
 [$s, , $c] = requete("$site/news/v9.9.9?theme=clair");
 verifier('version inconnue → 200 pas encore de note', $s === 200 && str_contains($c, 'Pas encore de note'));

@@ -7,6 +7,18 @@
   "date": "2026-08-31 11:40:31",
   "sections": [
     {
+      "ancre": "en-bref",
+      "titre": "En bref",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>L'export ne remplace plus un fichier existant sans vous le demander.</p>"
+        }
+      ]
+    },
+    {
       "ancre": "ameliore",
       "titre": "Amélioré",
       "niveau": 1,
@@ -14,7 +26,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Export</strong> : si un fichier existe déjà, l'export demande quoi faire : écraser ce fichier, tout écraser, ou ne rien écraser (puis ajouter (1), (2)… au nom, ou arrêter). S'applique aussi à l'export manuel.</li></ul>"
+          "html": "<ul><li><strong>Export</strong> : si un fichier du même nom existe déjà, l'export demande : <strong>Oui</strong> (ce fichier), <strong>Oui pour tous</strong>, ou <strong>Non</strong>. Non vaut pour tout l'export et propose d'ajouter (1), (2)… à la fin du nom ou d'arrêter. S'applique aussi à l'export feuille par feuille, qui renommait jusqu'ici sans prévenir.</li></ul>"
         }
       ]
     }

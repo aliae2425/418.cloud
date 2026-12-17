@@ -7,26 +7,61 @@
   "date": "2026-09-18 11:52:45",
   "sections": [
     {
-      "ancre": "nouveau",
-      "titre": "Nouveau",
+      "ancre": "en-bref",
+      "titre": "En bref",
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
         {
           "type": "texte",
-          "html": "<p>L'export par jeu ne dépend plus des paramètres de la maquette, et les réglages s'enregistrent en profils.</p><ul><li><strong>Export</strong> : profils d'export, pour enregistrer et rappeler un ensemble de réglages sous un nom. <a href=\"/wiki/badges-export\">Voir la doc</a></li></ul>"
+          "html": "<p>L'export par jeu se règle avec des badges dans la fenêtre, sans écrire dans la maquette : il fonctionne donc aussi en travail collaboratif. Les réglages d'export s'enregistrent en profils, à rappeler ou à partager.</p>"
         }
       ]
     },
     {
-      "ancre": "ameliore",
-      "titre": "Amélioré",
+      "ancre": "nouveau",
+      "titre": "Nouveau",
       "niveau": 1,
+      "web_seulement": false,
+      "blocs": []
+    },
+    {
+      "ancre": "badges-des-jeux",
+      "titre": "Badges des jeux de feuilles",
+      "niveau": 2,
       "web_seulement": false,
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Export</strong> : en mode « Par jeu », les badges EXPORT / CARNET / DWG se cochent directement dans la fenêtre. Rien n'est écrit dans la maquette, ce qui évite les blocages en maquette partagée ; les paramètres Oui/Non des jeux ne servent plus qu'à pré-remplir les badges.</li><li><strong>Export</strong> : la durée de l'export s'affiche à la fin.</li></ul>"
+          "html": "<p>Onglet 418 › panneau <strong>Export</strong> › <strong>Export</strong>, page <strong>Par jeu</strong> du rail. Chaque jeu de feuilles a sa carte, avec trois badges cliquables :</p><ul><li><strong>EXPORT</strong> : le jeu part à l'export, en PDF, un fichier par feuille ;</li><li><strong>CARNET</strong> : les PDF du jeu sont assemblés en un seul fichier ;</li><li><strong>DWG</strong> : le jeu sort aussi en DWG, un fichier par feuille.</li></ul><p>Les badges sont mémorisés sur votre poste, par nom de jeu, et ne sont jamais écrits dans la maquette. Les paramètres Oui/Non des jeux ne servent plus qu'à pré-remplir les badges à l'ouverture. Le rail ne compte plus que trois pages : Par jeu, Feuille par feuille et Paramètres.</p><p>En savoir plus : <a href=\"/wiki/badges-export#badges-pas-parametres\">Badges des jeux de feuilles</a></p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la page « Par jeu » d'Export, avec deux cartes de jeu et leurs badges EXPORT, CARNET et DWG, l'un allumé, l'autre non.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "profils-d-export",
+      "titre": "Profils d'export",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Dans Export, page <strong>Paramètres</strong> › <strong>Profils</strong>. Un profil enregistre sous un nom les motifs de nommage, les setups d'impression PDF et DWG, et les options d'organisation des dossiers.</p><ol><li>Réglez Export comme il vous convient.</li><li>Cliquez <strong>Enregistrer…</strong> et donnez un nom au profil.</li><li>Plus tard, choisissez-le dans <strong>Profil actif</strong> : ses réglages s'appliquent d'un coup.</li></ol><p><strong>Exporter…</strong> écrit les réglages courants dans un fichier à envoyer à un collègue, qui l'ajoute avec <strong>Importer…</strong>. <strong>Supprimer</strong> retire le profil actif, en gardant les réglages en cours. Le profil <strong>Défaut</strong>, toujours présent, nomme les feuilles <code>{numero}_{nom}</code> et les carnets <code>{titre}</code>. Un profil ne contient ni le dossier de destination ni les badges des jeux.</p><p>En savoir plus : <a href=\"/wiki/reglages#gerer-les-profils\">Gérer les profils</a></p>"
+        }
+      ]
+    },
+    {
+      "ancre": "et-aussi",
+      "titre": "Et aussi",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Export</strong> : la fenêtre de fin affiche la durée de l'export.</li></ul>"
         }
       ]
     },
@@ -38,7 +73,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Export</strong> : les badges des jeux dont le titre contient un accent sont bien conservés.</li></ul>"
+          "html": "<ul><li><strong>Export</strong> : les badges d'un jeu dont le titre contient un accent sont bien mémorisés.</li></ul>"
         }
       ]
     }

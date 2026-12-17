@@ -7,14 +7,97 @@
   "date": "2026-12-08 09:35:16",
   "sections": [
     {
-      "ancre": "nouveau",
-      "titre": "Nouveau",
+      "ancre": "en-bref",
+      "titre": "En bref",
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
         {
           "type": "texte",
-          "html": "<p>Les jeux de feuilles se dupliquent et se renomment, l'export vérifie la date du cartouche et le ruban est réorganisé.</p><ul><li><strong>Dupliquer</strong> : duplication d'un jeu de feuilles, qui crée un nouveau jeu avec les copies de ses feuilles et de leurs vues, renommées. <a href=\"/wiki/dupliquer\">Voir la doc</a></li><li><strong>Renommer</strong> : renommage d'un jeu et, au choix, de ses feuilles et de leurs vues. <a href=\"/wiki/renommer\">Voir la doc</a></li><li><strong>Export</strong> : avant l'export, les feuilles dont la date du cartouche diffère de la date du jour sont listées ; on choisit de les mettre à jour, d'exporter sans modifier ou d'annuler. Format et paramètre se règlent dans Paramètres et entrent dans les profils. <a href=\"/wiki/badges-export\">Voir la doc</a></li><li><strong>Nouveautés</strong> : une fenêtre présente les nouveautés au premier lancement de chaque version.</li></ul>"
+          "html": "<p>Les jeux de feuilles se dupliquent et se renomment en cascade, et Export vérifie la date des cartouches avant de sortir les fichiers. Le ruban est réorganisé, et une fenêtre présente les nouveautés à chaque mise à jour.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": []
+    },
+    {
+      "ancre": "dupliquer-jeu",
+      "titre": "Dupliquer jeu",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Onglet 418 › panneau <strong>Duplicate</strong> › <strong>Dupliquer jeu</strong>. Chaque copie d'un jeu devient un nouveau jeu de feuilles, garni des copies de ses feuilles.</p><ol><li>Page <strong>Sélection</strong> : cochez les jeux, puis <strong>Suivant</strong>.</li><li>Page <strong>Paramètres</strong> : mode de duplication des vues, nombre de copies, éléments inclus, comme dans Dupliquer feuilles.</li><li>Page <strong>Nommage</strong> : une ligne <strong>Jeu</strong> s'ajoute aux lignes Vue, N° feuille et Nom feuille. Le renommage descend en cascade : le jeu, ses feuilles, puis les vues posées dessus.</li><li>Relisez l'aperçu, puis lancez la duplication.</li></ol><p>Exemple, passer d'un jeu APS à un jeu APD : ligne Jeu, Rechercher <code>APS</code>, Remplacer <code>APD</code> ; ligne N° feuille, Rechercher <code>^A</code>, Remplacer <code>D</code>. La feuille A101 devient D101 dans le nouveau jeu.</p><p>En savoir plus : <a href=\"/wiki/dupliquer#dupliquer-jeu\">Dupliquer jeu</a></p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la page Nommage de Dupliquer jeu, lignes Jeu et N° feuille remplies, avec l'aperçu.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "renommer-jeu",
+      "titre": "Renommer jeu",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Onglet 418 › panneau <strong>Rename</strong> › <strong>Renommer jeu</strong>. Trois blocs, chacun activé par sa case : <strong>Jeu</strong> (le nom du jeu), <strong>N° feuille</strong> (numéro et nom des feuilles du jeu) et <strong>Vues</strong> (les vues posées sur ces feuilles).</p><p>Cochez les jeux, remplissez les blocs voulus (Préfixe, Rechercher, Remplacer, Suffixe), relisez l'aperçu, qui ne liste que ce qui change, puis cliquez <strong>Renommer les jeux sélectionnés</strong>. Un bloc décoché n'est pas touché. Tout tient en une opération Revit : un Ctrl+Z l'annule en entier.</p><p>En savoir plus : <a href=\"/wiki/renommer#renommer-jeu\">Renommer jeu</a></p>"
+        }
+      ]
+    },
+    {
+      "ancre": "date-du-cartouche",
+      "titre": "Date du cartouche",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Au clic sur <strong>Exporter</strong>, les feuilles dont la date du cartouche diffère de la date du jour sont listées. Vous choisissez <strong>Mettre à jour et exporter</strong>, <strong>Exporter sans modifier</strong> ou <strong>Annuler</strong>. La mise à jour tient en une transaction ; un paramètre en lecture seule ou une feuille tenue par un autre utilisateur est sauté.</p><p>Le réglage est dans <strong>Paramètres</strong> › carte <strong>Date du cartouche</strong> :</p><ul><li><strong>Format</strong> : la forme de la date, composée dans l'éditeur avec les jetons de date. Par défaut <code>{date_jour}.{date_mois}.{date_annee}</code> ;</li><li><strong>Paramètre</strong> : la date d'émission de la feuille, ou un paramètre texte de vos cartouches ;</li><li><strong>Vérifier avant l'export</strong> : coché par défaut.</li></ul><p>Ces trois réglages entrent dans les profils.</p><p>En savoir plus : <a href=\"/wiki/export#date-du-cartouche\">Date du cartouche</a></p>"
+        }
+      ]
+    },
+    {
+      "ancre": "feuilles-exclues",
+      "titre": "Exclure des feuilles d'un jeu",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Dans Export, page <strong>Par jeu</strong>, le bouton crayon de la carte (« Éditer le jeu ») ouvre la fenêtre d'ordre d'impression, qui a maintenant un interrupteur par feuille.</p><ol><li>Décochez les feuilles à laisser de côté.</li><li>Cliquez <strong>Appliquer</strong>.</li></ol><p>Les feuilles décochées sont grisées et barrées sur la carte, et retirées de toutes les sorties du jeu : PDF par feuille, carnet et DWG. Un jeu entièrement exclu est sauté. Une carte dont l'ordre ou les exclusions ont changé prend une bordure jaune ; la pastille rouge en haut à droite remet l'ordre naturel et réinclut toutes les feuilles.</p><p>En savoir plus : <a href=\"/wiki/badges-export#editer-un-jeu\">Ordre et feuilles exclues</a></p>"
+        }
+      ]
+    },
+    {
+      "ancre": "nouveautes",
+      "titre": "Fenêtre Nouveautés et À propos",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Après une mise à jour de 418, une fenêtre <strong>Nouveautés</strong> s'ouvre d'elle-même au premier lancement de Revit, une seule fois par version. Le bouton <strong>À propos</strong> (onglet 418 › panneau 418) affiche l'accueil de 418.cloud pour la version installée ; les liens s'ouvrent dans votre navigateur.</p><p>En savoir plus : <a href=\"/wiki/premiers-pas#a-propos\">Le bouton À propos</a></p>"
+        }
+      ]
+    },
+    {
+      "ancre": "openarchi",
+      "titre": "OpenArchi, nouvelle version (bêta)",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Le volet est refait en interface web. <code>/connect</code> devient un assistant en trois étapes : fournisseur, connexion, modèle. Trois voies : abonnement ChatGPT, clé API OpenAI, clé API Anthropic. Les connexions restent ouvertes ensemble, et <code>/model</code> présente un arbre pour passer de l'une à l'autre.</p><ul><li>Tapez <code>/</code> : la palette de commandes s'ouvre ; Tab complète, les flèches rappellent les messages envoyés.</li><li>Glissez des fichiers sur le volet pour les joindre au message, ou collez une capture avec Ctrl+V.</li><li>Avant un outil irréversible (exécuter du code, synchroniser, enregistrer, exporter), le volet demande votre accord : <strong>Refuser</strong>, <strong>Accorder</strong> ou <strong>Toujours</strong>.</li><li>Chaque appel d'outil apparaît en carte repliable, et une bulle chronométrée montre l'attente.</li></ul><p>En savoir plus : <a href=\"/wiki/openarchi#se-connecter\">Se connecter à OpenArchi</a></p>"
         }
       ]
     },
@@ -26,7 +109,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Export</strong> : des feuilles peuvent être exclues d'un jeu depuis la fenêtre d'ordre d'impression ; un jeu modifié est signalé et se remet à zéro d'un clic. Bouton crayon pour l'éditer.</li><li><strong>Ruban</strong> : panneaux réorganisés (418, Export, Manage, Duplicate, Rename, Tools, Align, OpenArchi, Audit) ; les outils bêta non aboutis sont retirés.</li><li><strong>À propos</strong> : la fenêtre affiche l'accueil de 418.cloud ; les liens s'ouvrent dans le navigateur.</li><li><strong>OpenArchi</strong> : volet refait en interface web, plusieurs fournisseurs à la fois (abonnement ChatGPT, clé OpenAI, clé Anthropic), palette de commandes, pièces jointes, accord demandé avant toute action irréversible (bêta).</li></ul>"
+          "html": "<ul><li><strong>Ruban</strong> : panneaux réorganisés (418, Export, Manage, Duplicate, Rename, Tools, Align, OpenArchi, Audit). Duplicate regroupe Dupliquer jeu, feuilles et vues ; Rename regroupe Renommer jeu, feuilles et vues. Les outils bêta non aboutis sont retirés.</li><li><strong>Export</strong> : un bouton crayon remplace la double flèche pour éditer un jeu.</li></ul>"
         }
       ]
     },
@@ -38,7 +121,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Démarrage</strong> : avec pyRevit 7.0, la case « Load Beta Tools » n'est plus remise à zéro.</li></ul>"
+          "html": "<ul><li><strong>Démarrage</strong> : avec pyRevit 7.0, la case <strong>Load Beta Tools</strong> n'est plus remise à zéro par l'extension.</li></ul>"
         }
       ]
     }

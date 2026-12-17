@@ -7,6 +7,18 @@
   "date": "2026-09-02 18:08:48",
   "sections": [
     {
+      "ancre": "en-bref",
+      "titre": "En bref",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>L'export feuille par feuille sait ranger les fichiers par jeu, et ne coche plus rien d'office.</p>"
+        }
+      ]
+    },
+    {
       "ancre": "ameliore",
       "titre": "Amélioré",
       "niveau": 1,
@@ -14,7 +26,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Export</strong> : en export feuille par feuille, l'option « Séparer par jeu » range chaque feuille dans le sous-dossier de son jeu.</li><li><strong>Export</strong> : plus aucun format n'est coché à l'ouverture ; « Tout PDF » coche tout d'un clic.</li></ul>"
+          "html": "<ul><li><strong>Export</strong> : en export feuille par feuille, l'option <strong>Séparer par jeu</strong> range chaque feuille dans le sous-dossier de son jeu. Le PDF combiné reste un fichier unique à la racine.</li><li><strong>Export</strong> : plus aucun format n'est coché à l'ouverture. <strong>Tout PDF</strong> coche toutes les lignes affichées d'un clic.</li></ul>"
         }
       ]
     }

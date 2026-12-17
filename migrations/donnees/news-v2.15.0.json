@@ -7,14 +7,85 @@
   "date": "2026-12-16 11:13:27",
   "sections": [
     {
-      "ancre": "nouveau",
-      "titre": "Nouveau",
+      "ancre": "en-bref",
+      "titre": "En bref",
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
         {
           "type": "texte",
-          "html": "<p>Revit reste utilisable pendant que les outils 418 sont ouverts, et Dupliquer / Renommer arrivent dans le clic droit.</p><ul><li><strong>Dupliquer</strong> et <strong>Renommer</strong> : entrées 418 dans le menu clic droit de l'arborescence du projet et des vues, selon les jeux, feuilles ou vues sélectionnés.</li><li><strong>OpenArchi</strong> : l'IA peut utiliser les outils 418 (aligner, renommer, dupliquer, audit, export par lot) et lire les PDF ; jauge de contexte, commande /nouveau, bouton Diagnostic (bêta).</li></ul>"
+          "html": "<p>Revit reste utilisable pendant que les outils 418 sont ouverts, et Dupliquer et Renommer s'ouvrent depuis le clic droit. L'aperçu de la duplication devient un arbre, et un nouveau jeton fixe le départ et la largeur de la numérotation.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": []
+    },
+    {
+      "ancre": "clic-droit",
+      "titre": "Dupliquer et Renommer au clic droit",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Dans l'arborescence du projet ou dans une vue, sélectionnez des jeux de feuilles, des feuilles ou des vues, puis faites un clic droit. Le menu propose les entrées 418 adaptées : <strong>418 · Dupliquer les feuilles</strong>, <strong>418 · Renommer les feuilles</strong>, et de même pour les jeux et les vues. Une sélection mixte additionne les entrées.</p><p>L'entrée ouvre l'outil comme son bouton du ruban, sur votre sélection.</p><p>En savoir plus : <a href=\"/wiki/premiers-pas#menu-contextuel\">Le clic droit</a></p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : le menu du clic droit sur deux feuilles sélectionnées dans l'arborescence, avec les entrées « 418 · Dupliquer les feuilles » et « 418 · Renommer les feuilles ».</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "fenetres-non-modales",
+      "titre": "Fenêtres non modales",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Les fenêtres des outils 418 ne bloquent plus Revit : vous pouvez naviguer, sélectionner et travailler pendant qu'elles sont ouvertes. Une seule fenêtre 418 à la fois : cliquer un autre bouton 418 ramène celle qui est ouverte. Elle se ferme d'elle-même si vous fermez le document.</p><p>En savoir plus : <a href=\"/wiki/export#ou-le-trouver\">Export : où le trouver</a></p>"
+        }
+      ]
+    },
+    {
+      "ancre": "apercu-en-arbre",
+      "titre": "Aperçu en arbre de la duplication",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Dans <strong>Dupliquer jeu</strong> et <strong>Dupliquer feuilles</strong>, l'aperçu de la page Nommage devient un arbre jeu › feuille › vues, chaque ligne en avant → après. Les niveaux se déplient, et restent dépliés pendant que vous tapez.</p><p>Un niveau n'apparaît que si l'un de ses champs de nommage est rempli, ou pour porter un niveau inférieur renommé. Les vues renommées sont incluses, hors légendes.</p><p>En savoir plus : <a href=\"/wiki/dupliquer#l-apercu\">L'aperçu de Dupliquer</a></p>"
+        }
+      ]
+    },
+    {
+      "ancre": "jeton-i-n",
+      "titre": "Jeton {i|N}",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Dans les champs Préfixe, Remplacer et Suffixe de Dupliquer et Renommer, <code>{i|N}</code> compte à partir de N, et les chiffres de N fixent la largeur :</p><ul><li><code>{i|5}</code> donne 5, 6, 7… ;</li><li><code>{i|01}</code> donne 01, 02, 03… ;</li><li><code>{i|001}</code> donne 001, 002…</li></ul><p>Exemple : trois copies d'une vue avec le suffixe <code>_{i|01}</code> donnent Plan RDC_01, Plan RDC_02, Plan RDC_03.</p><p>En savoir plus : <a href=\"/wiki/nommage#jetons-renommer\">Jetons de Renommer et Dupliquer</a></p>"
+        }
+      ]
+    },
+    {
+      "ancre": "openarchi",
+      "titre": "OpenArchi : outils 418 et PDF (bêta)",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li>Le modèle peut utiliser les outils 418 : aligner, renommer, dupliquer feuilles et vues, audit, export par lot (ce dernier demande votre accord).</li><li>Les PDF joints au message sont lus par le modèle, quel que soit le fournisseur.</li><li>Une jauge en bas du volet montre le contexte utilisé ; à 1 M de jetons, la conversation est résumée avant de continuer.</li><li><code>/nouveau</code> (ou <code>/clear</code>) ouvre une nouvelle conversation, sans fermer les connexions.</li><li>Un bouton <strong>Diagnostic</strong>, dans le même panneau, vérifie que le poste peut faire tourner OpenArchi (Revit 2027).</li></ul><p>En savoir plus : <a href=\"/wiki/openarchi#ce-qu-il-peut-faire\">Ce qu'OpenArchi peut faire</a></p>"
         }
       ]
     },
@@ -26,7 +97,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Outils 418</strong> : les fenêtres ne sont plus modales, Revit reste utilisable ; une seule fenêtre à la fois, fermée avec le document.</li><li><strong>Dupliquer</strong> : aperçu en arbre jeu › feuille › vue, repliable.</li><li><strong>Nommage</strong> : jeton <code>{i|N}</code> pour démarrer la numérotation à N et fixer sa largeur (<code>{i|01}</code> donne 01, 02…). <a href=\"/wiki/nommage\">Voir la doc</a></li><li><strong>Export</strong> : bouton de tri des jeux (sélection en premier ou arborescence), mémorisé ; « Fermer » en fin d'export ferme aussi la fenêtre.</li><li><strong>Matériaux</strong> : l'outil repasse en bêta, visible avec l'option « Load Beta Tools » de pyRevit (bêta).</li></ul>"
+          "html": "<ul><li><strong>Export</strong> : un bouton trie les jeux (cochés en premier, ou ordre de l'arborescence) et retient votre choix. <strong>Fermer</strong>, dans la fenêtre de fin d'export, ferme aussi la fenêtre d'Export.</li><li><strong>Matériaux</strong> : l'outil repasse en bêta. Il n'apparaît que si <strong>Load Beta Tools</strong> est coché dans pyRevit (bêta).</li></ul>"
         }
       ]
     }
