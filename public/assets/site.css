@@ -39,7 +39,7 @@ body.mq { min-height: 100vh; display: flex; flex-direction: column; margin: 0; b
 .mq-section { padding: 80px 0; }
 .mq-section-tete { margin-bottom: 40px; }
 .mq-section-tete h2 { font-size: 36px; line-height: 1.15; margin: 0 0 12px; max-width: 24ch; }
-.mq-section-tete--ligne { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.mq-section-tete--ligne { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .mq-section-tete--ligne h2 { margin: 0; }
 .mq-deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 48px; align-items: center; }
 
@@ -83,15 +83,27 @@ body.mq { min-height: 100vh; display: flex; flex-direction: column; margin: 0; b
 
 .mq-date { margin-top: 10px; font-size: 13px; color: var(--secondaire); }
 
-/* --- Bandeau d'appel -------------------------------------------------------------- */
-.mq-bandeau {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 48px;
-  border-radius: 20px; border: 1px solid rgba(108, 184, 255, .25);
+/* --- Démarrer : une grande carte sur 2 × 2, quatre petites (symfony.com) -------- */
+.mq-start { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.mq-start-item {
+  position: relative; display: flex; flex-direction: column; gap: 8px; padding: 28px; min-width: 0;
+  border-radius: 16px; background: #1B1E26; border: 1px solid var(--bordure);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.mq-start-item:hover { border-color: rgba(108, 184, 255, .45); }
+.mq-start-item p { margin: 0; color: var(--secondaire); }
+.mq-start-titre { font-size: 19px; font-weight: 700; color: var(--texte) !important; text-decoration: none; }
+/* Toute la petite carte est cliquable (le lien du titre s'étend). */
+a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.mq-start-icone { margin-top: auto; padding-top: 20px; box-sizing: content-box; color: var(--lien); align-self: flex-end; }
+.mq-start-item--grand {
+  grid-column: span 2; grid-row: span 2; gap: 14px; padding: 36px;
+  border-color: rgba(108, 184, 255, .25);
   background: radial-gradient(ellipse at 0% 0%, rgba(0, 120, 212, .3), transparent 60%), #1B1E26;
 }
-.mq-bandeau h2 { font-size: 32px; margin: 0 0 8px; }
-.mq-bandeau .mq-chapeau { margin: 0; }
-.mq-bandeau .mq-chapeau code { white-space: nowrap; }
+.mq-start-item--grand .mq-start-titre { font-size: 28px; }
+.mq-start-item--grand .boutons { margin-top: auto; }
+.mq-start-second { font-size: 14px; color: var(--secondaire) !important; }
 
 /* --- Pied de page ------------------------------------------------------------------ */
 .mq-pied { margin-top: auto; border-top: 1px solid rgba(255, 255, 255, .08); background: #1B1E26; }
@@ -142,14 +154,16 @@ body.mq { min-height: 100vh; display: flex; flex-direction: column; margin: 0; b
 /* --- Étroit ----------------------------------------------------------------------- */
 @media (max-width: 900px) {
   .mq-nav { display: none; }
-  .mq-bandeau { grid-template-columns: 1fr; }
+  .mq-start { grid-template-columns: 1fr 1fr; }
+  .mq-start-item--grand { grid-row: auto; }
   .mq-pied-int { grid-template-columns: 1fr 1fr; }
   .mq-page { grid-template-columns: 1fr; }
   .mq-page-nav { position: static; max-height: none; }
 }
 @media (max-width: 560px) {
   .mq-section { padding: 56px 0; }
-  .mq-bandeau { padding: 28px; }
+  .mq-start { grid-template-columns: 1fr; }
+  .mq-start-item--grand { grid-column: auto; padding: 28px; }
 }
 
 /* --- Vue éclatée au trait (hero, colonnes 6 à 12) -------------------------------
@@ -190,8 +204,7 @@ body.mq { min-height: 100vh; display: flex; flex-direction: column; margin: 0; b
 /* --- Ce que vous pouvez faire avec 418 : 4 éléments sur 3/12 --------------------- */
 .mq-quoi { padding: 72px 0; border-top: 1px solid rgba(255, 255, 255, .06); }
 .mq-quoi-liste { row-gap: 40px; }
-/* Pas de cartes : un filet en tête de colonne, comme sur symfony.com. */
-.mq-quoi-item { display: flex; flex-direction: column; gap: 10px; padding-top: 24px; border-top: 1px solid var(--bordure); }
+.mq-quoi-item { display: flex; flex-direction: column; gap: 10px; }
 .mq-quoi-item h3 { font-size: 20px; margin: 4px 0 0; }
 .mq-quoi-item p { margin: 0; color: var(--secondaire); }
 .mq-quoi-item .lien-fleche { margin-top: auto; padding-top: 8px; }

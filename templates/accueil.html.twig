@@ -71,15 +71,36 @@
     </div>
   </section>
 
-  {# --- Installer --- #}
+  {# --- Démarrer : façon « Get started » de symfony.com. Une grande carte
+       (installer) sur 2 × 2, quatre petites autour. --- #}
   <section class="mq-section" id="installer">
     <div class="mq-int">
-      <div class="mq-bandeau">
-        <div>
-          <h2>Prêt en une ligne.</h2>
-          <p class="mq-chapeau">Avec Revit 2026 et pyRevit installés : la commande, puis <strong>pyRevit › Reload</strong> dans Revit. Mise à jour : <code>pyrevit extensions update 418</code>.</p>
+      <div class="mq-section-tete mq-section-tete--ligne">
+        <h2>Démarrer avec 418</h2>
+        <p class="mq-chapeau">Une commande, un Reload, et l'onglet 418 apparaît dans le ruban.</p>
+      </div>
+      <div class="mq-start">
+        <div class="mq-start-item mq-start-item--grand">
+          <strong class="mq-start-titre">Installer en une ligne</strong>
+          <p>Avec Revit 2026 et pyRevit installés : la commande, puis <strong>pyRevit › Reload</strong> dans Revit. Mise à jour : <code>pyrevit extensions update 418</code>.</p>
+          <twig:BlocCode code="pyrevit extend ui 418 https://github.com/aliae2425/418.extension.git" />
+          <div class="boutons">
+            <twig:Bouton href="/wiki#installation">Guide d'installation</twig:Bouton>
+          </div>
+          <a class="mq-start-second" href="https://github.com/aliae2425/418.extension/releases" target="_blank" rel="noopener">ou télécharger le ZIP sur GitHub ↗</a>
         </div>
-        <twig:BlocCode code="pyrevit extend ui 418 https://github.com/aliae2425/418.extension.git" />
+        {% for i in [
+          {titre: 'Lire la documentation', texte: 'Chaque outil du ruban, ses réglages et ses jetons de nommage.', href: '/wiki', icone: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/>'},
+          {titre: 'Les nouveautés', texte: 'Ce qui change à chaque version : nouveau, amélioré, corrigé.', href: '/news/', icone: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'},
+          {titre: 'Boîte à idées', texte: 'Un geste qui manque, un bug ? Ouvrez une issue sur GitHub.', href: 'https://github.com/aliae2425/418.extension/issues/new', icone: '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/>'},
+          {titre: 'Le code source', texte: 'Gratuit et ouvert, sous licence MIT. Lisez-le, forkez-le.', href: 'https://github.com/aliae2425/418.extension', icone: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>'},
+        ] %}
+          <div class="mq-start-item">
+            <a class="mq-start-titre" href="{{ i.href }}"{{ i.href starts with 'http' ? ' target="_blank" rel="noopener"' }}>{{ i.titre }}{{ i.href starts with 'http' ? ' ↗' }}</a>
+            <p>{{ i.texte }}</p>
+            <svg class="mq-start-icone" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ i.icone|raw }}</svg>
+          </div>
+        {% endfor %}
       </div>
     </div>
   </section>
