@@ -89,6 +89,7 @@ verifier('inconnu → 404', requete("$site/nimporte")[0] === 404);
 verifier('base neuve : la page Installation', json_decode(requete("$site/api/wiki?format=1")[2], true)['pages'] === [['cle' => 'installation', 'titre' => 'Installation', 'rubrique' => 'demarrer']]);
 [$s, , $c] = requete("$site/wiki/installation");
 verifier('base neuve : /wiki/installation', $s === 200 && str_contains($c, 'id="automatique"') && str_contains($c, 'pyrevit extend ui 418'));
+verifier('sommaire : Titre 2 décalé, rendu en h3', str_contains($c, 'class="niveau-2" href="#manuelle"') && str_contains($c, '<h3>Ou : installer 418 à la main</h3>'));
 verifier('base neuve : aucune version', json_decode(requete("$site/api/news?format=1")[2], true) === ['format' => 1, 'versions' => []]);
 
 (new PDO('sqlite:'.$base))->exec(file_get_contents("$racine/tests/donnees.sql"));

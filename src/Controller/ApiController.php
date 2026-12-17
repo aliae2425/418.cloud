@@ -72,6 +72,7 @@ final class ApiController
             'sections' => array_map(fn ($s) => [
                 'ancre' => $s->getAncre(),
                 'titre' => $s->getTitre(),
+                'niveau' => $s->getNiveau(),
                 'html' => $this->rendu->section($s, $hote),
             ], $this->rendu->sections($page, pourApi: true)),
         ]);

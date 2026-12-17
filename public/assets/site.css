@@ -162,6 +162,9 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
 /* Les sections de la page lue, sous son lien. */
 .mq-page-nav .mq-page-toc { margin: 4px 0 8px 14px; padding-left: 10px; border-left: 1px solid var(--bordure); }
 .mq-page-nav .mq-page-toc a { padding: 3px 8px; font-size: 13px; }
+/* Titre 2 et 3 : seul le texte est décalé. */
+.mq-page-nav .mq-page-toc a.niveau-2 { padding-left: 22px; }
+.mq-page-nav .mq-page-toc a.niveau-3 { padding-left: 36px; font-size: 12.5px; }
 .mq-page-nav .mq-page-toc a[aria-current] { color: var(--lien); background: none; box-shadow: none; }
 .mq-maj { margin: -4px 0 8px; font-size: 13px; color: var(--secondaire); }
 .mq-suite { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
@@ -177,6 +180,9 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
 .mq-page-contenu p { color: #D7DEE8; }
 .mq-page-contenu section { scroll-margin-top: 88px; }
 .mq-page-contenu section > h2:first-child { margin-top: 32px; }
+/* Sections Titre 2 et 3 : sans filet, plus près de leur Titre 1. */
+.mq-page-contenu section > h3:first-child { font-size: 21px; margin: 36px 0 10px; scroll-margin-top: 88px; }
+.mq-page-contenu section > h4:first-child { font-size: 17px; margin: 28px 0 8px; scroll-margin-top: 88px; }
 .mq-page-contenu img { max-width: 100%; height: auto; border-radius: var(--rayon); }
 .mq-page-contenu table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
 .mq-page-contenu th, .mq-page-contenu td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--bordure); }

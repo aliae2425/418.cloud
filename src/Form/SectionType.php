@@ -5,6 +5,7 @@ namespace App\Form;
 use App\Entity\Section;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -24,6 +25,10 @@ final class SectionType extends AbstractType
     {
         $builder
             ->add('titre', TextType::class)
+            ->add('niveau', ChoiceType::class, [
+                'choices' => ['Titre 1' => 1, 'Titre 2' => 2, 'Titre 3' => 3],
+                'help' => 'Son rang dans le sommaire : un Titre 2 se range sous le Titre 1 qui le précède.',
+            ])
             ->add('ancre', TextType::class, [
                 'required' => false,
                 'help' => 'Vide : tirée du titre. Ne change plus une fois la section enregistrée.',

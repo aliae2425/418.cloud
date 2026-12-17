@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Une section d'une page : un titre, une ancre, et ses blocs en JSON
@@ -30,6 +31,11 @@ class Section
 
     #[ORM\Column(length: 255)]
     private string $titre = '';
+
+    /** Importance du titre : 1 (Titre 1, <h2>), 2 (<h3>) ou 3 (<h4>). */
+    #[ORM\Column(options: ['default' => 1])]
+    #[Assert\Range(min: 1, max: 3)]
+    private int $niveau = 1;
 
     /** Visible sur le site, absente de l'API (ex. : l'installation). */
     #[ORM\Column]
@@ -65,6 +71,9 @@ class Section
 
     public function getTitre(): string { return $this->titre; }
     public function setTitre(string $titre): static { $this->titre = $titre; return $this; }
+
+    public function getNiveau(): int { return $this->niveau; }
+    public function setNiveau(int $niveau): static { $this->niveau = $niveau; return $this; }
 
     public function isWebSeulement(): bool { return $this->webSeulement; }
     public function setWebSeulement(bool $webSeulement): static { $this->webSeulement = $webSeulement; return $this; }
