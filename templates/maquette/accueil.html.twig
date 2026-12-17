@@ -26,6 +26,34 @@
     </div>
   </section>
 
+  {# --- Ce que vous pouvez faire avec 418 : 4 éléments sur 3/12 (façon « What you can do with Symfony ») --- #}
+  <section class="mq-quoi">
+    <div class="mq-int">
+      <div class="mq-grille mq-quoi-tete">
+        <div class="c-6">
+          <twig:Surtitre>Ce que fait 418</twig:Surtitre>
+          <h2>Ce que vous pouvez faire avec 418</h2>
+        </div>
+        <p class="c-5 d-8 mq-chapeau">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+      <div class="mq-grille mq-quoi-liste">
+        {% for t in [
+          {id: 'exporter', titre: 'Exporter', texte: 'PDF et DWG en lot, par jeu de feuilles ou feuille par feuille. Lorem ipsum dolor sit amet.', icone: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'},
+          {id: 'organiser', titre: 'Organiser', texte: 'Dupliquer et renommer jeux, feuilles et vues en cascade. Consectetur adipiscing elit.', icone: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 13v8M13 17h8"/>'},
+          {id: 'graphisme', titre: 'Graphisme', texte: 'Matériaux, images découpées et SVG importés. Sed do eiusmod tempor incididunt.', icone: '<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><path d="M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1 3.7A1.7 1.7 0 0 1 12 21Z"/>'},
+          {id: 'openarchi', titre: 'OpenArchi', texte: 'Un assistant dans Revit, branché sur vos outils. Ut labore et dolore magna aliqua.', icone: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>'},
+        ] %}
+          <article class="c-3 mq-quoi-item">
+            <span class="mq-quoi-icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ t.icone|raw }}</svg></span>
+            <h3>{{ t.titre }}</h3>
+            <p>{{ t.texte }}</p>
+            <a class="lien-fleche" href="#{{ t.id }}">En savoir plus</a>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
   {# --- Les 4 grands thèmes : texte 5/12, panneau 7/12, en alternance --- #}
   {% for theme in [
     {num: '01', id: 'exporter', titre: 'Exporter', accroche: 'Lorem ipsum dolor sit amet, PDF et DWG en lot.', panneau: {titre: 'Export', rail: ['Jeux', 'Feuilles', 'Réglages'], lignes: 7}},

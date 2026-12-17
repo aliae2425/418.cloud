@@ -19,13 +19,14 @@ body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.
 
 /* --- Grille de 12 colonnes ------------------------------------------------------
    .mq-grille sur le conteneur, .c-N (N colonnes) sur les enfants ; .d-N fait
-   commencer un enfant à la colonne N. Sous 900 px, tout passe sur 12.
+   commencer un enfant à la colonne N (les deux se combinent : .c-5.d-8).
+   Sous 900 px, tout passe sur 12.
    Touche G : affiche les colonnes par-dessus la page (.mq-grille-voir). */
 .mq-grille { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gouttiere, 24px); }
-.c-1 { grid-column: span 1; }   .c-2 { grid-column: span 2; }   .c-3 { grid-column: span 3; }
-.c-4 { grid-column: span 4; }   .c-5 { grid-column: span 5; }   .c-6 { grid-column: span 6; }
-.c-7 { grid-column: span 7; }   .c-8 { grid-column: span 8; }   .c-9 { grid-column: span 9; }
-.c-10 { grid-column: span 10; } .c-11 { grid-column: span 11; } .c-12 { grid-column: span 12; }
+.c-1 { grid-column-end: span 1; }   .c-2 { grid-column-end: span 2; }   .c-3 { grid-column-end: span 3; }
+.c-4 { grid-column-end: span 4; }   .c-5 { grid-column-end: span 5; }   .c-6 { grid-column-end: span 6; }
+.c-7 { grid-column-end: span 7; }   .c-8 { grid-column-end: span 8; }   .c-9 { grid-column-end: span 9; }
+.c-10 { grid-column-end: span 10; } .c-11 { grid-column-end: span 11; } .c-12 { grid-column-end: span 12; }
 .d-1 { grid-column-start: 1; } .d-2 { grid-column-start: 2; } .d-3 { grid-column-start: 3; }
 .d-4 { grid-column-start: 4; } .d-5 { grid-column-start: 5; } .d-6 { grid-column-start: 6; }
 .d-7 { grid-column-start: 7; } .d-8 { grid-column-start: 8; } .d-9 { grid-column-start: 9; }
@@ -231,24 +232,31 @@ body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.
 }
 
 /* --- Axonométrie des panneaux (hero, colonnes 8 à 12) ----------------------------
-   Vue isométrique : rotateX(55°) rotateZ(-45°), sans perspective. Chaque plan
-   monte de --n × 70 px ; au survol, les plans s'écartent. */
-.mq-axo-cadre { display: grid; place-items: center; min-height: 460px; }
+   Les panneaux debout, en portrait, échelonnés en profondeur : rotateY sans
+   perspective (axonométrie). --n : 0 au fond, 2 devant ; au survol, ils
+   s'écartent. */
+.mq-axo-cadre { display: grid; place-items: center; min-height: 520px; }
 .mq-axo {
-  position: relative; width: 74%; max-width: 360px; aspect-ratio: 4 / 3;
-  margin-top: -40px; /* la pile monte : recentrée dans la colonne */
-  transform: rotateX(55deg) rotateZ(-45deg); transform-style: preserve-3d;
+  position: relative; width: 62%; max-width: 270px; aspect-ratio: 3 / 4;
+  transform: rotateX(6deg) rotateY(-32deg); transform-style: preserve-3d;
 }
 .mq-axo-plan {
-  position: absolute; inset: 0;
-  transform: translateZ(calc(var(--n) * 70px)); transform-style: preserve-3d;
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: translate3d(calc((var(--n) - 1) * -70px), calc((var(--n) - 1) * 18px), calc(var(--n) * 90px));
   transition: transform .6s ease;
 }
-.mq-axo:hover .mq-axo-plan { transform: translateZ(calc(var(--n) * 110px)); }
-.mq-axo-plan .pn { height: 100%; box-shadow: -24px 24px 48px rgba(0, 0, 0, .55), 0 0 0 1px rgba(108, 184, 255, .12); }
-/* Les plans du dessous, plus loin : un peu éteints. */
-.mq-axo-plan--fond .pn { filter: brightness(.72); }
-.mq-axo-plan--milieu .pn { filter: brightness(.86); }
+.mq-axo:hover .mq-axo-plan {
+  transform: translate3d(calc((var(--n) - 1) * -110px), calc((var(--n) - 1) * 24px), calc(var(--n) * 130px));
+}
+.mq-axo-plan .pn { height: 100%; box-shadow: 30px 30px 60px rgba(0, 0, 0, .55), 0 0 0 1px rgba(108, 184, 255, .14); }
+/* Debout et étroit : le rail passe au-dessus du contenu. */
+.mq-axo-plan .pn-corps { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+.mq-axo-plan .pn-rail { display: flex; gap: 4px; padding: 8px; border-right: 0; border-bottom: 1px solid #444A57; }
+.mq-axo-plan .pn-rail li { padding: 4px 6px; }
+.mq-axo-plan .pn-grille { grid-template-columns: repeat(2, 1fr); }
+/* Les plans du fond : un peu éteints. */
+.mq-axo-plan--fond .pn { filter: brightness(.7); }
+.mq-axo-plan--milieu .pn { filter: brightness(.85); }
 
 /* --- Faux panneau de 418 (en attendant les captures) ------------------------------ */
 .pn {
@@ -303,4 +311,24 @@ body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.
   .mq-axo-cadre { min-height: 380px; }
   .mq-theme--inverse .mq-theme-texte, .mq-theme--inverse .mq-theme-visuel { grid-column: 1 / -1; grid-row: auto; }
   .mq-theme { padding: 64px 0; }
+}
+
+/* --- Ce que vous pouvez faire avec 418 : 4 éléments sur 3/12 --------------------- */
+.mq-quoi { padding: 88px 0 72px; border-top: 1px solid rgba(255, 255, 255, .06); }
+.mq-quoi-tete { align-items: end; row-gap: 12px; margin-bottom: 48px; }
+.mq-quoi-tete h2 { font-size: 40px; margin: 0; }
+.mq-quoi-tete .mq-chapeau { margin: 0; font-size: 16px; }
+.mq-quoi-liste { row-gap: 40px; }
+/* Pas de cartes : un filet en tête de colonne, comme sur symfony.com. */
+.mq-quoi-item { display: flex; flex-direction: column; gap: 10px; padding-top: 24px; border-top: 1px solid var(--bordure); }
+.mq-quoi-item h3 { font-size: 20px; margin: 4px 0 0; }
+.mq-quoi-item p { margin: 0; color: var(--secondaire); }
+.mq-quoi-item .lien-fleche { margin-top: auto; padding-top: 8px; }
+.mq-quoi-icone {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  color: #FFFFFF; background: linear-gradient(135deg, #0078D4, #6CB8FF);
+  box-shadow: 0 8px 24px rgba(0, 120, 212, .35);
+}
+@media (max-width: 1100px) and (min-width: 901px) {
+  .mq-quoi-liste .c-3 { grid-column-end: span 6; }
 }
