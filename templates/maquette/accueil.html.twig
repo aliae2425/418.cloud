@@ -35,40 +35,12 @@
             <span class="mq-quoi-icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ t.icone|raw }}</svg></span>
             <h3>{{ t.titre }}</h3>
             <p>{{ t.texte }}</p>
-            <a class="lien-fleche" href="#{{ t.id }}">En savoir plus</a>
+            <a class="lien-fleche" href="{{ path('maquette_doc') }}">En savoir plus</a>
           </article>
         {% endfor %}
       </div>
     </div>
   </section>
-
-  {# --- Les 4 grands thèmes : texte 5/12, panneau 7/12, en alternance --- #}
-  {% for theme in [
-    {num: '01', id: 'exporter', titre: 'Exporter', accroche: 'Lorem ipsum dolor sit amet, PDF et DWG en lot.', panneau: {titre: 'Export', rail: ['Jeux', 'Feuilles', 'Réglages'], lignes: 7}},
-    {num: '02', id: 'organiser', titre: 'Organiser', accroche: 'Dupliquer et renommer, consectetur adipiscing.', panneau: {titre: 'Renommer', rail: ['Sélection', 'Nommage', 'Aperçu'], actif: 1}},
-    {num: '03', id: 'graphisme', titre: 'Graphisme', accroche: 'Matériaux, images et SVG, sed do eiusmod.', panneau: {titre: 'Matériaux', sorte: 'grille', lignes: 8, rail: ['Liste', 'Édition', 'Remplacer']}},
-    {num: '04', id: 'openarchi', titre: 'OpenArchi', accroche: 'Un assistant dans Revit, ut labore et dolore.', panneau: {titre: 'OpenArchi', sorte: 'chat', rail: ['Discussion', 'Outils', 'Réglages']}},
-  ] %}
-    <section class="mq-theme{{ loop.index is even ? ' mq-theme--inverse' }}" id="{{ theme.id }}">
-      <div class="mq-int mq-grille">
-        <div class="c-5 mq-theme-texte">
-          <p class="mq-theme-num">{{ theme.num }}</p>
-          <twig:Surtitre>{{ theme.titre }}</twig:Surtitre>
-          <h2>{{ theme.accroche }}</h2>
-          <p class="mq-chapeau">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-          <ul class="mq-coches">
-            <li>Excepteur sint occaecat cupidatat non proident</li>
-            <li>Sunt in culpa qui officia deserunt mollit</li>
-            <li>Anim id est laborum, sed ut perspiciatis</li>
-          </ul>
-          <a class="lien-fleche" href="{{ path('maquette_doc') }}">En savoir plus</a>
-        </div>
-        <div class="c-7 mq-theme-visuel">
-          {% include 'maquette/_panneau.html.twig' with theme.panneau %}
-        </div>
-      </div>
-    </section>
-  {% endfor %}
 
   {# --- Nouveautés --- #}
   <section class="mq-section">
