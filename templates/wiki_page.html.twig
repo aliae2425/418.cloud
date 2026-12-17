@@ -1,0 +1,53 @@
+{% extends 'site.html.twig' %}
+{% block titre %}{{ page.titre }} · 418{% endblock %}
+{% block contenu %}
+<div class="mq-int mq-page">
+  {# --- Toutes les pages, par rubrique --- #}
+  <aside class="mq-page-nav" aria-label="Documentation">
+    {% set rubrique = null %}
+    {% for p in toutes %}
+      {% if p.rubrique != rubrique %}
+        {% if rubrique is not null %}</ul>{% endif %}
+        {% set rubrique = p.rubrique %}
+        <p class="mq-page-nav-titre">{{ p.nomRubrique }}</p>
+        <ul>
+      {% endif %}
+      <li><a href="/wiki/{{ p.cle }}"{{ p.cle == page.cle ? ' aria-current="page"' }}>{{ p.titre }}</a></li>
+      {% if loop.last %}</ul>{% endif %}
+    {% endfor %}
+  </aside>
+
+  <article class="mq-page-contenu">
+    <nav class="mq-fil" aria-label="Fil d'Ariane">
+      <a href="/wiki">Documentation</a><span>/</span><span>{{ page.nomRubrique }}</span><span>/</span><span aria-current="page">{{ page.titre }}</span>
+    </nav>
+    <h1>{{ page.titre }}</h1>
+    {% for s in sections %}{{ rendu.section(s)|raw }}{% endfor %}
+
+    <nav class="mq-suite" aria-label="Pages voisines">
+      {% if precedente %}
+        <a class="carte carte--lien" href="/wiki/{{ precedente.cle }}"><span class="carte-etiquette">← Précédent</span><strong class="carte-titre">{{ precedente.titre }}</strong></a>
+      {% else %}<span></span>{% endif %}
+      {% if suivante %}
+        <a class="carte carte--lien mq-suite-droite" href="/wiki/{{ suivante.cle }}"><span class="carte-etiquette">Suivant →</span><strong class="carte-titre">{{ suivante.titre }}</strong></a>
+      {% endif %}
+    </nav>
+  </article>
+
+  {# --- Sur cette page : suit le défilement --- #}
+  <aside class="mq-page-toc" aria-label="Sur cette page">
+    <p class="mq-page-nav-titre">Sur cette page</p>
+    <ul>
+      {% for s in sections %}<li><a href="#{{ s.ancre }}">{{ s.titre }}</a></li>{% endfor %}
+    </ul>
+    <p class="mq-maj">Mis à jour le {{ page.majLe|date('d/m/Y') }}</p>
+  </aside>
+</div>
+<script>
+const liens = [...document.querySelectorAll('.mq-page-toc a')];
+const obs = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) liens.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
+}), {rootMargin: '0px 0px -70% 0px'});
+document.querySelectorAll('.mq-page-contenu section').forEach(s => obs.observe(s));
+</script>
+{% endblock %}

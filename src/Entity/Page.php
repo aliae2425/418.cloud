@@ -11,7 +11,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 /**
- * Le wiki (une seule page, `cle = wiki`) ou une patch note (`cle = v2.16.0`).
+ * Une page de la documentation (`/wiki/installation`, rangée par rubrique)
+ * ou une patch note (`/news/v2.16.0`).
  */
 #[ORM\Entity(repositoryClass: PageRepository::class)]
 #[ORM\HasLifecycleCallbacks]
@@ -20,6 +21,14 @@ class Page
 {
     /** Clé d'une note : la même règle que l'URL `/news/{version}`. */
     public const REGEX_VERSION = '[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}';
+
+    /** Les rubriques de la documentation, dans l'ordre de l'index. */
+    public const RUBRIQUES = [
+        'demarrer' => 'Démarrer',
+        'outils' => 'Outils',
+        'reference' => 'Référence',
+        'depannage' => 'Dépannage',
+    ];
 
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     private ?int $id = null;
@@ -36,6 +45,14 @@ class Page
 
     #[ORM\Column]
     private bool $publiee = false;
+
+    /** Documentation seulement : une clé de RUBRIQUES. */
+    #[ORM\Column(length: 16, nullable: true)]
+    private ?string $rubrique = null;
+
+    /** Documentation seulement : la place dans la rubrique (croissant). */
+    #[ORM\Column(options: ['default' => 0])]
+    private int $ordre = 0;
 
     #[ORM\Column]
     private \DateTimeImmutable $majLe;
@@ -61,12 +78,11 @@ class Page
         $this->majLe = new \DateTimeImmutable();
     }
 
-    /** `/news/wiki` ne doit pas exister : une note ne prend pas la clé du wiki. */
     #[Assert\Callback]
-    public function verifierCle(ExecutionContextInterface $contexte): void
+    public function verifierRubrique(ExecutionContextInterface $contexte): void
     {
-        if ($this->type === TypePage::News && $this->cle === 'wiki') {
-            $contexte->buildViolation('« wiki » est réservé au wiki.')->atPath('cle')->addViolation();
+        if ($this->type === TypePage::Wiki && !isset(self::RUBRIQUES[$this->rubrique])) {
+            $contexte->buildViolation('Choisissez une rubrique.')->atPath('rubrique')->addViolation();
         }
     }
 
@@ -83,6 +99,13 @@ class Page
 
     public function isPubliee(): bool { return $this->publiee; }
     public function setPubliee(bool $publiee): static { $this->publiee = $publiee; return $this; }
+
+    public function getRubrique(): ?string { return $this->rubrique; }
+    public function setRubrique(?string $rubrique): static { $this->rubrique = $rubrique; return $this; }
+    public function getNomRubrique(): string { return self::RUBRIQUES[$this->rubrique] ?? ''; }
+
+    public function getOrdre(): int { return $this->ordre; }
+    public function setOrdre(int $ordre): static { $this->ordre = $ordre; return $this; }
 
     public function getMajLe(): \DateTimeImmutable { return $this->majLe; }
 

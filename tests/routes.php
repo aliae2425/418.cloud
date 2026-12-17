@@ -85,19 +85,22 @@ verifier('santé 200', requete("$site/sante")[0] === 200);
 verifier('santé 503 sans catalogue', requete('http://127.0.0.1:8496/sante')[0] === 503);
 verifier('inconnu → 404', requete("$site/nimporte")[0] === 404);
 
-// Étape 2 : l'API de contenu, d'abord sur une base vide.
-[$s, $h, $c] = requete("$site/api/wiki?format=1");
-verifier('base vide : wiki 404 en JSON', $s === 404 && isset(json_decode($c, true)['erreur']));
-verifier('base vide : aucune version', json_decode(requete("$site/api/news?format=1")[2], true) === ['format' => 1, 'versions' => []]);
+// Étape 2 : l'API de contenu, d'abord sur la base telle que la posent les migrations.
+verifier('base neuve : la page Installation', json_decode(requete("$site/api/wiki?format=1")[2], true)['pages'] === [['cle' => 'installation', 'titre' => 'Installation', 'rubrique' => 'demarrer']]);
+[$s, , $c] = requete("$site/wiki/installation");
+verifier('base neuve : /wiki/installation', $s === 200 && str_contains($c, 'id="automatique"') && str_contains($c, 'pyrevit extend ui 418'));
+verifier('base neuve : aucune version', json_decode(requete("$site/api/news?format=1")[2], true) === ['format' => 1, 'versions' => []]);
 
 (new PDO('sqlite:'.$base))->exec(file_get_contents("$racine/tests/donnees.sql"));
 
 [$s, $h, $c] = requete("$site/api/wiki");
 verifier('format absent → 400', $s === 400 && isset(json_decode($c, true)['erreur']));
 verifier('format 2 → 400', requete("$site/api/wiki?format=2")[0] === 400);
-[$s, $h, $c] = requete("$site/api/wiki?format=1");
+verifier('sommaire : ordre de lecture, sans brouillon', array_column(json_decode(requete("$site/api/wiki?format=1")[2], true)['pages'], 'cle') === ['premiers-pas', 'export']);
+verifier('page de doc brouillon → 404', requete("$site/api/wiki/brouillon?format=1")[0] === 404);
+[$s, $h, $c] = requete("$site/api/wiki/export?format=1");
 $wiki = json_decode($c, true);
-verifier('wiki 200, format 1', $s === 200 && $wiki['format'] === 1 && $wiki['cle'] === 'wiki');
+verifier('page de doc 200, format 1', $s === 200 && $wiki['format'] === 1 && $wiki['cle'] === 'export');
 verifier('wiki : sans la section web seulement', array_column($wiki['sections'], 'ancre') === ['export']);
 $html = $wiki['sections'][0]['html'];
 verifier('image en URL absolue', str_contains($html, 'src="http://127.0.0.1:8495/medias/x.png"'));
@@ -106,13 +109,13 @@ verifier('ancre relative', str_contains($html, 'href="#export"'));
 verifier('bloc code échappé', str_contains($html, '&lt;script&gt;') && !str_contains($html, '<script>'));
 verifier('bloc inconnu ignoré', substr_count($html, '<p>') === 2);
 verifier('API : CORS et ETag', ($h['access-control-allow-origin'] ?? '') === '*' && isset($h['etag']));
-verifier('API : ETag → 304', requete("$site/api/wiki?format=1", ['If-None-Match: '.$h['etag']])[0] === 304);
+verifier('API : ETag → 304', requete("$site/api/wiki/export?format=1", ['If-None-Match: '.$h['etag']])[0] === 304);
 verifier('API : revalidation à chaque requête', str_contains($h['cache-control'] ?? '', 'no-cache'));
 verifier('versions triées, sans brouillon', json_decode(requete("$site/api/news?format=1")[2], true)['versions'] === ['v2.10.0', 'v2.9.0']);
 verifier('note 200', json_decode(requete("$site/api/news/v2.10.0?format=1")[2], true)['titre'] === 'Nouveautés v2.10.0');
 verifier('note brouillon → 404', requete("$site/api/news/v2.11.0?format=1")[0] === 404);
 verifier('note inconnue → 404', requete("$site/api/news/v9.9.9?format=1")[0] === 404);
-verifier('le wiki n\'est pas une note', requete("$site/api/news/wiki?format=1")[0] === 404);
+verifier('une page de doc n\'est pas une note', requete("$site/api/news/export?format=1")[0] === 404);
 
 // Étape 3 : le site HTML.
 [$s, $h, $c] = requete("$site/?version=2.16.0&theme=sombre");
@@ -126,10 +129,14 @@ verifier('accueil : bien démarrer → sections de la doc', str_contains($c, 'id
 verifier('accueil : meta description', str_contains($c, '<meta name="description"'));
 verifier('pages : pas de CORS', !isset($h['access-control-allow-origin']));
 [$s, , $c] = requete("$site/wiki");
-verifier('wiki : sommaire, filtre, sections', $s === 200 && str_contains($c, 'mq-page-nav') && str_contains($c, 'mq-filtre') && str_contains($c, 'id="export"'));
-verifier('wiki : section web seulement présente', str_contains($c, 'id="installation"'));
-verifier('wiki : liens restés relatifs', str_contains($c, 'src="/medias/x.png"'));
+verifier('doc : index par rubrique, sans brouillon', $s === 200 && strpos($c, 'Démarrer') < strpos($c, 'Outils') && str_contains($c, 'href="/wiki/export"') && !str_contains($c, '/wiki/brouillon'));
 verifier('wiki/ sans redirection', requete("$site/wiki/")[0] === 200);
+[$s, , $c] = requete("$site/wiki/export");
+verifier('doc : page, nav, sur cette page', $s === 200 && str_contains($c, 'mq-page-nav') && str_contains($c, 'mq-page-toc') && str_contains($c, 'id="export"'));
+verifier('doc : section web seulement présente', str_contains($c, 'id="installation"'));
+verifier('doc : liens restés relatifs', str_contains($c, 'src="/medias/x.png"'));
+verifier('doc : précédente dans l\'ordre de lecture', str_contains($c, '← Précédent') && str_contains($c, 'href="/wiki/premiers-pas"') && !str_contains($c, 'Suivant →'));
+verifier('doc : brouillon → 404', requete("$site/wiki/brouillon")[0] === 404);
 [$s, , $c] = requete("$site/news/");
 verifier('news/ : la plus récente', $s === 200 && str_contains($c, 'Nouveautés v2.10.0') && !str_contains($c, 'v2.11.0'));
 verifier('news sans barre', requete("$site/news")[0] === 200);

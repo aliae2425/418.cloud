@@ -2,6 +2,7 @@
 {# Le tableau de bord d'arrivée de l'admin (TableauController::index). #}
 
 {% set notesUrl = ea_url().setController('App\\Controller\\Admin\\PageCrudController') %}
+{% set docUrl = ea_url().setController('App\\Controller\\Admin\\DocCrudController') %}
 
 {% block content_title %}Tableau de bord{% endblock %}
 
@@ -10,24 +11,22 @@
   <section class="tb-accueil nuit">
     <twig:Surtitre>418.cloud</twig:Surtitre>
     <h2 class="marque">Bonjour {{ app.user.userIdentifier }}.</h2>
-    <p>Le wiki et les patch notes publiés ici partent tout de suite sur le site, dans l'API et dans Revit.</p>
+    <p>La documentation et les patch notes publiées ici partent tout de suite sur le site, dans l'API et dans Revit.</p>
     <div class="boutons">
-      <twig:Bouton :href="path('admin_wiki')">Éditer le wiki</twig:Bouton>
+      <twig:Bouton :href="docUrl.setAction('new')">Nouvelle page de doc</twig:Bouton>
       <twig:Bouton :href="notesUrl.setAction('new')" variante="verre">Nouvelle patch note</twig:Bouton>
       <twig:Bouton href="/" variante="verre" target="_blank" rel="noopener">Voir le site ↗</twig:Bouton>
     </div>
   </section>
 
   <div class="cartes">
-    <twig:Carte :href="path('admin_wiki')" etiquette="Wiki">
-      {% if wiki %}
-        <strong class="tb-chiffre">{{ wiki.sections|length }}</strong>
-        <span>section{{ wiki.sections|length > 1 ? 's' }} · modifié le {{ wiki.majLe|date('d/m/Y à H:i') }}</span>
-        <twig:Pastille :etat="wiki.publiee ? 'ok' : 'attente'">{{ wiki.publiee ? 'Publié' : 'Brouillon' }}</twig:Pastille>
+    <twig:Carte :href="docUrl.setAction('index')" etiquette="Documentation">
+      <strong class="tb-chiffre">{{ nbDocsPubliees }}</strong>
+      <span>page{{ nbDocsPubliees > 1 ? 's' }} publiée{{ nbDocsPubliees > 1 ? 's' }}{% if nbDocs > nbDocsPubliees %} · {{ nbDocs - nbDocsPubliees }} brouillon{{ nbDocs - nbDocsPubliees > 1 ? 's' }}{% endif %}</span>
+      {% if nbDocs %}
+        <twig:Pastille>En ligne</twig:Pastille>
       {% else %}
-        <strong class="tb-chiffre">—</strong>
-        <span>pas encore écrit</span>
-        <twig:Pastille etat="attente">À créer</twig:Pastille>
+        <twig:Pastille etat="attente">À écrire</twig:Pastille>
       {% endif %}
     </twig:Carte>
 

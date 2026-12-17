@@ -9,7 +9,7 @@ framework:
                     h3: []
                     h4: []
                     ul: []
-                    ol: []
+                    ol: ['start']
                     li: []
                     strong: []
                     em: []

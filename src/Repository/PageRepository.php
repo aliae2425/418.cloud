@@ -21,6 +21,21 @@ class PageRepository extends ServiceEntityRepository
     }
 
     /**
+     * Les pages de documentation publiées, dans l'ordre de lecture : par
+     * rubrique (ordre de Page::RUBRIQUES), puis par `ordre`.
+     *
+     * @return list<Page>
+     */
+    public function docPubliee(): array
+    {
+        $pages = $this->findBy(['type' => TypePage::Wiki, 'publiee' => true], ['ordre' => 'ASC', 'titre' => 'ASC']);
+        $rang = array_flip(array_keys(Page::RUBRIQUES));
+        usort($pages, fn (Page $a, Page $b) => ($rang[$a->getRubrique()] ?? 99) <=> ($rang[$b->getRubrique()] ?? 99));
+
+        return $pages;
+    }
+
+    /**
      * Les clés des notes publiées, de la plus récente à la plus ancienne.
      * Tri en PHP : `ORDER BY` mettrait v2.9.0 après v2.10.0.
      *

@@ -8,11 +8,12 @@ use App\Repository\PageRepository;
 use App\Service\Rendu;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Twig\Environment;
 
 /**
- * Le site : `/`, `/wiki`, `/news`, `/news/{version}`. Avec et sans barre
+ * Le site : `/`, `/wiki`, `/wiki/{page}`, `/news`, `/news/{version}`. Avec et sans barre
  * oblique finale, sans redirection : les liens du site visent `/news/`.
  * (Deux routes `/wiki` et `/wiki/` ne suffisent pas : Symfony redirigerait
  * l'une vers l'autre. D'où le paramètre `{barre}`.)
@@ -42,14 +43,34 @@ final class SiteController
         ]);
     }
 
+    /** L'index de la documentation : les pages publiées, par rubrique. */
     #[Route('/wiki{barre}', name: 'wiki', requirements: ['barre' => '/?'], defaults: ['barre' => ''])]
     public function wiki(): Response
     {
-        $page = $this->pages->publiee(TypePage::Wiki, 'wiki');
+        $rubriques = [];
+        foreach ($this->pages->docPubliee() as $page) {
+            $rubriques[$page->getRubrique()][] = $page;
+        }
 
-        return $this->page('wiki.html.twig', [
-            'page' => $page,
-            'sections' => $page ? $this->rendu->sections($page, pourApi: false) : [],
+        return $this->page('wiki.html.twig', ['rubriques' => $rubriques]);
+    }
+
+    /** Une page de la documentation, avec ses voisines dans l'ordre de lecture. */
+    #[Route('/wiki/{cle}', name: 'wiki_page', requirements: ['cle' => Page::REGEX_VERSION])]
+    public function wikiPage(string $cle): Response
+    {
+        $toutes = $this->pages->docPubliee();
+        $i = array_search($cle, array_map(fn (Page $p) => $p->getCle(), $toutes), true);
+        if ($i === false) {
+            throw new NotFoundHttpException("aucune page publiée : $cle");
+        }
+
+        return $this->page('wiki_page.html.twig', [
+            'page' => $toutes[$i],
+            'toutes' => $toutes,
+            'precedente' => $toutes[$i - 1] ?? null,
+            'suivante' => $toutes[$i + 1] ?? null,
+            'sections' => $this->rendu->sections($toutes[$i], pourApi: false),
         ]);
     }
 

@@ -25,10 +25,23 @@ final class ApiController
     {
     }
 
+    /** Le sommaire de la documentation, dans l'ordre de lecture. */
     #[Route('/wiki')]
     public function wiki(Request $requete): JsonResponse
     {
-        return $this->page($requete, TypePage::Wiki, 'wiki');
+        $this->exigerFormat($requete);
+
+        return $this->json(['format' => self::FORMAT, 'pages' => array_map(fn (Page $p) => [
+            'cle' => $p->getCle(),
+            'titre' => $p->getTitre(),
+            'rubrique' => $p->getRubrique(),
+        ], $this->pages->docPubliee())]);
+    }
+
+    #[Route('/wiki/{cle}', requirements: ['cle' => Page::REGEX_VERSION])]
+    public function wikiPage(Request $requete, string $cle): JsonResponse
+    {
+        return $this->page($requete, TypePage::Wiki, $cle);
     }
 
     #[Route('/news')]
