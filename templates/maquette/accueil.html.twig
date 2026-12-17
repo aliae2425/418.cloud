@@ -17,25 +17,21 @@
       </div>
       <div class="c-5 mq-axo-cadre">
         {# Les panneaux empilés en axonométrie (vue isométrique, sans perspective). #}
+        {# Axonométrie : un sol isométrique (rotateX 60° rotateZ -45°) ; les
+           panneaux s'y dressent (rotateX -90°), du fond (--n: 0) vers l'avant. #}
         <div class="mq-axo">
-          <div class="mq-axo-plan mq-axo-plan--fond" style="--n: 0">{% include 'maquette/_panneau.html.twig' with {titre: 'Matériaux', sorte: 'grille', lignes: 8, rail: ['Liste', 'Édition', 'Remplacer']} %}</div>
-          <div class="mq-axo-plan mq-axo-plan--milieu" style="--n: 1">{% include 'maquette/_panneau.html.twig' with {titre: 'Renommer', rail: ['Sélection', 'Nommage', 'Aperçu'], actif: 1} %}</div>
-          <div class="mq-axo-plan" style="--n: 2">{% include 'maquette/_panneau.html.twig' with {titre: 'Export', rail: ['Jeux', 'Feuilles', 'Réglages'], lignes: 7} %}</div>
+          <div class="mq-axo-sol"></div>
+          <div class="mq-axo-plan" style="--n: 0">{% include 'maquette/_panneau.html.twig' with {titre: 'Matériaux', sorte: 'grille', lignes: 8, rail: ['Liste', 'Édition']} %}</div>
+          <div class="mq-axo-plan" style="--n: 1">{% include 'maquette/_panneau.html.twig' with {titre: 'Renommer', rail: ['Sélection', 'Nommage'], actif: 1, lignes: 7} %}</div>
+          <div class="mq-axo-plan" style="--n: 2">{% include 'maquette/_panneau.html.twig' with {titre: 'Export', rail: ['Jeux', 'Feuilles'], lignes: 7} %}</div>
         </div>
       </div>
     </div>
   </section>
 
-  {# --- Ce que vous pouvez faire avec 418 : 4 éléments sur 3/12 (façon « What you can do with Symfony ») --- #}
+  {# --- Les 4 thèmes en 4 cases de 3/12, sous le hero --- #}
   <section class="mq-quoi">
     <div class="mq-int">
-      <div class="mq-grille mq-quoi-tete">
-        <div class="c-6">
-          <twig:Surtitre>Ce que fait 418</twig:Surtitre>
-          <h2>Ce que vous pouvez faire avec 418</h2>
-        </div>
-        <p class="c-5 d-8 mq-chapeau">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-      </div>
       <div class="mq-grille mq-quoi-liste">
         {% for t in [
           {id: 'exporter', titre: 'Exporter', texte: 'PDF et DWG en lot, par jeu de feuilles ou feuille par feuille. Lorem ipsum dolor sit amet.', icone: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'},
