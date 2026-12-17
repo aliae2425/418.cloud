@@ -2,7 +2,7 @@
 {% block titre %}{{ page.titre }} · 418{% endblock %}
 {% block contenu %}
 <div class="mq-int mq-page">
-  {# --- Toutes les pages, par rubrique --- #}
+  {# --- Toutes les pages, par rubrique ; sous la page lue, ses sections (suivent le défilement) --- #}
   <aside class="mq-page-nav" aria-label="Documentation">
     {% set rubrique = null %}
     {% for p in toutes %}
@@ -12,7 +12,14 @@
         <p class="mq-page-nav-titre">{{ p.nomRubrique }}</p>
         <ul>
       {% endif %}
-      <li><a href="/wiki/{{ p.cle }}"{{ p.cle == page.cle ? ' aria-current="page"' }}>{{ p.titre }}</a></li>
+      <li>
+        <a href="/wiki/{{ p.cle }}"{{ p.cle == page.cle ? ' aria-current="page"' }}>{{ p.titre }}</a>
+        {% if p.cle == page.cle and sections %}
+          <ul class="mq-page-toc">
+            {% for s in sections %}<li><a href="#{{ s.ancre }}">{{ s.titre }}</a></li>{% endfor %}
+          </ul>
+        {% endif %}
+      </li>
       {% if loop.last %}</ul>{% endif %}
     {% endfor %}
   </aside>
@@ -22,6 +29,7 @@
       <a href="/wiki">Documentation</a><span>/</span><span>{{ page.nomRubrique }}</span><span>/</span><span aria-current="page">{{ page.titre }}</span>
     </nav>
     <h1>{{ page.titre }}</h1>
+    <p class="mq-maj">Mis à jour le {{ page.majLe|date('d/m/Y') }}</p>
     {% for s in sections %}{{ rendu.section(s)|raw }}{% endfor %}
 
     <nav class="mq-suite" aria-label="Pages voisines">
@@ -33,15 +41,6 @@
       {% endif %}
     </nav>
   </article>
-
-  {# --- Sur cette page : suit le défilement --- #}
-  <aside class="mq-page-toc" aria-label="Sur cette page">
-    <p class="mq-page-nav-titre">Sur cette page</p>
-    <ul>
-      {% for s in sections %}<li><a href="#{{ s.ancre }}">{{ s.titre }}</a></li>{% endfor %}
-    </ul>
-    <p class="mq-maj">Mis à jour le {{ page.majLe|date('d/m/Y') }}</p>
-  </aside>
 </div>
 <script>
 const liens = [...document.querySelectorAll('.mq-page-toc a')];
