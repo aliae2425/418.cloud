@@ -161,16 +161,30 @@ body.mq { min-height: 100vh; display: flex; flex-direction: column; margin: 0; b
   position: absolute; top: -40px; bottom: -80px; left: -32%; width: calc(132% + 8vw);
   height: calc(100% + 120px); overflow: visible;
 }
-.axo-holo { transition: transform .6s ease; }
-.mq-axo-cadre:hover .axo-holo { transform: translateY(-16px); }
-@media (prefers-reduced-motion: no-preference) {
-  .axo-holo { animation: axo-flotte 4s ease-in-out infinite alternate; }
+/* L'hologramme monte de --flotte (animation) + --survol (au survol), en px.
+   Les traits de projection partent du plan et s'étirent d'autant (38 px au
+   repos, la hauteur entre le plan et le pied de l'hologramme) : ils ne se
+   décrochent jamais. Leurs pointillés défilent vers le haut. */
+@property --flotte { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --survol { syntax: "<number>"; inherits: true; initial-value: 0; }
+.mq-axo-svg { transition: --survol .6s ease; }
+.mq-axo-cadre:hover .mq-axo-svg { --survol: 16; }
+.axo-holo { translate: 0 calc(-1px * (var(--flotte) + var(--survol))); }
+.axo-proj polyline {
+  transform-box: fill-box; transform-origin: bottom; vector-effect: non-scaling-stroke;
+  scale: 1 calc((38 + var(--flotte) + var(--survol)) / 38);
 }
-@keyframes axo-flotte { to { translate: 0 -8px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mq-axo-svg { animation: axo-flotte 4s ease-in-out infinite alternate; }
+  .axo-proj polyline { animation: axo-faisceau 1s linear infinite; }
+}
+@keyframes axo-flotte { to { --flotte: 8; } }
+@keyframes axo-faisceau { to { stroke-dashoffset: -5; } }
 
 @media (max-width: 900px) {
-  .mq-axo-cadre { min-height: 420px; }
-  .mq-axo-svg { left: -10%; width: 120%; }
+  /* Mobile : l'illustration passe au-dessus du titre. */
+  .mq-axo-cadre { min-height: 0; aspect-ratio: 1; order: -1; }
+  .mq-axo-svg { top: -8%; bottom: auto; height: 116%; left: -15%; width: 130%; }
 }
 
 /* --- Ce que vous pouvez faire avec 418 : 4 éléments sur 3/12 --------------------- */
