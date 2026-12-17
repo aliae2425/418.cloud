@@ -1,0 +1,88 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+{# Le tableau de bord d'arrivée de l'admin (TableauController::index). #}
+
+{% block content_title %}Tableau de bord{% endblock %}
+
+{% block main %}
+<div class="tb">
+  <section class="tb-accueil">
+    <p class="tb-surtitre">418.cloud</p>
+    <h2>Bonjour {{ app.user.userIdentifier }}.</h2>
+    <p>Le wiki et les patch notes publiés ici partent tout de suite sur le site, dans l'API et dans Revit.</p>
+    <div class="tb-actions">
+      <a class="btn btn-primary" href="{{ path('admin_wiki') }}"><i class="fa fa-book"></i> Éditer le wiki</a>
+      <a class="btn btn-secondary" href="{{ ea_url().setController('App\\Controller\\Admin\\PageCrudController').setAction('new') }}"><i class="fa fa-plus"></i> Nouvelle patch note</a>
+      <a class="btn btn-secondary" href="/" target="_blank" rel="noopener"><i class="fa fa-arrow-up-right-from-square"></i> Voir le site</a>
+    </div>
+  </section>
+
+  <div class="tb-cartes">
+    <a class="tb-carte" href="{{ path('admin_wiki') }}">
+      <span class="tb-etiquette"><i class="fa fa-book"></i> Wiki</span>
+      {% if wiki %}
+        <strong class="tb-chiffre">{{ wiki.sections|length }}</strong>
+        <span class="tb-legende">section{{ wiki.sections|length > 1 ? 's' }}</span>
+        <span class="tb-etat {{ wiki.publiee ? 'ok' : 'attente' }}">{{ wiki.publiee ? 'Publié' : 'Brouillon' }}</span>
+        <span class="tb-date">Modifié le {{ wiki.majLe|date('d/m/Y à H:i') }}</span>
+      {% else %}
+        <strong class="tb-chiffre">—</strong>
+        <span class="tb-legende">pas encore écrit</span>
+        <span class="tb-etat attente">À créer</span>
+      {% endif %}
+    </a>
+
+    <a class="tb-carte" href="{{ ea_url().setController('App\\Controller\\Admin\\PageCrudController').setAction('index') }}">
+      <span class="tb-etiquette"><i class="fa fa-list"></i> Patch notes</span>
+      <strong class="tb-chiffre">{{ nbPubliees }}</strong>
+      <span class="tb-legende">publiée{{ nbPubliees > 1 ? 's' }}{% if nbBrouillons %} · {{ nbBrouillons }} brouillon{{ nbBrouillons > 1 ? 's' }}{% endif %}</span>
+      {% if derniere %}
+        <span class="tb-etat ok">Dernière : {{ derniere }}</span>
+      {% else %}
+        <span class="tb-etat attente">Aucune publiée</span>
+      {% endif %}
+    </a>
+
+    <a class="tb-carte" href="/api.json" target="_blank" rel="noopener">
+      <span class="tb-etiquette"><i class="fa fa-code"></i> Catalogue OpenArchi</span>
+      {% if catalogue.ok %}
+        <strong class="tb-chiffre">{{ catalogue.modeles }}</strong>
+        <span class="tb-legende">modèles · {{ catalogue.fournisseurs }} fournisseur{{ catalogue.fournisseurs > 1 ? 's' }}</span>
+        <span class="tb-etat ok">Servi</span>
+        {% if catalogue.genere %}<span class="tb-date">Généré le {{ catalogue.genere|date('d/m/Y') }}</span>{% endif %}
+      {% else %}
+        <strong class="tb-chiffre">!</strong>
+        <span class="tb-legende">catalogue illisible</span>
+        <span class="tb-etat erreur">/api.json répond 503</span>
+      {% endif %}
+    </a>
+  </div>
+
+  <section class="tb-liste">
+    <div class="tb-liste-tete">
+      <h3>Dernières patch notes</h3>
+      <a href="{{ ea_url().setController('App\\Controller\\Admin\\PageCrudController').setAction('index') }}">Tout voir</a>
+    </div>
+    {% if notes %}
+      <table class="table">
+        <thead><tr><th>Version</th><th>Titre</th><th>État</th><th>Modifiée</th><th></th></tr></thead>
+        <tbody>
+          {% for note in notes %}
+            <tr>
+              <td><code>{{ note.cle }}</code></td>
+              <td>{{ note.titre }}</td>
+              <td><span class="tb-etat {{ note.publiee ? 'ok' : 'attente' }}">{{ note.publiee ? 'Publiée' : 'Brouillon' }}</span></td>
+              <td>{{ note.majLe|date('d/m/Y') }}</td>
+              <td class="text-end">
+                <a href="{{ ea_url().setController('App\\Controller\\Admin\\PageCrudController').setAction('edit').setEntityId(note.id) }}">Éditer</a>
+                {% if note.publiee %} · <a href="/news/{{ note.cle }}" target="_blank" rel="noopener">Voir</a>{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="tb-vide">Aucune patch note pour l'instant. <a href="{{ ea_url().setController('App\\Controller\\Admin\\PageCrudController').setAction('new') }}">Écrire la première</a>.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

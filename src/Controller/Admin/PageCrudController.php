@@ -31,6 +31,9 @@ final class PageCrudController extends AbstractCrudController
         return $crud
             ->setEntityLabelInSingular('Patch note')
             ->setEntityLabelInPlural('Patch notes')
+            ->setPageTitle('index', 'Patch notes')
+            ->setPageTitle('new', 'Nouvelle patch note')
+            ->setPageTitle('edit', fn (Page $p) => $p->getType() === TypePage::Wiki ? 'Le wiki' : 'Patch note '.$p->getCle())
             ->setDefaultSort(['majLe' => 'DESC']);
     }
 
@@ -58,9 +61,10 @@ final class PageCrudController extends AbstractCrudController
         $page = $this->getContext()?->getEntity()?->getInstance();
         $estWiki = $page instanceof Page && $page->getType() === TypePage::Wiki;
 
-        yield TextField::new('cle', 'Version')
-            ->setHelp('Ex. : v2.16.0. Donne l\'adresse /news/v2.16.0.')
-            ->setFormTypeOption('disabled', $estWiki);
+        // Le wiki garde sa clé « wiki » : pas de champ Version.
+        if (!$estWiki) {
+            yield TextField::new('cle', 'Version')->setHelp('Ex. : v2.16.0. Donne l\'adresse /news/v2.16.0.');
+        }
         yield TextField::new('titre');
         yield BooleanField::new('publiee', 'Publiée');
         yield DateTimeField::new('majLe', 'Modifiée le')->hideOnForm();
@@ -68,6 +72,7 @@ final class PageCrudController extends AbstractCrudController
             ->setEntryType(SectionType::class)
             ->setFormTypeOption('by_reference', false)
             ->allowAdd()->allowDelete()
+            ->setColumns(12)
             ->hideOnIndex();
     }
 }

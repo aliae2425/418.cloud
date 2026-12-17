@@ -1,21 +1,78 @@
 {% extends 'base.html.twig' %}
-{% block classe %}accueil{% endblock %}
+{# La vitrine, pour un navigateur. Revit a sa propre vue : accueil_revit.html.twig. #}
+{% block classe %}vitrine{% endblock %}
 {% block contenu %}
-<section class="hero">
+<section class="hero hero-vitrine">
   <div class="hero-titre">
     <h1>418</h1>
     <p class="auteur">by Noam Carmi</p>
     <p class="tagline">Ce qu'un architecte refait dix fois par semaine, en un clic.</p>
     <div class="cta">
       <a class="cta-principal" href="/wiki">Documentation</a>
-      <a class="cta-secondaire" href="/news/">Patch notes</a>
+      <a class="cta-secondaire" href="#installer">Installer</a>
     </div>
   </div>
-
-  <!-- target=_blank : dans Revit, l'extension ouvre ces liens dans le navigateur. -->
-  <footer class="hero-pied">
-    <a href="https://github.com/aliae2425/418.extension" target="_blank" rel="noopener">GitHub ↗</a>
-    <a href="/" target="_blank" rel="noopener">Ouvrir dans le navigateur ↗</a>
-  </footer>
 </section>
+
+<main class="vitrine-corps">
+  <section class="bloc-vitrine">
+    <p class="surtitre">Ce que fait 418</p>
+    <h2>Les gestes de chaque semaine, derrière un bouton et un aperçu.</h2>
+    <p class="chapeau">Rien n'est modifié dans le modèle tant que vous n'avez pas validé.</p>
+    <ul class="outils">
+      <li><a href="/wiki#export"><span class="onglet">Export</span><strong>PDF et DWG en lot</strong>
+        Par jeu de feuilles ou feuille par feuille, carnets reliés compris.</a></li>
+      <li><a href="/wiki#dupliquer"><span class="onglet">Duplicate</span><strong>Dupliquer jeux, feuilles et vues</strong>
+        Chaque copie renommée en cascade, avec ou sans détails.</a></li>
+      <li><a href="/wiki#nommage"><span class="onglet">Rename</span><strong>Renommer en cascade</strong>
+        Jeux, feuilles et vues placées ; rechercher-remplacer, préfixe, suffixe.</a></li>
+      <li><a href="/wiki#images"><span class="onglet">Tools</span><strong>ImageCrop et import SVG</strong>
+        Découper une image selon des zones de pochage, importer un SVG.</a></li>
+      <li><a href="/wiki#materiaux"><span class="onglet">Manage</span><strong>Matériaux</strong>
+        Voir, éditer, remplacer, renommer.</a></li>
+      <li><a href="/wiki#align"><span class="onglet">Align</span><strong>Aligner, centrer, répartir</strong>
+        Huit boutons pour mettre de l'ordre dans une vue.</a></li>
+    </ul>
+  </section>
+
+  <section class="bloc-vitrine deux-colonnes">
+    <div>
+      <p class="surtitre">Dernière version</p>
+      {% if derniere %}
+        <h2>{{ derniere.titre }}</h2>
+        <p class="chapeau">Publiée le {{ derniere.majLe|date('d/m/Y') }}.</p>
+        <p><a class="lien-fleche" href="/news/{{ derniere.cle }}">Lire les nouveautés</a></p>
+      {% else %}
+        <h2>Les patch notes arrivent.</h2>
+        <p class="chapeau">En attendant, l'historique est sur GitHub.</p>
+        <p><a class="lien-fleche" href="https://github.com/aliae2425/418.extension/releases" target="_blank" rel="noopener">Versions sur GitHub</a></p>
+      {% endif %}
+    </div>
+    <div id="installer">
+      <p class="surtitre">Installer</p>
+      <h2>Revit 2026 et pyRevit, puis une ligne.</h2>
+      <pre class="commande"><code>pyrevit extend ui 418 https://github.com/aliae2425/418.extension.git</code></pre>
+      <p class="chapeau">Dans Revit : <strong>pyRevit → Reload</strong>. Mise à jour :
+        <code>pyrevit extensions update 418</code>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="vitrine-pied">
+  <span>418 · by Noam Carmi</span>
+  <a href="https://github.com/aliae2425/418.extension" target="_blank" rel="noopener">GitHub ↗</a>
+  <a href="https://github.com/aliae2425/418.extension/issues/new" target="_blank" rel="noopener">Boîte à idées ↗</a>
+</footer>
+
+<script>
+// Copier la commande d'installation.
+document.querySelectorAll('.commande').forEach(pre => {
+  const b = document.createElement('button');
+  b.className = 'copier'; b.type = 'button'; b.textContent = 'Copier';
+  b.onclick = () => navigator.clipboard.writeText(pre.textContent.trim()).then(() => {
+    b.textContent = 'Copié'; setTimeout(() => b.textContent = 'Copier', 1500);
+  });
+  pre.append(b);
+});
+</script>
 {% endblock %}

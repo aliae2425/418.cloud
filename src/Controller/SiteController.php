@@ -6,6 +6,7 @@ use App\Entity\Page;
 use App\Entity\TypePage;
 use App\Repository\PageRepository;
 use App\Service\Rendu;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Twig\Environment;
@@ -23,11 +24,22 @@ final class SiteController
     {
     }
 
-    /** `?version` et `?theme` (posés par l'extension) sont acceptés ; theme.js lit le second. */
+    /**
+     * Deux accueils. L'extension ouvre toujours `/?version=…` (modale « À propos »,
+     * 760 × 440) : elle a sa vue compacte, sans barre. Un navigateur a la vitrine.
+     * `?theme` est lu par theme.js.
+     */
     #[Route('/', name: 'accueil')]
-    public function accueil(): Response
+    public function accueil(Request $requete): Response
     {
-        return $this->page('accueil.html.twig');
+        if ($requete->query->has('version')) {
+            return $this->page('accueil_revit.html.twig');
+        }
+        $versions = $this->pages->versionsPubliees();
+
+        return $this->page('accueil.html.twig', [
+            'derniere' => $versions ? $this->pages->publiee(TypePage::News, $versions[0]) : null,
+        ]);
     }
 
     #[Route('/wiki{barre}', name: 'wiki', requirements: ['barre' => '/?'], defaults: ['barre' => ''])]

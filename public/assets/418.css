@@ -49,9 +49,17 @@ code { font: 12.5px Consolas, "Cascadia Mono", monospace; }
 /* --- Accueil : une seule vue, la théière en fond, fondue dans le fond de la modale ------ */
 /* Toujours sombre : l'image l'est. #232631 = le fond de la fenêtre qui
    l'héberge dans Revit — le fondu le rejoint, aucune coupure visible. */
-body.accueil {
+body.accueil, body.vitrine, body.connexion {
   --nuit: #232631;
+  --verre: rgba(44, 49, 58, .72);
   --verre-bord: rgba(255, 255, 255, .14);
+  --clair: #F3F3F3;
+  --doux: #B8C2CF;
+  background: var(--nuit);
+  color: var(--clair);
+}
+html:has(body.vitrine), html:has(body.connexion) { background: #232631; }
+body.accueil {
   padding: 0;
   height: 100vh;
   overflow: hidden;   /* une seule vue, rien ne défile */
@@ -210,3 +218,129 @@ html:has(body.accueil) { background: #232631; }
 .revit .wiki-contenu h1 { font-size: 22px; }
 .revit .wiki h2 { font-size: 17px; }
 .revit .wiki-contenu section { margin-bottom: 20px; }
+
+/* --- Vitrine : l'accueil du navigateur (la modale Revit garde .accueil) ---
+   Même nuit, même théière, même typographie ; la page défile. */
+body.vitrine { padding: 0; }
+.vitrine .barre {
+  margin: 0; background: rgba(35, 38, 49, .82); backdrop-filter: blur(10px);
+  border-bottom-color: rgba(255, 255, 255, .08);
+}
+.vitrine .barre a { color: var(--doux); }
+.vitrine .barre a:hover { color: #6CB8FF; }
+.vitrine .barre .marque { color: var(--clair); }
+.hero-vitrine { height: min(86vh, 780px); min-height: 520px; }
+/* Moins haute que la modale : le bord gauche de l'image apparaîtrait. Un
+   fondu de plus le noie dans la nuit. */
+.hero-vitrine::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to right, var(--nuit) 30%, transparent 58%);
+}
+.vitrine-corps { max-width: 1100px; margin: 0 auto; padding: 0 32px 24px; }
+.bloc-vitrine { padding: 56px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.bloc-vitrine:first-child { border-top: 0; padding-top: 24px; }
+.surtitre {
+  margin: 0 0 8px; color: #6CB8FF; font-size: 12px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.bloc-vitrine h2 { font-size: 30px; line-height: 1.2; font-weight: 700; margin: 0 0 10px; text-wrap: balance; max-width: 34ch; }
+.chapeau { color: var(--doux); font-size: 16px; margin: 0 0 20px; }
+.outils {
+  list-style: none; padding: 0; margin: 28px 0 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
+}
+.outils li { margin: 0; }
+.outils a {
+  display: block; height: 100%; padding: 20px 22px; border-radius: 12px; text-decoration: none;
+  color: var(--doux); background: var(--verre); border: 1px solid var(--verre-bord);
+  transition: border-color .15s, transform .15s, background .15s;
+}
+.outils a:hover { border-color: rgba(108, 184, 255, .55); background: rgba(52, 58, 69, .85); transform: translateY(-2px); }
+.outils strong { display: block; color: var(--clair); font-size: 17px; font-weight: 600; margin: 6px 0 6px; }
+.onglet { color: #6CB8FF; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.deux-colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; }
+.deux-colonnes h2 { font-size: 24px; }
+.lien-fleche { color: #6CB8FF; font-weight: 600; text-decoration: none; }
+.lien-fleche::after { content: " →"; }
+.lien-fleche:hover { text-decoration: underline; }
+.commande {
+  position: relative; margin: 16px 0; padding: 16px 92px 16px 18px; border-radius: 10px;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  background: rgba(0, 0, 0, .35); border: 1px solid var(--verre-bord); color: var(--clair);
+}
+.commande .copier, .vitrine .copier {
+  position: absolute; top: 10px; right: 10px; font: inherit; font-size: 12px; cursor: pointer; padding: 4px 10px;
+  color: var(--clair); background: var(--verre); border: 1px solid var(--verre-bord); border-radius: 6px;
+}
+.vitrine code { color: var(--clair); }
+.vitrine-pied {
+  display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; margin: 0; padding: 28px 16px 36px;
+  border-top: 1px solid rgba(255, 255, 255, .08); color: var(--doux); font-size: 13px;
+}
+.vitrine-pied a { color: #6CB8FF; text-decoration: none; }
+.vitrine-pied a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .hero-vitrine { height: auto; min-height: 70vh; }
+  .vitrine-corps { padding: 0 16px 16px; }
+  .bloc-vitrine h2 { font-size: 24px; }
+}
+
+/* --- Connexion à l'admin : deux étapes, sur la scène de l'accueil ---------- */
+body.connexion { padding: 0; }
+.connexion .barre { display: none; }
+.connexion-scene {
+  position: relative; isolation: isolate; min-height: 100vh;
+  display: grid; place-items: center; padding: 32px 16px;
+}
+.connexion-scene::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(35, 38, 49, .55), var(--nuit) 75%),
+    url("/assets/fond.jpg") left bottom / auto 85% no-repeat;
+}
+/* Grand écran : la carte à droite, la théière visible à gauche. */
+@media (min-width: 900px) {
+  .connexion-scene { justify-items: end; padding-inline: max(48px, calc((100% - 1100px) / 2)); }
+}
+.connexion-carte {
+  width: min(100%, 400px); padding: 32px 32px 24px; border-radius: 16px;
+  background: rgba(35, 38, 49, .78); backdrop-filter: blur(14px);
+  border: 1px solid var(--verre-bord); box-shadow: 0 24px 64px rgba(0, 0, 0, .5);
+}
+.connexion-marque {
+  margin: 0 0 20px; color: #FFFFFF;
+  font: 900 52px/1 "Segoe UI Black", "Arial Black", sans-serif; letter-spacing: -1.5px;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, .6);
+}
+.connexion-marque span { font: 600 18px "Segoe UI Variable", "Segoe UI", sans-serif; letter-spacing: 0; color: #A8D4FF; margin-left: 4px; }
+.etapes { list-style: none; display: flex; gap: 8px; padding: 0; margin: 0 0 20px; counter-reset: etape; }
+.etapes li {
+  flex: 1; margin: 0; padding-top: 10px; counter-increment: etape;
+  border-top: 3px solid rgba(255, 255, 255, .14); color: var(--doux); font-size: 12px; font-weight: 600;
+}
+.etapes li::before { content: counter(etape) " · "; }
+.etapes .active { border-top-color: var(--accent); color: var(--clair); }
+.etapes .faite { border-top-color: #6CB8FF; }
+.etapes .faite::before { content: "✓ "; }
+.connexion-carte h1 { font-size: 22px; font-weight: 700; color: var(--clair); }
+.connexion-aide { color: var(--doux); margin: 4px 0 20px; }
+.connexion-carte form { display: grid; gap: 6px; }
+.connexion-carte label { color: var(--doux); font-size: 13px; font-weight: 600; margin-top: 8px; }
+.connexion-carte input {
+  font: inherit; font-size: 15px; color: var(--clair); padding: 11px 14px; border-radius: 10px;
+  background: rgba(0, 0, 0, .28); border: 1px solid var(--verre-bord); outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.connexion-carte input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 120, 212, .35); }
+.connexion-carte input.code { font: 600 26px/1 Consolas, "Cascadia Mono", monospace; letter-spacing: .5em; text-align: center; padding-left: calc(14px + .5em); }
+.connexion-carte button {
+  margin-top: 18px; padding: 13px 20px; font: inherit; font-size: 15px; cursor: pointer;
+  border: 1px solid transparent; border-radius: 10px;
+}
+.connexion-erreur {
+  margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; font-size: 13px;
+  color: #FFD7D5; background: rgba(196, 43, 28, .22); border: 1px solid rgba(255, 120, 110, .35);
+}
+.connexion-pied { margin: 18px 0 0; font-size: 13px; }
+.connexion-pied a { color: var(--doux); text-decoration: none; }
+.connexion-pied a:hover { color: #6CB8FF; }

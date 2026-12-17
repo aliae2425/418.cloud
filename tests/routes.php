@@ -117,7 +117,11 @@ verifier('le wiki n\'est pas une note', requete("$site/api/news/wiki?format=1")[
 // Étape 3 : le site HTML.
 [$s, $h, $c] = requete("$site/?version=2.16.0&theme=sombre");
 verifier('accueil HTML', $s === 200 && str_contains($h['content-type'] ?? '', 'text/html') && str_contains($c, 'class="hero"'));
+verifier('accueil Revit : vue compacte', str_contains($c, 'class="accueil"') && !str_contains($c, 'vitrine-corps'));
 verifier('accueil : theme.js avant la CSS', strpos($c, 'theme.js') < strpos($c, '418.css'));
+[$s, , $c] = requete("$site/");
+verifier('accueil navigateur : vitrine', $s === 200 && str_contains($c, 'class="vitrine"') && str_contains($c, 'id="installer"'));
+verifier('vitrine : dernière note', str_contains($c, 'Nouveautés v2.10.0'));
 verifier('pages : pas de CORS', !isset($h['access-control-allow-origin']));
 [$s, , $c] = requete("$site/wiki");
 verifier('wiki : sommaire, recherche, sections', $s === 200 && str_contains($c, 'wiki-nav') && str_contains($c, 'wiki-recherche') && str_contains($c, 'id="export"'));
@@ -138,7 +142,7 @@ verifier('inconnu → 404 HTML', $s === 404 && str_contains($h['content-type'] ?
 verifier('admin → connexion', in_array($s, [301, 302], true) && str_ends_with($h['location'] ?? '', '/login'));
 verifier('admin : privé, sans CORS', str_contains($h['cache-control'] ?? '', 'no-store') && !isset($h['access-control-allow-origin']));
 [$s, $h, $c] = requete("$site/login");
-verifier('connexion : formulaire', $s === 200 && str_contains($c, 'name="_password"'));
+verifier('connexion : formulaire, étape 1 sur 2', $s === 200 && str_contains($c, 'name="_password"') && str_contains($c, 'class="etapes"'));
 verifier('connexion : privé, sans CORS', str_contains($h['cache-control'] ?? '', 'private') && str_contains($h['cache-control'] ?? '', 'no-store') && !isset($h['access-control-allow-origin']));
 [$s, $h] = requete("$site/admin/medias", [], 'POST');
 verifier("envoi d'image sans session → connexion", in_array($s, [301, 302], true) && str_ends_with($h['location'] ?? '', '/login'));

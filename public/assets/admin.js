@@ -16,6 +16,8 @@ async function envoyerImage(blobInfo) {
   return json.location;
 }
 
+const sombre = () => document.body.classList.contains('ea-dark-scheme');
+
 function editeurs(racine) {
   racine.querySelectorAll('textarea[data-tinymce]:not([data-tinymce-pret])').forEach(zone => {
     // Le prototype d'une collection n'est pas un vrai champ.
@@ -35,18 +37,23 @@ function editeurs(racine) {
       relative_urls: false,
       convert_urls: false,
       images_upload_handler: envoyerImage,
-      skin: matchMedia('(prefers-color-scheme: dark)').matches ? 'oxide-dark' : 'oxide',
-      content_css: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default',
+      // Le thème d'EasyAdmin (choisi dans le menu de l'admin), pas celui du système.
+      skin: sombre() ? 'oxide-dark' : 'oxide',
+      content_css: sombre() ? 'dark' : 'default',
+      min_height: 320,
+      toolbar_mode: 'wrap',
     });
   });
 }
 
 // Un bloc montre son éditeur texte OU sa zone de code, selon son type.
+// La ligne entière (.form-group : étiquette + champ), avec style.display :
+// l'attribut hidden ne gagne pas contre le display des lignes Bootstrap.
 function basculer(choix) {
-  const bloc = choix.closest('fieldset, .field-collection-item, .form-widget-compound') ?? choix.parentElement;
+  const bloc = choix.closest('.form-widget-compound');
   const code = choix.value === 'code';
-  bloc.querySelectorAll('[data-tinymce]').forEach(z => z.closest('.form-group, .mb-3, div').hidden = code);
-  bloc.querySelectorAll('[data-bloc-code]').forEach(z => z.closest('.form-group, .mb-3, div').hidden = !code);
+  bloc.querySelectorAll('[data-tinymce]').forEach(z => z.closest('.form-group').style.display = code ? 'none' : '');
+  bloc.querySelectorAll('[data-bloc-code]').forEach(z => z.closest('.form-group').style.display = code ? '' : 'none');
 }
 
 function preparer(racine) {
