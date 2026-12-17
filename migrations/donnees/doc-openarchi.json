@@ -1,0 +1,226 @@
+{
+  "type": "wiki",
+  "cle": "openarchi",
+  "titre": "OpenArchi",
+  "rubrique": "beta",
+  "ordre": 1,
+  "date": "2026-12-17 10:00:00",
+  "sections": [
+    {
+      "ancre": "beta",
+      "titre": "En bêta",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bêta :</strong> OpenArchi est en cours de construction, et la plupart de ses outils Revit n'ont pas encore tourné dans Revit. Ne comptez pas dessus en production : il peut changer ou disparaître sans préavis.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "ou-le-trouver",
+      "titre": "Où le trouver",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Onglet <strong>418</strong> → panneau <strong>OpenArchi</strong> → bouton <strong>Chat</strong>. Il ouvre un volet ancrable : posez-le où vous voulez, il y reste.</p><p>Le panneau n'apparaît que si <strong>Load Beta Tools</strong> est coché dans les réglages de pyRevit. Le bouton Chat demande Revit 2026 ou plus récent.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<p>Pour que le chat voie la maquette :</p><ul><li><strong>Routes</strong> doit être coché dans les réglages de pyRevit ;</li><li>un projet doit être ouvert.</li></ul><p>Sinon, le pied du volet affiche <code>maquette muette</code> et le modèle répond sans rien voir.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> si le volet ne s'ouvre pas, redémarrez Revit. Un volet ancrable ne s'enregistre qu'au démarrage. Voir aussi <a href=\"/wiki/installation\">Installation</a>.</p></blockquote>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : le ruban 418 avec le panneau OpenArchi, et le volet Chat ancré sur un côté de Revit.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "a-quoi-ca-sert",
+      "titre": "À quoi ça sert",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Un chat dans Revit, qui voit la maquette et peut y toucher.</p><p>Vous écrivez en français. Le modèle répond et appelle seul les outils Revit dont il a besoin, pour lire le projet ouvert ou le modifier. Par exemple : <em>« sur quelle vue je suis ? »</em></p><p>Le pied du volet indique en permanence qui répond et avec quels outils, par exemple <code>gpt-5.6-terra · abonnement · 57 outils Revit, dont 4 irréversibles</code>.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "le-volet",
+      "titre": "Le volet",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li>La réponse arrive mot à mot. Pendant l'attente, une bulle « réfléchit… » affiche le temps écoulé.</li><li>Le Markdown est rendu : gras, listes, code, tableaux.</li><li>Le raisonnement du modèle, quand il l'expose, est replié dans un bloc à déplier.</li><li><strong>Stop</strong> interrompt la réponse, y compris pendant un appel d'outil.</li></ul><p><strong>Entrée</strong> envoie. <strong>Maj+Entrée</strong> saute une ligne. <strong>↑ ↓</strong> rappellent les messages déjà envoyés.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "commandes",
+      "titre": "Les commandes",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Tapez <code>/</code> : la liste des commandes s'ouvre et se filtre à la frappe. <strong>Tab</strong> complète, <strong>Échap</strong> ferme.</p><table><thead><tr><th>Commande</th><th>Effet</th></tr></thead><tbody><tr><td><code>/connect</code></td><td>Choisir un fournisseur : abonnement ChatGPT ou clé API.</td></tr><tr><td><code>/model</code></td><td>Voir les connexions ouvertes et leurs modèles, et en changer.</td></tr><tr><td><code>/model &lt;nom&gt;</code></td><td>Imposer un modèle sur la connexion active.</td></tr><tr><td><code>/logout</code></td><td>Tout fermer : session et clés.</td></tr><tr><td><code>/logout &lt;fournisseur&gt;</code></td><td>Fermer une seule connexion. Les autres restent ouvertes.</td></tr><tr><td><code>/nouveau</code>, <code>/clear</code></td><td>Nouvelle conversation. Les connexions sont gardées.</td></tr><tr><td><code>/aide</code></td><td>Lister les commandes.</td></tr></tbody></table>"
+        }
+      ]
+    },
+    {
+      "ancre": "pieces-jointes",
+      "titre": "Pièces jointes",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Glissez des fichiers sur le volet : ils s'attachent au prochain message. Un <strong>×</strong> retire chacun. <strong>Ctrl+V</strong> d'une capture d'écran dans la saisie fait de même.</p><ul><li><strong>Images</strong> (png, jpg, gif, webp) : le modèle voit l'image.</li><li><strong>Autres fichiers</strong> (dwg, pdf, ifc, xlsx…) : seul leur chemin local est envoyé. Le modèle peut agir dessus avec ses outils, mais il ne lit pas leur contenu.</li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "se-connecter",
+      "titre": "Se connecter",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Tapez <code>/connect</code> et choisissez une voie dans le menu.</p><table><thead><tr><th>Voie</th><th>Coût</th></tr></thead><tbody><tr><td>OpenAI · ChatGPT Plus / Pro</td><td>Votre abonnement ChatGPT. Pas de facturation au jeton.</td></tr><tr><td>OpenAI · Clé API</td><td>Facturée à l'usage par OpenAI.</td></tr><tr><td>Anthropic · Clé API</td><td>Facturée à l'usage par Anthropic.</td></tr></tbody></table>"
+        },
+        {
+          "type": "texte",
+          "html": "<h4>Abonnement ChatGPT</h4><p>Le navigateur s'ouvre. Vous vous connectez à ChatGPT, puis le volet reprend la main seul.</p><h4>Clé API</h4><p>La clé se tape dans une fenêtre dédiée, pas dans le fil. Si vous tapez quand même <code>/connect</code> suivi de la clé, elle est masquée à l'écran et tenue hors de l'historique.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> l'abonnement Claude Pro/Max n'est pas proposé, et c'est voulu : Anthropic interdit explicitement cet usage. Pour Claude, passez par une clé API Anthropic.</p></blockquote>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : le menu ouvert par /connect, avec les trois voies.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "plusieurs-fournisseurs",
+      "titre": "Plusieurs fournisseurs à la fois",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Ajouter une clé Anthropic ne ferme pas la session ChatGPT : les connexions restent ouvertes ensemble. <code>/model</code> affiche un arbre des connexions et de leurs modèles. Choisir un modèle d'une autre connexion y bascule, sans redemander de clé.</p><p>Dans l'arbre : <strong>→</strong> déplie, <strong>←</strong> replie, <strong>↑ ↓</strong> parcourent, <strong>Entrée</strong> choisit.</p><p>Si l'abonnement et une clé OpenAI existent tous les deux, l'abonnement est utilisé.</p><p>D'une session à l'autre, le volet retient la connexion active et le modèle choisi pour chaque connexion.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "ou-sont-les-identifiants",
+      "titre": "Où sont stockés les identifiants",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Clés et jetons de session sont enregistrés dans <code>%LOCALAPPDATA%\\418.extension\\auth.json</code>, hors du dossier de l'extension. Une copie de l'extension n'emporte donc pas votre session.</p><p>Un poste réglé par le service informatique peut aussi fournir la clé par une variable d'environnement. Ce que vous posez avec <code>/connect</code> passe en priorité. <code>/logout</code> efface le fichier.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "ce-qu-il-peut-faire",
+      "titre": "Ce qu'il peut faire",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Le modèle dispose des outils Revit de 418. Il les appelle seul. Chaque appel apparaît dans le fil sous forme de carte, repliée par défaut : cliquez pour voir la sortie.</p><table><thead><tr><th>Famille</th><th>Ce que ça veut dire</th></tr></thead><tbody><tr><td><strong>Lecture</strong></td><td>Sans effet sur le projet.</td></tr><tr><td><strong>Écriture</strong></td><td>Modifie le projet. <code>Ctrl+Z</code> défait.</td></tr><tr><td><strong>Irréversible</strong></td><td>Aucun retour arrière possible.</td></tr></tbody></table>"
+        }
+      ]
+    },
+    {
+      "ancre": "outils-irreversibles",
+      "titre": "Les outils irréversibles",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Quatre outils ne se défont pas : exécuter du code, synchroniser, enregistrer, exporter. Avant chacun, le volet demande votre accord dans le fil :</p><ul><li><strong>Refuser</strong> : l'outil ne tourne pas ;</li><li><strong>Accorder</strong> : l'outil tourne cette fois-ci ;</li><li><strong>Toujours</strong> : l'outil tourne sans redemander, jusqu'à la fin de la session.</li></ul><p>Refuser est le premier au clavier : le geste sûr doit être le plus facile.</p><p>Pas de réponse vaut refus.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : une demande d'accord dans le fil, avec les boutons Refuser, Accorder et Toujours.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "limites",
+      "titre": "Limites",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>5 tours d'outils</strong> par message. Ensuite, le modèle doit répondre en texte.</li><li>La sortie d'un outil est tronquée à <strong>6 000 caractères</strong> avant d'être renvoyée au modèle.</li><li><strong>10 images</strong> par message, <strong>20 Mo</strong> par image. Au-delà, le volet le dit et n'attache pas.</li><li>Une image de plus de 1 568 px de côté long est réduite à cette taille.</li><li>Seules les images des 3 derniers messages sont renvoyées au modèle à chaque tour.</li><li>La conversation ne survit pas à un rechargement du volet.</li></ul>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> la jauge en bas à droite montre le contexte utilisé. À 1 M de jetons, le modèle résume la conversation avant de continuer.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "catalogue-des-modeles",
+      "titre": "Catalogue des modèles",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>La liste des fournisseurs et des modèles vient du site 418 : <code>https://cloud.418.archi/api.json</code>.</p><p>Le volet la lit dans cet ordre :</p><ol><li>le cache local ;</li><li>la copie embarquée dans l'extension ;</li><li>le site, interrogé en arrière-plan, sans l'attendre. Le résultat est rangé dans le cache pour la fois suivante.</li></ol><p><code>/connect</code> fonctionne donc dès le premier lancement, et sur un poste sans Internet.</p><p>Avec une clé API, <code>/model</code> demande aussi la liste au fournisseur : elle reflète ce que cette clé peut appeler. Avec l'abonnement ChatGPT, le catalogue est la seule source.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "diagnostic",
+      "titre": "Diagnostic",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Le bouton <strong>Diagnostic</strong>, dans le même panneau, vérifie que le poste peut faire tourner OpenArchi. Il ne marche qu'avec Revit 2027. C'est un outil provisoire : il sera retiré.</p><p>Il contrôle :</p><ul><li>le serveur de routes pyRevit et son port ;</li><li>le chiffrement Windows (DPAPI) ;</li><li>WebView2, le composant qui affiche le volet ;</li><li>deux comportements de Revit, sur une maquette jetable : le retournement d'un mur et le lien d'un DWG.</li></ul><p>Pour le test DWG, il vous demande un fichier. Annulez pour sauter ce test. Tout ce qu'il crée est annulé à la fin.</p><p>Chaque ligne finit par <strong>OK</strong>, <strong>ÉCHEC</strong> ou <strong>IGNORÉ</strong>, dans la fenêtre de sortie pyRevit et dans <code>data/418.log</code>. Une petite fenêtre s'ouvre pour les tests WebView2 : laissez-la se fermer seule, au plus 20 secondes.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> en cas de problème avec le volet, <strong>F12</strong> ouvre les outils de développement. Le côté Python est dans <code>data/418.log</code>. Si la connexion ChatGPT échoue parce que le port 1455 est occupé, fermez l'autre outil de connexion OpenAI en cours et refaites <code>/connect</code>. Voir aussi <a href=\"/wiki/problemes\">Problèmes</a>.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "confidentialite",
+      "titre": "Confidentialité",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li>Vos messages, vos images jointes et ce que les outils lisent de la maquette partent chez le fournisseur choisi (OpenAI ou Anthropic).</li><li>Pour les autres fichiers joints, seul le chemin local est envoyé, pas le contenu.</li><li>Clés et jetons restent sur votre poste, dans <code>%LOCALAPPDATA%\\418.extension\\auth.json</code>. Ils n'entrent pas dans la page du volet.</li><li>Le catalogue des modèles est téléchargé depuis le site 418.</li><li><code>/logout</code> efface les identifiants enregistrés.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

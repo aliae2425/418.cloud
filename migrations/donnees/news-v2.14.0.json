@@ -1,0 +1,46 @@
+{
+  "type": "news",
+  "cle": "v2.14.0",
+  "titre": "v2.14.0 · Jeux de feuilles, date du cartouche et nouveautés",
+  "rubrique": null,
+  "ordre": 0,
+  "date": "2026-12-08 09:35:16",
+  "sections": [
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Les jeux de feuilles se dupliquent et se renomment, l'export vérifie la date du cartouche et le ruban est réorganisé.</p><ul><li><strong>Dupliquer</strong> : duplication d'un jeu de feuilles, qui crée un nouveau jeu avec les copies de ses feuilles et de leurs vues, renommées. <a href=\"/wiki/dupliquer\">Voir la doc</a></li><li><strong>Renommer</strong> : renommage d'un jeu et, au choix, de ses feuilles et de leurs vues. <a href=\"/wiki/renommer\">Voir la doc</a></li><li><strong>Export</strong> : avant l'export, les feuilles dont la date du cartouche diffère de la date du jour sont listées ; on choisit de les mettre à jour, d'exporter sans modifier ou d'annuler. Format et paramètre se règlent dans Paramètres et entrent dans les profils. <a href=\"/wiki/badges-export\">Voir la doc</a></li><li><strong>Nouveautés</strong> : une fenêtre présente les nouveautés au premier lancement de chaque version.</li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "ameliore",
+      "titre": "Amélioré",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Export</strong> : des feuilles peuvent être exclues d'un jeu depuis la fenêtre d'ordre d'impression ; un jeu modifié est signalé et se remet à zéro d'un clic. Bouton crayon pour l'éditer.</li><li><strong>Ruban</strong> : panneaux réorganisés (418, Export, Manage, Duplicate, Rename, Tools, Align, OpenArchi, Audit) ; les outils bêta non aboutis sont retirés.</li><li><strong>À propos</strong> : la fenêtre affiche l'accueil de 418.cloud ; les liens s'ouvrent dans le navigateur.</li><li><strong>OpenArchi</strong> : volet refait en interface web, plusieurs fournisseurs à la fois (abonnement ChatGPT, clé OpenAI, clé Anthropic), palette de commandes, pièces jointes, accord demandé avant toute action irréversible (bêta).</li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "corrige",
+      "titre": "Corrigé",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Démarrage</strong> : avec pyRevit 7.0, la case « Load Beta Tools » n'est plus remise à zéro.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "type": "news",
+  "cle": "v2.13.0",
+  "titre": "v2.13.0 · Extraction par expression régulière dans le nommage",
+  "rubrique": null,
+  "ordre": 0,
+  "date": "2026-11-30 11:24:39",
+  "sections": [
+    {
+      "ancre": "ameliore",
+      "titre": "Amélioré",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Export</strong> : les jetons de nommage acceptent un filtre <code>{jeton|regex}</code> pour n'extraire qu'une partie de la valeur (par exemple <code>{numero|\\d+}</code>). <a href=\"/wiki/nommage\">Voir la doc</a></li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "corrige",
+      "titre": "Corrigé",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Démarrage</strong> : l'option « Load Beta Tools » de pyRevit est de nouveau lue correctement au chargement de l'extension.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

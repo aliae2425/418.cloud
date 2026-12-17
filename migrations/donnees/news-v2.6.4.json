@@ -1,0 +1,22 @@
+{
+  "type": "news",
+  "cle": "v2.6.4",
+  "titre": "v2.6.4 · Séparer par jeu en export manuel",
+  "rubrique": null,
+  "ordre": 0,
+  "date": "2026-09-02 18:08:48",
+  "sections": [
+    {
+      "ancre": "ameliore",
+      "titre": "Amélioré",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Export</strong> : en export feuille par feuille, l'option « Séparer par jeu » range chaque feuille dans le sous-dossier de son jeu.</li><li><strong>Export</strong> : plus aucun format n'est coché à l'ouverture ; « Tout PDF » coche tout d'un clic.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

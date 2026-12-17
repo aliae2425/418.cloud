@@ -1,0 +1,34 @@
+{
+  "type": "news",
+  "cle": "v2.15.0",
+  "titre": "v2.15.0 · Menu clic droit et fenêtres non modales",
+  "rubrique": null,
+  "ordre": 0,
+  "date": "2026-12-16 11:13:27",
+  "sections": [
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Revit reste utilisable pendant que les outils 418 sont ouverts, et Dupliquer / Renommer arrivent dans le clic droit.</p><ul><li><strong>Dupliquer</strong> et <strong>Renommer</strong> : entrées 418 dans le menu clic droit de l'arborescence du projet et des vues, selon les jeux, feuilles ou vues sélectionnés.</li><li><strong>OpenArchi</strong> : l'IA peut utiliser les outils 418 (aligner, renommer, dupliquer, audit, export par lot) et lire les PDF ; jauge de contexte, commande /nouveau, bouton Diagnostic (bêta).</li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "ameliore",
+      "titre": "Amélioré",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Outils 418</strong> : les fenêtres ne sont plus modales, Revit reste utilisable ; une seule fenêtre à la fois, fermée avec le document.</li><li><strong>Dupliquer</strong> : aperçu en arbre jeu › feuille › vue, repliable.</li><li><strong>Nommage</strong> : jeton <code>{i|N}</code> pour démarrer la numérotation à N et fixer sa largeur (<code>{i|01}</code> donne 01, 02…). <a href=\"/wiki/nommage\">Voir la doc</a></li><li><strong>Export</strong> : bouton de tri des jeux (sélection en premier ou arborescence), mémorisé ; « Fermer » en fin d'export ferme aussi la fenêtre.</li><li><strong>Matériaux</strong> : l'outil repasse en bêta, visible avec l'option « Load Beta Tools » de pyRevit (bêta).</li></ul>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "type": "wiki",
+  "cle": "premiers-pas",
+  "titre": "Premiers pas",
+  "rubrique": "demarrer",
+  "ordre": 2,
+  "date": "2026-12-17 10:00:00",
+  "sections": [
+    {
+      "ancre": "l-onglet-418",
+      "titre": "L'onglet 418",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Une fois 418 installé et pyRevit rechargé, un onglet <strong>418</strong> apparaît dans le ruban de Revit. Ses panneaux sont rangés de gauche à droite dans l'ordre du tableau. Chaque ligne renvoie à la page de l'outil.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<table><thead><tr><th>Panneau</th><th>Bouton</th><th>Ce que ça fait</th></tr></thead><tbody><tr><td>418</td><td><strong>À propos</strong></td><td>Version installée, nouveautés, documentation. Voir plus bas.</td></tr><tr><td>Export</td><td><a href=\"/wiki/export\"><strong>Export</strong></a></td><td>PDF et DWG en lot, par jeu de feuilles ou feuille par feuille.</td></tr><tr><td>Manage</td><td><a href=\"/wiki/materiaux\"><strong>Matériaux</strong></a> (bêta)</td><td>Voir, éditer, remplacer et renommer les matériaux du modèle.</td></tr><tr><td>Duplicate</td><td><a href=\"/wiki/dupliquer\"><strong>Dupliquer jeu</strong></a></td><td>Duplique des jeux de feuilles : chaque copie forme un nouveau jeu, feuilles renommées en cascade.</td></tr><tr><td>Duplicate</td><td><a href=\"/wiki/dupliquer\"><strong>Dupliquer feuilles</strong></a></td><td>Duplique des feuilles avec leur contenu, en renommant à la volée.</td></tr><tr><td>Duplicate</td><td><a href=\"/wiki/dupliquer\"><strong>Dupliquer vues</strong></a></td><td>Duplique des vues en N copies, avec le mode de duplication choisi.</td></tr><tr><td>Rename</td><td><a href=\"/wiki/renommer\"><strong>Renommer jeu</strong></a></td><td>Renomme des jeux de feuilles et, en cascade, leurs feuilles et les vues placées.</td></tr><tr><td>Rename</td><td><a href=\"/wiki/renommer\"><strong>Renommer feuilles</strong></a></td><td>Rechercher-remplacer, préfixe, suffixe, sur le numéro et le nom.</td></tr><tr><td>Rename</td><td><a href=\"/wiki/renommer\"><strong>Renommer vues</strong></a></td><td>La même chose sur les noms de vues.</td></tr><tr><td>Tools</td><td><a href=\"/wiki/images-svg\"><strong>ImageCrop</strong></a></td><td>Découpe une image importée selon des zones de pochage. L'original est conservé.</td></tr><tr><td>Tools</td><td><a href=\"/wiki/images-svg\"><strong>Importer SVG</strong></a></td><td>Importe un SVG dans la vue active, via un DXF temporaire.</td></tr><tr><td>Align</td><td><a href=\"/wiki/aligner\"><strong>8 boutons</strong></a></td><td>Aligner à gauche, à droite, en haut, en bas ; centrer horizontalement, verticalement ; répartir horizontalement, verticalement.</td></tr><tr><td>OpenArchi</td><td><a href=\"/wiki/openarchi\"><strong>Chat</strong></a>, <strong>Diagnostic</strong> (bêta)</td><td>Chat dans Revit, en panneau ancré. Diagnostic demande Revit 2027.</td></tr><tr><td>Audit</td><td><a href=\"/wiki/audit\"><strong>Audit</strong></a> (bêta)</td><td>Analyse et rapport sur la santé du modèle.</td></tr></tbody></table>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'onglet 418 complet dans le ruban, avec les panneaux Export, Duplicate, Rename, Tools et Align.</p></blockquote>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> les panneaux Manage, OpenArchi et Audit sont en bêta. pyRevit ne les construit pas tant que <strong>pyRevit → Settings → Development → Load Beta Tools</strong> n'est pas coché. Cochez, puis <strong>Reload</strong>. Ne comptez pas dessus en production : ils peuvent changer ou disparaître sans préavis.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "apercu-avant-validation",
+      "titre": "Le principe : l'aperçu avant la validation",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Les outils à fenêtre suivent le même chemin : sélection, options, aperçu, validation. <strong>Rien n'est modifié dans le modèle tant que vous n'avez pas validé.</strong> Vous voyez les noms d'arrivée avant qu'ils soient écrits. Ce qui est montré est ce qui sera écrit.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "une-transaction",
+      "titre": "Une validation, une transaction",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>À la validation, Renommer, Dupliquer et Align écrivent leurs changements dans une transaction Revit nommée. Si une erreur survient en cours de route, la transaction est annulée en entier : le modèle revient à son état d'avant. Pas de demi-renommage.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<p>Une fois validée, la modification se défait comme n'importe quelle opération Revit, avec <strong>Annuler</strong>.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "align-sans-fenetre",
+      "titre": "Align agit au clic",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Les boutons Align n'ont pas de fenêtre : ils agissent dès le clic, sur la sélection. Les éléments épinglés servent de référence et ne bougent pas. Si toute la sélection est épinglée, l'outil le dit et ne touche à rien.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>L'aperçu vous protège de la faute de frappe, pas de la mauvaise décision. Relisez-le.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "a-propos",
+      "titre": "Le bouton À propos",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Le panneau <strong>418</strong> n'a qu'un bouton : <strong>À propos</strong>. Il ouvre la fenêtre <em>418 · À propos</em>, qui affiche l'accueil de 418.cloud pour la version installée : version, nouveautés, documentation, fonctionnalités.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<p>Après une mise à jour, une fenêtre <strong>Nouveautés</strong> s'ouvre d'elle-même au premier lancement de Revit. Une seule fois par version : elle ne revient pas au lancement suivant.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "menu-contextuel",
+      "titre": "Le clic droit",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>418 ajoute des entrées au menu du clic droit de Revit, dans l'arborescence du projet et dans les vues. Elles dépendent de ce qui est sélectionné :</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<table><thead><tr><th>Sélection</th><th>Entrées proposées</th></tr></thead><tbody><tr><td>Jeux de feuilles</td><td>418 · Dupliquer les jeux<br>418 · Renommer les jeux</td></tr><tr><td>Feuilles</td><td>418 · Dupliquer les feuilles<br>418 · Renommer les feuilles</td></tr><tr><td>Vues</td><td>418 · Dupliquer les vues<br>418 · Renommer les vues</td></tr></tbody></table>"
+        },
+        {
+          "type": "texte",
+          "html": "<p>Une sélection mixte additionne les entrées. Une entrée ouvre l'outil exactement comme son bouton du ruban : il lit la sélection à l'ouverture. Sans jeu, feuille ni vue sélectionnés, 418 n'ajoute rien au menu.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : le menu du clic droit sur deux feuilles sélectionnées dans l'arborescence, avec les entrées « 418 · Dupliquer les feuilles » et « 418 · Renommer les feuilles ».</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "theme-sombre",
+      "titre": "Thème clair ou sombre",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Les fenêtres de 418 prennent le thème de Revit, clair ou sombre. Rien à régler. Le thème est lu à l'ouverture de la fenêtre : si vous changez de thème dans Revit, fermez la fenêtre et rouvrez-la.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "ce-que-418-n-est-pas",
+      "titre": "Ce que 418 n'est pas",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Pas un modeleur.</strong> 418 déplace, nomme, exporte et recadre. Il ne dessine rien.</li><li><strong>Pas un gestionnaire de projet.</strong> Aucune nomenclature, aucun suivi, aucun rendu.</li><li><strong>Pas un garde-fou.</strong> L'aperçu vous protège de la faute de frappe, pas de la mauvaise décision. Relisez-le.</li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "et-ensuite",
+      "titre": "Et ensuite",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><a href=\"/wiki/nommage\">Jetons de nommage</a> : composer un nom de fichier ou de vue.</li><li><a href=\"/wiki/reglages\">Réglages et profils</a> : où vivent vos réglages, et comment les partager.</li><li><a href=\"/wiki/problemes\">Problèmes fréquents</a> : quand quelque chose ne s'affiche pas.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

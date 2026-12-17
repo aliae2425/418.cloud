@@ -1,0 +1,150 @@
+{
+  "type": "wiki",
+  "cle": "problemes",
+  "titre": "Problèmes fréquents",
+  "rubrique": "depannage",
+  "ordre": 1,
+  "date": "2026-12-17 10:00:00",
+  "sections": [
+    {
+      "ancre": "onglet-absent",
+      "titre": "L'onglet 418 n'apparaît pas",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li>Le dossier doit s'appeler exactement <code>418.extension</code>. pyRevit ignore un dossier qui ne porte pas ce suffixe, par exemple <code>418.extension-main</code>.</li><li>Il doit être dans <code>%APPDATA%\\pyRevit\\Extensions</code>.</li><li><code>418.tab</code> doit être directement sous <code>418.extension</code>. Une décompression crée parfois une enveloppe de trop : <code>418.extension\\418.extension-main\\418.tab</code>. Remontez le contenu d'un cran.</li><li>Puis <strong>pyRevit → Reload</strong> (<code>Ctrl+F5</code>).</li></ul><p>Pas d'onglet <strong>pyRevit</strong> non plus ? C'est pyRevit qui n'est pas installé. Voir <a href=\"/wiki/installation\">Installation</a>.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "bouton-grise",
+      "titre": "Un bouton reste grisé",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>418 demande Revit 2026 au minimum. Le bouton <strong>Diagnostic</strong> d'OpenArchi demande Revit 2027.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "outils-beta-absents",
+      "titre": "Matériaux, OpenArchi ou Audit manquent",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Ces panneaux sont en bêta. Cochez <strong>pyRevit → Settings → Development → Load Beta Tools</strong>, puis <strong>Reload</strong>.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> le passage à pyRevit 7.0 remet cette case à zéro. Si les outils bêta ont disparu après une mise à jour de pyRevit, recochez-la.</p></blockquote>"
+        },
+        {
+          "type": "texte",
+          "html": "<p>Le volet OpenArchi ne s'enregistre qu'au démarrage de Revit. Après avoir coché la case, un Reload ne suffit pas pour lui : redémarrez Revit.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "aucun-jeu-coche",
+      "titre": "« Aucun jeu coché pour l'export »",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Aucun jeu n'a son badge <strong>EXPORT</strong> allumé dans l'onglet <strong>Par jeu</strong>. Les paramètres Oui/Non des jeux ne sont plus lus. Voir <a href=\"/wiki/badges-export\">Paramètres des jeux de feuilles</a>.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "nom-incomplet",
+      "titre": "Un nom de fichier sort incomplet",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Un jeton vide ou introuvable disparaît du nom. Vérifiez l'orthographe du paramètre dans <code>{param:NOM}</code> : accents, espaces et majuscules comptent. Si le motif a un filtre <code>{jeton|regex}</code>, une regex invalide donne un vide et laisse une ligne dans le journal. Voir <a href=\"/wiki/nommage\">Jetons de nommage</a>.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "menu-contextuel-absent",
+      "titre": "Le clic droit ne propose rien",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Les entrées 418 n'apparaissent que si la sélection contient des jeux de feuilles, des feuilles ou des vues. Si elles manquent malgré tout, cherchez <code>menu contextuel</code> dans le journal.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "le-journal",
+      "titre": "Le journal : data/418.log",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>418 écrit ce qu'il faut pour comprendre une panne dans un seul fichier :</p>"
+        },
+        {
+          "type": "code",
+          "code": "%APPDATA%\\pyRevit\\Extensions\\418.extension\\data\\418.log"
+        },
+        {
+          "type": "texte",
+          "html": "<p>Une ligne par évènement : l'heure, le niveau, le module, le message. Le fichier grossit à la suite et n'est jamais tourné. Les lignes portent l'heure, pas la date : repérez le début de chaque session à sa ligne <code>démarrage 418</code>.</p>"
+        },
+        {
+          "type": "code",
+          "code": "HH:MM:SS INFO  openarchi.demarrage | démarrage 418 | <version de Python>\nHH:MM:SS INFO  openarchi.demarrage | menu contextuel : enregistré"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> Export écrit ses avertissements et ses erreurs dans la fenêtre de sortie de pyRevit, pas dans ce fichier.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "demarrage-resilient",
+      "titre": "Au démarrage",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Au lancement de Revit, 418 enchaîne plusieurs étapes : lecture des réglages pyRevit, volet OpenArchi (bêta), routes 418, fenêtre Nouveautés, menu du clic droit. Chaque étape est isolée : si l'une échoue, les autres continuent, et son erreur est écrite dans le journal avec le nom de l'étape. Une fonction manque, l'extension démarre quand même.</p><p>Si une fonction manque après le démarrage, ouvrez le journal et cherchez le mot <code>échec</code>.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "signaler",
+      "titre": "Signaler un problème",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Ouvrez une issue sur GitHub : <a href=\"https://github.com/aliae2425/418.extension/issues/new\">github.com/aliae2425/418.extension/issues/new</a>.</p><p>Joignez :</p><ul><li>la version de 418 (bouton <strong>À propos</strong>, ou le fichier <code>VERSION</code> du dossier de l'extension) ;</li><li>la version de Revit et celle de pyRevit ;</li><li>l'outil concerné, ce que vous avez fait, ce que vous attendiez, ce qui s'est passé ;</li><li>le fichier <code>418.log</code>, ou les lignes de la session en cause ;</li><li>pour Export, le contenu de la fenêtre de sortie de pyRevit.</li></ul>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> relisez le journal avant de l'envoyer. Il peut contenir des noms de fichiers ou de projets.</p></blockquote>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'emplacement du fichier 418.log dans l'Explorateur Windows, dossier data de l'extension.</p></blockquote>"
+        }
+      ]
+    }
+  ]
+}

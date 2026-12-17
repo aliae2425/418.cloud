@@ -1,0 +1,146 @@
+{
+  "type": "wiki",
+  "cle": "audit",
+  "titre": "Audit du modèle",
+  "rubrique": "beta",
+  "ordre": 3,
+  "date": "2026-12-17 10:00:00",
+  "sections": [
+    {
+      "ancre": "beta",
+      "titre": "En bêta",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bêta :</strong> Audit (version 0.6.0) fonctionne mais n'est pas stabilisé. Le panneau est marqué bêta dans pyRevit. Ne comptez pas dessus en production : il peut changer ou disparaître sans préavis.</p></blockquote><p>Les outils en bêta ne sont pas construits dans le ruban par défaut. Pour les afficher : <strong>pyRevit › Settings</strong>, cochez <strong>« Load Beta Tools »</strong>, puis <strong>Reload</strong>.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "ou-le-trouver",
+      "titre": "Où le trouver",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Onglet <strong>418</strong> › panneau <strong>Audit</strong> › <strong>Audit</strong>, une fois les outils bêta affichés.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "a-quoi-ca-sert",
+      "titre": "À quoi ça sert",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Audit analyse la santé du modèle sur cinq thèmes et la résume en un score sur 100. Il relève, il ne corrige rien : le modèle n'est pas modifié.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "utiliser",
+      "titre": "Utiliser",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ol><li>Cliquez <strong>Audit</strong>. L'analyse se lance tout de suite, avec une barre de progression.</li><li>Lisez la <strong>vue d'ensemble</strong> : le score, son niveau, le nombre de problèmes et de problèmes critiques, et leur répartition par thème.</li><li>Parcourez les <strong>principaux problèmes critiques</strong> (les cinq plus graves), puis le <strong>détail par thème</strong>.</li><li>Cliquez <strong>Voir</strong> sur une ligne : l'élément est sélectionné et montré dans Revit, et la fenêtre se ferme.</li></ol><p><strong>Relancer l'audit</strong> refait l'analyse, par exemple après une correction. <strong>Exporter le rapport</strong> écrit un fichier HTML.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la fenêtre Audit : score, anneau par thème et liste des problèmes critiques.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "themes",
+      "titre": "Ce qui est analysé",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Chaque problème a une gravité : <em>Critique</em> ou <em>À revoir</em>. Les valeurs ci-dessous sont les règles par défaut.</p><table><thead><tr><th>Thème</th><th>Ce qui est relevé</th><th>Gravité</th></tr></thead><tbody><tr><td><strong>Avertissements</strong></td><td>Les avertissements Revit, regroupés par texte, avec leur nombre d'occurrences.</td><td>Critique si le texte parle de doublon ou d'éléments au même endroit, sinon À revoir</td></tr><tr><td><strong>Imports / Liens CAD</strong></td><td>Les imports CAD non liés (« import explosé ») et les liens CAD, avec la vue où ils se trouvent.</td><td>Import : Critique. Lien : À revoir</td></tr><tr><td><strong>Vues &amp; Feuilles</strong></td><td>Les vues non placées sur une feuille, les vues sans gabarit, et les noms par défaut (<code>Niveau 1</code>, <code>Level 2</code>, <code>Quadrillage 3</code>…).</td><td>Non placée et sans gabarit : Critique. Le reste : À revoir</td></tr><tr><td><strong>À purger</strong></td><td>Les éléments non utilisés, regroupés par catégorie.</td><td>À revoir</td></tr><tr><td><strong>Nommage</strong></td><td>Les vues et les familles dont le nom ne suit pas la convention attendue.</td><td>À revoir</td></tr></tbody></table><p>Les gabarits de vue, les feuilles et les nomenclatures ne sont pas comptés dans Vues &amp; Feuilles.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "convention-nommage",
+      "titre": "La convention de nommage par défaut",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Vues</strong> : 2 à 4 majuscules, un tiret bas, deux chiffres, un tiret bas, puis le reste. Exemple : <code>AR_01_Plan RDC</code>.</li><li><strong>Familles</strong> : 2 à 4 majuscules, un tiret bas, puis le reste. Exemple : <code>AR_Porte simple</code>.</li></ul><p>Si votre agence nomme autrement, adaptez les règles (voir plus bas).</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "score",
+      "titre": "Le score",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Le score part de 100. Chaque thème retire des points :</p><ul><li><strong>10 points</strong> s'il contient un problème critique, <strong>4</strong> s'il n'a que des problèmes à revoir, multipliés par le poids du thème ;</li><li>plus <strong>0,05 point par problème</strong>, plafonné à 8 par thème.</li></ul><table><thead><tr><th>Thème</th><th>Poids</th></tr></thead><tbody><tr><td>Avertissements</td><td>1</td></tr><tr><td>Imports / Liens CAD</td><td>1</td></tr><tr><td>Vues &amp; Feuilles</td><td>1</td></tr><tr><td>À purger</td><td>0,6</td></tr><tr><td>Nommage</td><td>0,5</td></tr></tbody></table><p>Niveaux : <em>Excellent</em> à partir de 90, <em>Bon</em> à partir de 75, <em>Correct</em> à partir de 55, <em>Critique</em> en dessous. Un thème que l'analyse n'a pas pu traiter est affiché « indisponible » et ne compte pas dans le score.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "rapport",
+      "titre": "Le rapport HTML",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p><strong>Exporter le rapport</strong> écrit un fichier <code>Audit_&lt;nom du modèle&gt;_&lt;AAAAMMJJ&gt;.html</code>, par défaut dans votre dossier <strong>Documents</strong>, puis ouvre ce dossier.</p><p>Le rapport reprend le nom du modèle, la date, le score et, pour chaque thème, un tableau : élément, emplacement, type, gravité, détail. Il s'ouvre dans un navigateur et se transmet tel quel.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "regles",
+      "titre": "Adapter les règles",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Les règles par défaut sont intégrées à l'outil. Pour les changer, créez un fichier <code>audit_rules.json</code> dans le dossier du bouton, à côté de son <code>script.py</code> : <code>418.tab\\Audit.panel\\Audit.pushbutton\\</code>. N'y mettez que les sections à changer.</p>"
+        },
+        {
+          "type": "code",
+          "code": "{\n  \"nommage\": {\n    \"vue_regex\": \"^[A-Z]{2}-\\\\d{3} .+\",\n    \"famille_regex\": \"^[A-Z]{2,4}_.+\"\n  },\n  \"purge\": { \"gravite\": \"ok\" }\n}"
+        },
+        {
+          "type": "texte",
+          "html": "<table><thead><tr><th>Section</th><th>Clés</th></tr></thead><tbody><tr><td><code>score</code></td><td><code>poids_theme</code>, <code>points_critique</code>, <code>points_a_revoir</code>, <code>volume_facteur</code>, <code>volume_max</code></td></tr><tr><td><code>avertissements</code></td><td><code>mots_critiques</code> : liste de mots qui rendent un avertissement critique</td></tr><tr><td><code>nommage</code></td><td><code>vue_regex</code>, <code>famille_regex</code></td></tr><tr><td><code>vues_feuilles</code></td><td><code>nom_defaut_regex</code> : ce qui compte comme un nom par défaut</td></tr><tr><td><code>cad</code></td><td><code>gravite_import_explose</code>, <code>gravite_lien</code></td></tr><tr><td><code>purge</code></td><td><code>gravite</code></td></tr></tbody></table><p>Une gravité vaut <code>critique</code>, <code>a_revoir</code> ou <code>ok</code>.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> une section présente remplace entièrement la section par défaut ; une clé oubliée retombe sur sa valeur par défaut. Un fichier illisible fait revenir tous les défauts, sans erreur. Dans le JSON, doublez les antislashs des expressions : <code>\\\\d</code>. Après une modification, relancez le bouton.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "bon-a-savoir",
+      "titre": "Bon à savoir",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li>Audit ne corrige rien. Pour purger ou renommer, passez par Revit ou par les outils <a href=\"/wiki/renommer\">Renommer</a>.</li><li>Le fichier <code>audit_rules.json</code> se partage : versionnez-le pour donner les mêmes règles à toute l'agence.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

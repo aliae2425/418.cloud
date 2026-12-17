@@ -1,0 +1,34 @@
+{
+  "type": "news",
+  "cle": "v2.6.0",
+  "titre": "v2.6.0 · Arrivée de Matériaux",
+  "rubrique": null,
+  "ordre": 0,
+  "date": "2026-08-28 11:44:24",
+  "sections": [
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Un nouvel outil pour auditer, renommer et remplacer les matériaux de la maquette.</p><ul><li><strong>Matériaux</strong> : nouvel outil dans le panneau Manage, avec vignettes fidèles à Revit et compteur d'usages. <a href=\"/wiki/materiaux\">Voir la doc</a></li><li><strong>Matériaux</strong> : onglet Audit avec score sur 100, indicateurs et contrôle des hachures de coupe et de surface.</li><li><strong>Matériaux</strong> : renommage en masse (expression régulière, liste cochable) et remplacement d'un matériau par un autre dans la maquette, filtrable par catégorie.</li><li><strong>Matériaux</strong> : éditeur de matériau avec aperçu de hachure à plusieurs échelles, choix du motif dans une fenêtre avec recherche, sélecteur de couleur.</li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "corrige",
+      "titre": "Corrigé",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Aligner</strong> : les éléments épinglés servent désormais de référence fixe au lieu d'interrompre la commande.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

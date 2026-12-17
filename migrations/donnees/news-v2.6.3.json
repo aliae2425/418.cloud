@@ -1,0 +1,22 @@
+{
+  "type": "news",
+  "cle": "v2.6.3",
+  "titre": "v2.6.3 · Plus d'écrasement de fichiers sans accord",
+  "rubrique": null,
+  "ordre": 0,
+  "date": "2026-08-31 11:40:31",
+  "sections": [
+    {
+      "ancre": "ameliore",
+      "titre": "Amélioré",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Export</strong> : si un fichier existe déjà, l'export demande quoi faire : écraser ce fichier, tout écraser, ou ne rien écraser (puis ajouter (1), (2)… au nom, ou arrêter). S'applique aussi à l'export manuel.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

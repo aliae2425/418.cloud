@@ -1,0 +1,142 @@
+{
+  "type": "wiki",
+  "cle": "nommage",
+  "titre": "Jetons de nommage",
+  "rubrique": "reference",
+  "ordre": 1,
+  "date": "2026-12-17 10:00:00",
+  "sections": [
+    {
+      "ancre": "deux-familles",
+      "titre": "Deux familles de jetons",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Un jeton est un mot entre accolades, remplacé par une valeur au moment du nommage : <code>{numero}</code>, <code>{date}</code>. 418 en a deux familles, qui ne se mélangent pas :</p><ul><li><strong>Les noms de fichiers d'Export</strong>, composés dans <strong>Paramètres → Nommage des fichiers</strong> (motif Feuille et motif Carnet), et le format de la <strong>Date du cartouche</strong>.</li><li><strong>Les champs Préfixe, Remplacer et Suffixe</strong> des outils Renommer et Dupliquer.</li></ul><p>Un jeton d'une famille n'est pas reconnu par l'autre. <code>{numero}</code> n'existe pas dans Renommer ; <code>{n}</code> n'existe pas dans Export.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "jetons-export",
+      "titre": "Jetons des noms de fichiers (Export)",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Le motif mêle du texte libre et des jetons. Les jetons ne tiennent pas compte de la casse : <code>{Numero}</code> vaut <code>{numero}</code>.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<table><thead><tr><th>Jeton</th><th>Valeur</th></tr></thead><tbody><tr><td><code>{numero}</code></td><td>Numéro de la feuille</td></tr><tr><td><code>{nom}</code></td><td>Nom de la feuille, ou nom du jeu pour un carnet</td></tr><tr><td><code>{nom_tiret}</code></td><td><code>{nom}</code>, espaces remplacés par <code>-</code></td></tr><tr><td><code>{nom_underscore}</code></td><td><code>{nom}</code>, espaces remplacés par <code>_</code></td></tr><tr><td><code>{titre}</code></td><td>Titre du jeu de feuilles (carnet)</td></tr><tr><td><code>{date}</code></td><td>Date du jour, <code>AAAA-MM-JJ</code></td></tr><tr><td><code>{date_jour}</code> <code>{date_mois}</code> <code>{date_annee}</code></td><td>Jour (2 chiffres), mois (2 chiffres), année (4 chiffres)</td></tr><tr><td><code>{projet_nom}</code> <code>{projet_numero}</code> <code>{projet_client}</code> <code>{projet_statut}</code></td><td>Nom, numéro, client et statut des Informations du projet</td></tr><tr><td><code>{param:NOM}</code></td><td>Le paramètre NOM de la feuille</td></tr><tr><td><code>{param_projet:NOM}</code></td><td>Le paramètre NOM des Informations du projet</td></tr><tr><td><code>{jeton|regex}</code></td><td>Une partie de la valeur d'un jeton, extraite par une expression régulière</td></tr></tbody></table>"
+        },
+        {
+          "type": "texte",
+          "html": "<p>Dans l'éditeur de nommage, les jetons s'insèrent d'un clic sur leur badge. La couleur du badge dit d'où vient la valeur : système (date), feuille, jeu ou projet. Les paramètres du projet sont listés un par un, avec leur valeur. Les raccourcis <code>{projet_…}</code> ne sont plus dans la palette, mais ils fonctionnent toujours dans un motif déjà écrit.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'éditeur de nommage d'Export, avec les badges colorés par source et l'aperçu du nom résolu.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "jetons-parametres",
+      "titre": "Paramètres de feuille et de projet",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p><code>{param:NOM}</code> cherche le paramètre NOM sur la feuille, puis, à défaut, dans les Informations du projet. <code>{param_projet:NOM}</code> ne regarde que les Informations du projet. Écrivez NOM exactement comme Revit l'affiche, accents et espaces compris.</p><p>Un jeton que 418 ne connaît pas est traité comme un nom de paramètre. Un ancien motif comme <code>{Numéro de projet}</code> fonctionne donc encore.</p><p>Une valeur numérique sort telle que Revit l'affiche, unités comprises.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "filtre-regex",
+      "titre": "Extraire une partie : le filtre regex",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Tout jeton accepte un filtre après une barre verticale : <code>{jeton|regex}</code>. La regex commence au premier <code>|</code> et va jusqu'à l'accolade fermante. Elle peut contenir d'autres <code>|</code>, des <code>:</code> et un niveau d'accolades, comme dans <code>{numero|\\d{3}}</code>.</p><ul><li>Si la regex a un groupe entre parenthèses, 418 garde le premier groupe.</li><li>Sinon, il garde toute la correspondance.</li><li>Si rien ne correspond, ou si la regex est invalide, le jeton donne une chaîne vide. Une regex invalide est notée dans <code>data/418.log</code>.</li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "regles-export",
+      "titre": "Les règles",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Un jeton vide ou introuvable disparaît.</strong> Jamais de <code>{…}</code> brut dans un nom de fichier. Le texte autour reste : <code>{numero}_{param:Absent}</code> donne <code>A101_</code>.</li><li>Les caractères interdits par Windows (<code>\\ / : * ? \" &lt; &gt; |</code>) sont remplacés par <code>_</code>.</li><li>Les espaces et les points en fin de nom sont retirés. Le nom est coupé à 180 caractères.</li><li>Si le motif d'une feuille ne donne rien, la feuille reprend son numéro et son nom.</li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "exemples-export",
+      "titre": "Exemples",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Pour une feuille <em>A101 · Plan RDC</em>, dans un projet numéroté 2412, avec un paramètre de feuille <em>Phase</em> qui vaut « Phase 2 » :</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<table><thead><tr><th>Motif</th><th>Fichier</th></tr></thead><tbody><tr><td><code>{projet_numero}-{numero}_{nom}</code></td><td><code>2412-A101_Plan RDC.pdf</code></td></tr><tr><td><code>{numero}_{nom_underscore}</code></td><td><code>A101_Plan_RDC.pdf</code></td></tr><tr><td><code>{numero}_{param:Phase}</code></td><td><code>A101_Phase 2.pdf</code></td></tr><tr><td><code>{numero|\\d+}_{nom}</code></td><td><code>101_Plan RDC.pdf</code></td></tr><tr><td><code>{numero}_{param:Phase|^\\w+}</code></td><td><code>A101_Phase.pdf</code></td></tr><tr><td><code>{numero}_{param:Absent}</code></td><td><code>A101_.pdf</code></td></tr><tr><td><code>{date}_{titre}</code> (carnet)</td><td><code>2026-08-25_Carnet DCE.pdf</code></td></tr></tbody></table>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> le profil <strong>Défaut</strong> nomme les feuilles <code>{numero}_{nom}</code>, les carnets <code>{titre}</code>, et formate la date du cartouche en <code>{date_jour}.{date_mois}.{date_annee}</code>. Voir <a href=\"/wiki/reglages\">Réglages et profils</a>.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "jetons-renommer",
+      "titre": "Jetons de Renommer et Dupliquer",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Ces jetons s'écrivent dans les champs <strong>Préfixe</strong>, <strong>Remplacer</strong> et <strong>Suffixe</strong>. L'icône d'aide à côté des champs rappelle ceux que l'outil propose.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<table><thead><tr><th>Jeton</th><th>Valeur</th></tr></thead><tbody><tr><td><code>{date}</code></td><td>Date du jour, <code>AAAA-MM-JJ</code></td></tr><tr><td><code>{annee}</code></td><td>Année sur 4 chiffres</td></tr><tr><td><code>{mois}</code></td><td>Mois sur 2 chiffres</td></tr><tr><td><code>{jour}</code></td><td>Jour sur 2 chiffres</td></tr><tr><td><code>{n}</code></td><td>Un compteur qui part de 1. Dans Dupliquer : le numéro de la copie. Dans Renommer feuilles et vues : le numéro de la ligne. Dans Renommer jeu : le rang dans le bloc.</td></tr><tr><td><code>{i}</code></td><td>Le rang dans l'ensemble des copies (Dupliquer). <code>{n}</code> repart à 1 pour chaque élément source, <code>{i}</code> continue.</td></tr><tr><td><code>{i|N}</code></td><td>Le même rang, compté à partir de N : <code>{i|5}</code> donne 5, 6, 7… Les chiffres de N fixent la largeur : <code>{i|01}</code> donne 01, 02… ; <code>{i|001}</code> donne 001, 002…</td></tr><tr><td><code>{type}</code></td><td>Le type de la vue (Dupliquer vues)</td></tr></tbody></table>"
+        }
+      ]
+    },
+    {
+      "ancre": "regles-renommer",
+      "titre": "Les règles",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Un jeton inconnu n'est pas remplacé ici.</strong> Contrairement à Export, il ne disparaît pas. Regardez l'aperçu.</li><li>Avec l'option regex, <strong>Rechercher</strong> est une expression régulière. Si elle est invalide, l'outil affiche l'erreur et le nom reste intact.</li><li>Renommer retire des noms les caractères que Revit refuse : <code>\\ : { } [ ] | ; &lt; &gt; ? ` ~</code>.</li><li>Si le nom d'arrivée est déjà pris, Revit le refuse. 418 réessaie en ajoutant <code>*</code> à la fin, jusqu'à cinq fois.</li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "exemples-renommer",
+      "titre": "Exemples",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<table><thead><tr><th>Champ</th><th>Saisie</th><th>Résultat</th></tr></thead><tbody><tr><td>Préfixe</td><td><code>{annee}_</code></td><td><code>2026_Plan RDC</code></td></tr><tr><td>Suffixe, 3 copies d'une vue</td><td><code> - copie {n}</code></td><td><code>Plan RDC - copie 1</code>, <code>… - copie 2</code>, <code>… - copie 3</code></td></tr><tr><td>Suffixe, 3 copies</td><td><code>_{i|01}</code></td><td><code>Plan RDC_01</code>, <code>Plan RDC_02</code>, <code>Plan RDC_03</code></td></tr><tr><td>Préfixe, Dupliquer vues</td><td><code>{type} - </code></td><td>le type de la vue, puis le nom d'origine</td></tr></tbody></table>"
+        }
+      ]
+    }
+  ]
+}

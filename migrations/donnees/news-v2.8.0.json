@@ -1,0 +1,34 @@
+{
+  "type": "news",
+  "cle": "v2.8.0",
+  "titre": "v2.8.0 · Copies multiples et retour de l'Audit",
+  "rubrique": null,
+  "ordre": 0,
+  "date": "2026-09-18 17:00:00",
+  "sections": [
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Audit</strong> : tableau de bord de la maquette (avertissements, purge, vues et feuilles, imports CAD, nommage) avec score et rapport HTML, visible avec l'option « Load Beta Tools » de pyRevit (bêta). <a href=\"/wiki/audit\">Voir la doc</a></li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "ameliore",
+      "titre": "Amélioré",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Dupliquer</strong> : nombre de copies par feuille, et tri naturel des numéros de feuilles et des noms de vues (A9 avant A10). <a href=\"/wiki/dupliquer\">Voir la doc</a></li><li><strong>Dupliquer</strong> : l'aperçu s'affiche sous le nommage et l'aide mentionne le jeton <code>{n}</code>.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "news",
+  "cle": "v2.12.0",
+  "titre": "v2.12.0 · Jeton {i} pour les copies",
+  "rubrique": null,
+  "ordre": 0,
+  "date": "2026-11-04 12:47:56",
+  "sections": [
+    {
+      "ancre": "ameliore",
+      "titre": "Amélioré",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Dupliquer</strong> : nouveau jeton <code>{i}</code>, qui numérote toutes les copies à la suite, alors que <code>{n}</code> repart à 1 pour chaque source. <a href=\"/wiki/nommage\">Voir la doc</a></li></ul>"
+        }
+      ]
+    }
+  ]
+}

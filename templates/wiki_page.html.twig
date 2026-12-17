@@ -28,7 +28,7 @@
     <nav class="mq-fil" aria-label="Fil d'Ariane">
       <a href="/wiki">Documentation</a><span>/</span><span>{{ page.nomRubrique }}</span><span>/</span><span aria-current="page">{{ page.titre }}</span>
     </nav>
-    <h1>{{ page.titre }}</h1>
+    <h1>{{ page.titre }}{% if page.rubrique == 'beta' %} <twig:Pastille etat="attente">Bêta</twig:Pastille>{% endif %}</h1>
     <p class="mq-maj">Mis à jour le {{ page.majLe|date('d/m/Y') }}</p>
     {% for s in sections %}{{ rendu.section(s)|raw }}{% endfor %}
 

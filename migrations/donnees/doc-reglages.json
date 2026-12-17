@@ -1,0 +1,130 @@
+{
+  "type": "wiki",
+  "cle": "reglages",
+  "titre": "Réglages et profils",
+  "rubrique": "reference",
+  "ordre": 3,
+  "date": "2026-12-17 10:00:00",
+  "sections": [
+    {
+      "ancre": "ce-qui-est-memorise",
+      "titre": "Ce qui est mémorisé",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Les réglages d'Export restent d'une session à l'autre : motifs de nommage, setups d'impression, dossier de destination, organisation des dossiers, date du cartouche, exclusions, badges des jeux, ordre d'impression. Rien à reconfigurer au lancement suivant.</p><p>Chaque changement est écrit tout de suite sur le disque. Ces réglages sont locaux à votre poste : ils ne sont pas dans le modèle, et vos collègues ne les voient pas. Pour les partager, passez par un profil.</p><p>Les outils Renommer et Dupliquer ne mémorisent rien : chaque ouverture repart de zéro.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "ou-sont-les-fichiers",
+      "titre": "Où sont les fichiers",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Tout vit dans le dossier <code>data</code>, à l'intérieur du dossier de l'extension. Avec une installation standard :</p>"
+        },
+        {
+          "type": "code",
+          "code": "%APPDATA%\\pyRevit\\Extensions\\418.extension\\data\\"
+        },
+        {
+          "type": "texte",
+          "html": "<table><thead><tr><th>Fichier</th><th>Contenu</th></tr></thead><tbody><tr><td><code>batch_export.json</code></td><td>Les réglages d'Export, badges des jeux compris</td></tr><tr><td><code>profils\\*.json</code></td><td>Un fichier par profil d'export enregistré</td></tr><tr><td><code>nouveautes.json</code></td><td>La dernière version dont la fenêtre Nouveautés a été montrée</td></tr><tr><td><code>audit.json</code></td><td>Les réglages d'Audit (bêta), s'il a servi</td></tr><tr><td><code>418.log</code></td><td>Le journal. Voir <a href=\"/wiki/problemes\">Problèmes fréquents</a>.</td></tr></tbody></table>"
+        },
+        {
+          "type": "texte",
+          "html": "<p>Une exception : les clés d'accès d'OpenArchi (bêta) ne vont jamais dans <code>data</code>. Elles sont rangées hors de l'extension, pour qu'une copie du dossier ne les emporte pas :</p>"
+        },
+        {
+          "type": "code",
+          "code": "%LOCALAPPDATA%\\418.extension\\auth.json"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> si vous avez installé l'extension ailleurs (option <code>--dest</code> de la commande <code>pyrevit</code>), le dossier <code>data</code> est dans ce dossier-là, sous <code>418.extension</code>.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "profils-export",
+      "titre": "Les profils d'export",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Un profil regroupe une partie des réglages d'Export sous un nom. Changer de profil réécrit ces réglages d'un coup. Un profil contient :</p><ul><li>les motifs de nommage Feuille et Carnet ;</li><li>les setups d'impression PDF et DWG ;</li><li>les options d'organisation : sous-dossier par jeu, séparation PDF et DWG, PDF combiné en mode feuille par feuille ;</li><li>la date du cartouche : format, paramètre, vérification avant export ;</li><li>les exclusions d'export : textes, lignes, pochages, cotes.</li></ul><p>Un profil ne contient pas le dossier de destination, propre à chaque poste, ni les badges des jeux, propres au projet, ni le titre d'un PDF combiné.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "profil-defaut",
+      "titre": "Le profil Défaut",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p><strong>Défaut</strong> est intégré à 418. Il est toujours là, ne se supprime pas, et son nom est réservé. Il est volontairement neutre :</p><ul><li>feuilles nommées <code>{numero}_{nom}</code>, carnets <code>{titre}</code> ;</li><li>setups d'impression vides : les réglages par défaut de Revit s'appliquent ;</li><li>ni sous-dossiers, ni séparation des formats, ni PDF combiné ;</li><li>date du cartouche au format <code>{date_jour}.{date_mois}.{date_annee}</code>, vérifiée avant export ;</li><li>aucune exclusion.</li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "gerer-les-profils",
+      "titre": "Gérer les profils",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Dans Export, <strong>Paramètres → Profils</strong> :</p><table><thead><tr><th>Bouton</th><th>Effet</th></tr></thead><tbody><tr><td><strong>Profil actif</strong></td><td>Choisir un profil applique ses réglages.</td></tr><tr><td><strong>Enregistrer…</strong></td><td>Enregistre les réglages courants sous un nom.</td></tr><tr><td><strong>Importer…</strong></td><td>Ajoute un fichier de profil reçu d'un autre poste.</td></tr><tr><td><strong>Exporter…</strong></td><td>Écrit les réglages courants dans un fichier à partager.</td></tr><tr><td><strong>Supprimer</strong></td><td>Supprime le profil actif. Les réglages en cours sont conservés.</td></tr></tbody></table>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la section Profils des Paramètres d'Export, avec la liste Profil actif et les boutons Enregistrer, Importer, Exporter, Supprimer.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "partager-un-profil",
+      "titre": "Partager un profil",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ol><li>Réglez Export comme il faut, puis <strong>Exporter…</strong> : vous obtenez un fichier <code>.json</code>.</li><li>Envoyez-le. Votre collègue clique <strong>Importer…</strong> et choisit le fichier.</li><li>Le profil est copié dans son dossier <code>data\\profils</code>. Il porte le nom du fichier.</li></ol><p>À l'import, 418 ne garde que les réglages qu'il connaît et ignore le reste. Un fichier sans aucun réglage reconnu est refusé : « Aucun réglage reconnu dans ce fichier. » Un fichier nommé <code>Défaut.json</code> est importé sous le nom <em>Défaut (importé)</em>.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "mise-a-jour",
+      "titre": "Garder ses réglages à la mise à jour",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>La mise à jour manuelle commence par supprimer l'ancien dossier <code>418.extension</code>. Le dossier <code>data</code> part avec : réglages, profils et journal. Copiez <code>data</code> ailleurs avant, puis remettez-le dans le nouveau dossier.</p><p>Avec la commande <code>pyrevit extensions update 418</code> ou <code>git pull</code>, rien à faire : <code>data</code> n'est pas suivi par git.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "repartir-de-zero",
+      "titre": "Repartir de zéro",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Fermez la fenêtre d'Export et supprimez <code>batch_export.json</code>. Au prochain lancement, Export repart des valeurs par défaut. Vos profils, dans <code>profils</code>, ne sont pas touchés.</p>"
+        }
+      ]
+    }
+  ]
+}

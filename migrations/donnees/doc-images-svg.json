@@ -1,0 +1,130 @@
+{
+  "type": "wiki",
+  "cle": "images-svg",
+  "titre": "ImageCrop et import SVG",
+  "rubrique": "outils",
+  "ordre": 4,
+  "date": "2026-12-17 10:00:00",
+  "sections": [
+    {
+      "ancre": "ou-le-trouver",
+      "titre": "Où le trouver",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Onglet <strong>418</strong> › panneau <strong>Tools</strong> › <strong>ImageCrop</strong> et <strong>Importer SVG</strong>.</p><p>Deux outils pour faire entrer du graphisme dans une vue : découper une image déjà importée, ou importer un dessin vectoriel SVG.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "imagecrop",
+      "titre": "ImageCrop",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>ImageCrop découpe une image importée selon des zones que vous dessinez par-dessus. Chaque zone produit un morceau d'image calé exactement dans son cadre. L'image d'origine est conservée : rien n'est détruit.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "imagecrop-utiliser",
+      "titre": "Utiliser",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ol><li>Placez l'image dans la vue, si ce n'est pas déjà fait.</li><li>Par-dessus, dessinez une <strong>région remplie</strong> (ou des <strong>lignes de détail</strong>) pour chaque zone à garder.</li><li>Sélectionnez <strong>l'image et les zones</strong>, ensemble.</li><li>Cliquez <strong>ImageCrop</strong>.</li></ol><p>Si la sélection ne contient pas une image et au moins une zone, l'outil le dit et s'arrête.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : une image avec deux régions remplies dessinées par-dessus, puis le résultat : deux morceaux d'image et les zones en cadre vert.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "imagecrop-resultat",
+      "titre": "Ce que vous obtenez",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Un fichier par zone</strong>, à côté de l'image source, nommé <code>&lt;nom&gt;_cropped_1</code>, <code>_cropped_2</code>… avec la même extension. Un numéro déjà pris passe au suivant : aucun fichier n'est écrasé.</li><li><strong>Un morceau d'image par zone</strong>, placé dans la vue active, centré sur la zone et à sa largeur.</li><li><strong>Les zones restent en place</strong>, affichées sans remplissage, avec un contour vert. C'est un remplacement graphique propre à la vue active : la région elle-même et son type ne sont pas modifiés.</li><li><strong>L'image d'origine</strong> reste là, intacte.</li></ul><p>Toutes les zones sont traitées en une seule transaction : un <code>Ctrl+Z</code> retire tous les morceaux d'un coup. Les fichiers écrits sur le disque, eux, restent.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "imagecrop-limites",
+      "titre": "Bon à savoir",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>La découpe est rectangulaire.</strong> 418 découpe le rectangle englobant de chaque zone. Une région en L donne un morceau rectangulaire.</li><li><strong>Une image à la fois.</strong> Si plusieurs images sont sélectionnées, seule la dernière est utilisée.</li><li><strong>L'image doit exister sur le disque.</strong> ImageCrop relit le fichier source. S'il n'a pas de chemin (image intégrée au modèle) ou s'il est introuvable, l'outil s'arrête.</li><li><strong>Une zone hors de l'image est ignorée.</strong> Si aucune zone n'est valide, un message vous demande de vérifier leur position.</li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "importer-svg",
+      "titre": "Importer SVG",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Revit ne lit pas le SVG. Importer SVG convertit le fichier en un DXF temporaire, l'importe dans la vue active en un seul objet, puis demande à Revit de le décomposer en éléments natifs.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "svg-utiliser",
+      "titre": "Utiliser",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ol><li>Ouvrez une vue qui accepte un import propre à la vue : plan d'étage, plan de plafond, plan de surface, plan de structure, coupe, élévation, vue de détail ou vue de dessin. Ailleurs, l'outil refuse.</li><li>Cliquez <strong>Importer SVG</strong> et choisissez le fichier <code>.svg</code>.</li><li>Saisissez la <strong>largeur cible</strong>, en millimètres (<code>100</code> par défaut). La fenêtre rappelle la taille du tracé source. Le ratio est conservé.</li><li>Cliquez dans la vue le <strong>point d'insertion</strong> : c'est le coin haut-gauche du dessin. <code>Échap</code> annule.</li></ol><p>L'import arrive dans la vue, propre à cette vue. 418 zoome dessus et le laisse sélectionné. Revit lance ensuite la décomposition complète, une fois le script terminé.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la fenêtre « Largeur cible » avec le rappel de taille du tracé source.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "svg-formes",
+      "titre": "Ce qui est importé",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Seuls les <strong>contours</strong> sont importés. Les courbes et les arcs sont convertis en segments, avec un écart maximal de 0,15 mm.</p><table><thead><tr><th>Dans le SVG</th><th>Traitement</th></tr></thead><tbody><tr><td><code>path</code>, <code>line</code>, <code>polyline</code>, <code>polygon</code></td><td>Importés</td></tr><tr><td><code>circle</code>, <code>ellipse</code></td><td>Importés</td></tr><tr><td><code>rect</code></td><td>Importé, coins arrondis ignorés : les coins sortent carrés</td></tr><tr><td><code>transform</code> des groupes</td><td>Appliqués, sauf <code>skewX</code> et <code>skewY</code></td></tr><tr><td>Remplissages (<code>fill</code>)</td><td>Ignorés</td></tr><tr><td><code>text</code>, <code>use</code>, images intégrées</td><td>Ignorés</td></tr><tr><td><code>defs</code>, <code>symbol</code>, <code>clipPath</code>, <code>mask</code>, <code>marker</code>, <code>pattern</code>, dégradés, filtres</td><td>Ignorés : ce ne sont pas des tracés visibles</td></tr><tr><td>Éléments en <code>display:none</code></td><td>Ignorés</td></tr></tbody></table><p>Un SVG sans aucun tracé exploitable (seulement du texte, par exemple) est refusé avec un message.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "svg-limites",
+      "titre": "Bon à savoir",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> la largeur saisie est une largeur <em>dans le modèle</em>. Sur une feuille, elle apparaît divisée par l'échelle de la vue.</p></blockquote>"
+        },
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Limite de décomposition.</strong> Revit refuse de décomposer un import de plus de 10 000 éléments. Si le tracé dépasse 10 000 sommets, 418 vous prévient et ne lance pas la décomposition : l'import reste en un bloc. Simplifiez le SVG à la source.</li><li><strong>La décomposition est lancée après coup.</strong> 418 n'en voit pas le résultat. Si elle n'a pas lieu, l'import est déjà sélectionné : décomposez-le à la main.</li><li><strong>Une polyligne peut donner beaucoup de lignes.</strong> Après décomposition, chaque segment peut devenir une ligne.</li><li><strong>Rien ne traîne sur le disque.</strong> Le DXF temporaire est supprimé après l'import.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

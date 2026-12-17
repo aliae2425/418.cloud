@@ -86,11 +86,13 @@ verifier('santé 503 sans catalogue', requete('http://127.0.0.1:8496/sante')[0] 
 verifier('inconnu → 404', requete("$site/nimporte")[0] === 404);
 
 // Étape 2 : l'API de contenu, d'abord sur la base telle que la posent les migrations.
-verifier('base neuve : la page Installation', json_decode(requete("$site/api/wiki?format=1")[2], true)['pages'] === [['cle' => 'installation', 'titre' => 'Installation', 'rubrique' => 'demarrer']]);
+$sommaire = array_column(json_decode(requete("$site/api/wiki?format=1")[2], true)['pages'], 'rubrique', 'cle');
+verifier('base neuve : la doc des migrations, Installation en tête', array_key_first($sommaire) === 'installation' && count($sommaire) >= 14 && $sommaire['openarchi'] === 'beta');
 [$s, , $c] = requete("$site/wiki/installation");
 verifier('base neuve : /wiki/installation', $s === 200 && str_contains($c, 'id="automatique"') && str_contains($c, 'pyrevit extend ui 418'));
 verifier('sommaire : Titre 2 décalé, rendu en h3', str_contains($c, 'class="niveau-2" href="#manuelle"') && str_contains($c, '<h3>Ou : installer 418 à la main</h3>'));
-verifier('base neuve : aucune version', json_decode(requete("$site/api/news?format=1")[2], true) === ['format' => 1, 'versions' => []]);
+$versions = json_decode(requete("$site/api/news?format=1")[2], true)['versions'];
+verifier('base neuve : les notes v2.5.0 à v2.15.0, la plus récente en tête', $versions[0] === 'v2.15.0' && end($versions) === 'v2.5.0');
 
 (new PDO('sqlite:'.$base))->exec(file_get_contents("$racine/tests/donnees.sql"));
 
@@ -126,7 +128,7 @@ verifier('accueil : theme.js avant la CSS', strpos($c, 'theme.js') < strpos($c, 
 [$s, , $c] = requete("$site/");
 verifier('accueil navigateur : site', $s === 200 && str_contains($c, 'class="mq nuit"') && str_contains($c, 'id="installer"') && str_contains($c, 'id="fonctions"'));
 verifier('accueil : annonce de la dernière note, sans brouillon', str_contains($c, 'Nouveautés v2.10.0') && !str_contains($c, 'v2.11.0'));
-verifier('accueil : bien démarrer → sections de la doc', str_contains($c, 'id="demarrer"') && str_contains($c, 'href="/wiki#export"'));
+verifier('accueil : bien démarrer → sections de la doc', str_contains($c, 'id="demarrer"') && str_contains($c, 'href="/wiki/export"'));
 verifier('accueil : meta description', str_contains($c, '<meta name="description"'));
 verifier('pages : pas de CORS', !isset($h['access-control-allow-origin']));
 [$s, , $c] = requete("$site/wiki");

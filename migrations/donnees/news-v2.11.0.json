@@ -1,0 +1,22 @@
+{
+  "type": "news",
+  "cle": "v2.11.0",
+  "titre": "v2.11.0 · Badge PDF dans l'export par jeu",
+  "rubrique": null,
+  "ordre": 0,
+  "date": "2026-10-20 15:41:36",
+  "sections": [
+    {
+      "ancre": "ameliore",
+      "titre": "Amélioré",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Export</strong> : nouveau badge PDF entre EXPORT et CARNET. Le format devient un choix : un jeu peut désormais partir en DWG seul.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

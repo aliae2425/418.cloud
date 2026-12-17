@@ -30,14 +30,14 @@
         {% for t in [
           {ancre: 'export', titre: 'Exporter', texte: 'PDF et DWG en lot, par jeu de feuilles ou feuille par feuille, fusionnés si besoin. Les noms de fichiers suivent vos gabarits : le même export donne deux fois le même résultat.', icone: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'},
           {ancre: 'dupliquer', titre: 'Dupliquer et renommer', texte: 'Un jeu de feuilles dupliqué ou renommé entraîne ses feuilles et les vues placées, en cascade. Préfixe, suffixe, rechercher-remplacer.', icone: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 13v8M13 17h8"/>'},
-          {ancre: 'align', titre: 'Mettre en page', texte: 'Aligner, centrer et répartir sur les éléments épinglés. Recadrer une image selon des zones de pochage, importer un SVG, ranger les matériaux.', icone: '<path d="M4 4v16"/><rect x="8" y="6" width="10" height="4" rx="1"/><rect x="8" y="14" width="6" height="4" rx="1"/>'},
+          {ancre: 'aligner', titre: 'Mettre en page', texte: 'Aligner, centrer et répartir sur les éléments épinglés. Recadrer une image selon des zones de pochage, importer un SVG, ranger les matériaux.', icone: '<path d="M4 4v16"/><rect x="8" y="6" width="10" height="4" rx="1"/><rect x="8" y="14" width="6" height="4" rx="1"/>'},
           {ancre: 'openarchi', titre: 'OpenArchi', beta: true, texte: 'Un chat dans Revit, qui voit la maquette et peut y toucher. Ce qu\'il écrit s\'annule par Ctrl+Z ; l\'irréversible attend votre accord.', icone: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>'},
         ] %}
           <article class="c-3 mq-quoi-item">
             <span class="mq-quoi-icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ t.icone|raw }}</svg></span>
             <h3>{{ t.titre }}{% if t.beta|default(false) %} <twig:Pastille etat="attente">Bêta</twig:Pastille>{% endif %}</h3>
             <p>{{ t.texte }}</p>
-            <a class="lien-fleche" href="/wiki#{{ t.ancre }}">En savoir plus</a>
+            <a class="lien-fleche" href="/wiki/{{ t.ancre }}">En savoir plus</a>
           </article>
         {% endfor %}
       </div>
@@ -58,18 +58,18 @@
           <strong class="mq-start-titre">Votre premier export</strong>
           <p>Cocher les jeux de feuilles, choisir le gabarit de nom, relire l'aperçu, exporter. Le carnet en PDF, les plans en DWG, en une seule passe.</p>
           <div class="boutons">
-            <twig:Bouton href="/wiki#export">Suivre le guide</twig:Bouton>
+            <twig:Bouton href="/wiki/export">Suivre le guide</twig:Bouton>
           </div>
           <a class="mq-start-second" href="/wiki">ou parcourir toute la documentation</a>
         </div>
         {% for i in [
           {titre: 'Dupliquer un jeu', texte: 'Préparer la phase suivante : le jeu, ses feuilles et ses vues copiés d’un coup.', ancre: 'dupliquer', icone: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/>'},
-          {titre: 'Renommer en cascade', texte: 'Le nom du jeu se propage aux feuilles et aux vues placées. Jetons et rechercher-remplacer.', ancre: 'nommage', icone: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>'},
-          {titre: 'Mettre en page', texte: 'Aligner et répartir sur les éléments épinglés, recadrer une image, importer un SVG.', ancre: 'align', icone: '<path d="M4 4v16"/><rect x="8" y="6" width="10" height="4" rx="1"/><rect x="8" y="14" width="6" height="4" rx="1"/>'},
+          {titre: 'Renommer en cascade', texte: 'Le nom du jeu se propage aux feuilles et aux vues placées. Jetons et rechercher-remplacer.', ancre: 'renommer', icone: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>'},
+          {titre: 'Mettre en page', texte: 'Aligner et répartir sur les éléments épinglés, recadrer une image, importer un SVG.', ancre: 'aligner', icone: '<path d="M4 4v16"/><rect x="8" y="6" width="10" height="4" rx="1"/><rect x="8" y="14" width="6" height="4" rx="1"/>'},
           {titre: 'OpenArchi', beta: true, texte: 'Demander à Revit en français ; l’irréversible attend votre accord.', ancre: 'openarchi', icone: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/>'},
         ] %}
           <div class="mq-start-item">
-            <a class="mq-start-titre" href="/wiki#{{ i.ancre }}">{{ i.titre }}</a>
+            <a class="mq-start-titre" href="/wiki/{{ i.ancre }}">{{ i.titre }}</a>
             {% if i.beta|default(false) %}<twig:Pastille etat="attente" class="mq-start-pastille">Bêta</twig:Pastille>{% endif %}
             <p>{{ i.texte }}</p>
             <svg class="mq-start-icone" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ i.icone|raw }}</svg>

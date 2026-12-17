@@ -1,0 +1,150 @@
+{
+  "type": "wiki",
+  "cle": "materiaux",
+  "titre": "Matériaux",
+  "rubrique": "beta",
+  "ordre": 2,
+  "date": "2026-12-17 10:00:00",
+  "sections": [
+    {
+      "ancre": "beta",
+      "titre": "En bêta",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bêta :</strong> Matériaux est au dépôt mais pas finalisé. Le panneau est marqué bêta dans pyRevit. Ne comptez pas dessus en production : il peut changer ou disparaître sans préavis.</p></blockquote><p>Les outils en bêta ne sont pas construits dans le ruban par défaut. Pour les afficher : <strong>pyRevit › Settings</strong>, cochez <strong>« Load Beta Tools »</strong>, puis <strong>Reload</strong>.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "ou-le-trouver",
+      "titre": "Où le trouver",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Onglet <strong>418</strong> › panneau <strong>Manage</strong> › <strong>Matériaux</strong>, une fois les outils bêta affichés.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "a-quoi-ca-sert",
+      "titre": "À quoi ça sert",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Voir, éditer, remplacer et renommer les matériaux du modèle, dans une seule fenêtre. Elle a quatre onglets, sur le rail de gauche : <strong>Audit</strong>, <strong>Matériaux</strong>, <strong>Renommer</strong> et <strong>Remplacer</strong>. Elle s'ouvre sur l'Audit.</p><p>La fenêtre est non modale. Un nouveau clic sur le bouton ramène la fenêtre déjà ouverte.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> à l'ouverture, 418 compte qui utilise chaque matériau. C'est un parcours complet du modèle : sur une grosse maquette, l'ouverture prend quelques secondes.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "onglet-audit",
+      "titre": "L'onglet Audit",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Un état des lieux des matériaux, pris à l'ouverture de l'outil. Il ne modifie rien.</p><p>Les compteurs : matériaux, utilisés, non utilisés, sans instance (déclarés, jamais posés), apparences dupliquées, noms proches, sans apparence, sans classe, sans motif de coupe, sans motif de surface, sans aucun motif, motifs identiques.</p><p>Un <strong>score sur 100</strong> résume le tout. Les points retirés : non utilisés (50 au plus), doublons (35 au plus), fiches sans classe ni apparence (15 au plus). À 85 et plus : <em>Bon état</em>. De 60 à 84 : <em>À nettoyer</em>. En dessous : <em>Critique</em>.</p><p>En dessous, des groupes repliables listent les matériaux qui se ressemblent :</p><ul><li><strong>Apparences partagées</strong> : même asset de rendu, donc même aspect en vue réaliste. Souvent des matériaux à fusionner dans l'onglet Remplacer.</li><li><strong>Noms proches</strong> : noms identiques à la casse, aux accents, à la ponctuation ou à un « (1) » près.</li><li><strong>Motifs de coupe identiques</strong> : indiscernables en vue coupée.</li><li><strong>Motifs de surface identiques</strong> : indiscernables en projection.</li></ul>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'onglet Audit : le score, les compteurs et un groupe « Noms proches » déplié.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "onglet-materiaux",
+      "titre": "L'onglet Matériaux",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Une carte par matériau, avec la vignette de son motif de surface et de son motif de coupe. La recherche porte sur le nom et la classe.</p><p>Pour modifier un matériau : sélectionnez sa carte puis <strong>Éditer le matériau</strong>, ou double-cliquez la carte.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "editeur",
+      "titre": "Éditer un matériau",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>L'éditeur travaille sur un seul matériau. Il regroupe :</p><ul><li><strong>Identité</strong> : nom et classe ;</li><li><strong>Couleur graphique</strong>, transparence, brillance, lissage ;</li><li><strong>Apparence en rendu</strong> : l'asset d'apparence, choisi parmi ceux du document ;</li><li><strong>Motifs de surface et de coupe</strong>, premier plan et arrière-plan, chacun avec sa couleur.</li></ul><p>Le choix d'un motif se fait dans une liste avec recherche. Double-cliquez une ligne pour valider directement.</p><ol><li>Modifiez les champs voulus.</li><li>Cliquez <strong>Enregistrer</strong>.</li></ol><p>Seul ce qui a changé est écrit. Si Revit refuse une valeur, l'éditeur l'indique (« Refusé par Revit : … ») et écrit le reste.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> Revit n'accepte les motifs de <em>modèle</em> qu'au premier plan de surface. Les autres emplacements ne proposent que des motifs de <em>dessin</em>.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "apercu",
+      "titre": "L'aperçu des motifs",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>L'aperçu des motifs est dessiné à partir de leur géométrie : taille, densité, angle et décalage des traits. Ce n'est pas une vignette approximative.</p><ul><li><strong>Motif de dessin</strong> : montré à sa taille réelle d'impression, quelle que soit l'échelle.</li><li><strong>Motif de modèle</strong> : il dépend de l'échelle de la vue. La vignette des cartes suppose le 1:50. L'éditeur montre le même motif côte à côte au 1:20, 1:50, 1:100 et 1:200.</li></ul><p>Quand les traits sont trop serrés pour se distinguer, l'aperçu les montre en aplat, comme Revit quand on dézoome.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'éditeur d'un matériau, avec l'aperçu comparatif du motif aux quatre échelles.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "onglet-renommer",
+      "titre": "L'onglet Renommer",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Renommer plusieurs matériaux d'un coup.</p><ol><li>Cochez les matériaux. Le menu de sélection propose : Tout, Aucun, Utilisés, Non utilisés, Sans instance.</li><li>Remplissez <strong>Préfixe</strong>, <strong>Rechercher</strong>, <strong>Remplacer par</strong> et <strong>Suffixe</strong>.</li><li>Relisez la colonne <strong>Nouveau nom</strong>, à côté du nom actuel. Elle se met à jour à chaque frappe.</li><li>Cliquez <strong>Renommer</strong>.</li></ol><ul><li><strong>Rechercher est toujours lu comme une expression régulière.</strong> Pour chercher <code>( ) [ ] . * + ? | \\</code> tels quels, préfixez-les d'un <code>\\</code>.</li><li><code>\\1</code>, <code>\\2</code>… reprennent les groupes capturés par Rechercher.</li><li><code>{n}</code> numérote les matériaux cochés, dans l'ordre de la liste. Les jetons sont ceux des outils <a href=\"/wiki/renommer\">Renommer</a>.</li><li>Une expression invalide s'affiche en rouge sous les champs et ne renomme rien.</li><li><strong>Cochés seulement</strong> masque les matériaux non cochés.</li></ul><p>Si un nom est déjà pris, 418 ajoute un <code>*</code> pour le garder unique.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "onglet-remplacer",
+      "titre": "L'onglet Remplacer",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Remplacer un ou plusieurs matériaux par un autre, partout où ils sont affectés. Plusieurs sources pour une cible : ça sert aussi à fusionner des doublons.</p><ol><li>À gauche, cochez les matériaux <strong>sources</strong>.</li><li>À droite, cliquez le matériau <strong>cible</strong>.</li><li>Réglez la portée si besoin : par défaut, toutes les catégories présentes dans le modèle sont cochées.</li><li>Cliquez <strong>Analyser</strong>. Rien n'est modifié : vous obtenez, par catégorie, le nombre de types et d'instances concernés.</li><li>Cliquez <strong>Remplacer</strong>.</li></ol><p>Le remplacement traite les paramètres de matériau des types et des instances, et les couches des structures composées (murs, sols, toits, plafonds). Il tient en une transaction.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> les faces peintes ne sont pas modifiées. Analyser et Remplacer les comptent et vous les signalent : reprenez-les à la main.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "bon-a-savoir",
+      "titre": "Bon à savoir",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li>Chaque onglet a sa propre sélection et sa propre recherche. Cocher dans Renommer ne coche rien dans Remplacer.</li><li>Les chiffres de l'Audit et les compteurs d'utilisation sont pris à l'ouverture. Ils ne suivent pas vos modifications : relancez l'outil pour les mettre à jour.</li><li>L'outil ne supprime aucun matériau.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

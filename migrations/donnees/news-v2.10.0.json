@@ -1,0 +1,22 @@
+{
+  "type": "news",
+  "cle": "v2.10.0",
+  "titre": "v2.10.0 · Ordre d'impression des carnets",
+  "rubrique": null,
+  "ordre": 0,
+  "date": "2026-10-20 12:18:21",
+  "sections": [
+    {
+      "ancre": "ameliore",
+      "titre": "Amélioré",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Export</strong> : les feuilles d'un carnet suivent un tri naturel (A9 avant A10, 20 avant 100), y compris le PDF combiné du mode manuel.</li><li><strong>Export</strong> : l'ordre d'impression d'un jeu se consulte et se réorganise dans une fenêtre dédiée, par glisser-déposer ou avec les flèches. <a href=\"/wiki/export\">Voir la doc</a></li></ul>"
+        }
+      ]
+    }
+  ]
+}

@@ -26,6 +26,7 @@ class Page
     public const RUBRIQUES = [
         'demarrer' => 'Démarrer',
         'outils' => 'Outils',
+        'beta' => 'Bêta',
         'reference' => 'Référence',
         'depannage' => 'Dépannage',
     ];

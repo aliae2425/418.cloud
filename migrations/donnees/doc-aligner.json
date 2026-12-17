@@ -1,0 +1,110 @@
+{
+  "type": "wiki",
+  "cle": "aligner",
+  "titre": "Aligner, centrer, répartir",
+  "rubrique": "outils",
+  "ordre": 5,
+  "date": "2026-12-17 10:00:00",
+  "sections": [
+    {
+      "ancre": "ou-le-trouver",
+      "titre": "Où le trouver",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Onglet <strong>418</strong> › panneau <strong>Align</strong>. Huit boutons, en trois colonnes :</p><ul><li><strong>Aligner à gauche</strong>, <strong>Répartir horizont.</strong>, <strong>Aligner à droite</strong> ;</li><li><strong>Aligner en bas</strong>, <strong>Répartir vertical.</strong>, <strong>Aligner en haut</strong> ;</li><li><strong>Centrer horizont.</strong>, <strong>Centrer vertical.</strong></li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "a-quoi-ca-sert",
+      "titre": "À quoi ça sert",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Caler des éléments d'une vue les uns sur les autres, comme dans un logiciel de mise en page. L'alignement se cale sur les extrêmes de la sélection, pas sur la vue.</p><p>Les éléments épinglés servent de référence : ils ne bougent pas.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "utiliser",
+      "titre": "Utiliser",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ol><li>Sélectionnez les éléments dans la vue active : <strong>au moins 2</strong> pour aligner ou centrer, <strong>au moins 3</strong> pour répartir.</li><li>Épinglez, si besoin, l'élément qui doit rester en place.</li><li>Cliquez le bouton voulu.</li></ol><p>Il n'y a pas d'aperçu : le déplacement est immédiat. Il tient en une seule transaction, « Aligner la sélection » : un <code>Ctrl+Z</code> l'annule en entier.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : une rangée d'étiquettes avant et après « Aligner en haut », l'élément épinglé restant en place.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "aligner-bords",
+      "titre": "Aligner sur un bord",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<table><thead><tr><th>Bouton</th><th>Effet</th></tr></thead><tbody><tr><td><strong>Aligner à gauche</strong></td><td>Les bords gauches viennent sur le bord le plus à gauche de la sélection.</td></tr><tr><td><strong>Aligner à droite</strong></td><td>Les bords droits viennent sur le bord le plus à droite.</td></tr><tr><td><strong>Aligner en haut</strong></td><td>Les bords hauts viennent sur le bord le plus haut.</td></tr><tr><td><strong>Aligner en bas</strong></td><td>Les bords bas viennent sur le bord le plus bas.</td></tr></tbody></table>"
+        }
+      ]
+    },
+    {
+      "ancre": "centrer",
+      "titre": "Centrer",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p><strong>Centrer horizont.</strong> et <strong>Centrer vertical.</strong> calent le centre de chaque élément sur le milieu de l'étendue de la sélection, sur l'axe horizontal ou vertical de la vue.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "repartir",
+      "titre": "Répartir",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p><strong>Répartir horizont.</strong> et <strong>Répartir vertical.</strong> espacent également les <strong>centres</strong> des éléments. Les deux éléments extrêmes ne bougent pas ; ceux du milieu se répartissent entre eux.</p><p>La répartition porte sur les centres, pas sur les intervalles : des éléments de tailles différentes n'auront pas le même vide entre eux.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "elements-epingles",
+      "titre": "Les éléments épinglés",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Un élément épinglé ne bouge jamais. Il devient la référence :</p><ul><li><strong>Aligner et centrer</strong> : dès qu'un élément épinglé est dans la sélection, la cible est calculée sur les épinglés seuls. Les autres viennent s'y caler.</li><li><strong>Répartir</strong> : chaque épinglé est un point fixe de plus, en plus des deux extrêmes. Les éléments libres se répartissent dans chaque intervalle entre deux points fixes.</li></ul><p>Si toute la sélection est épinglée, l'outil le dit et ne touche à rien.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "bon-a-savoir",
+      "titre": "Bon à savoir",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Les axes sont ceux de la vue active.</strong> « Gauche » et « haut » suivent l'orientation de la vue, pas les axes du projet.</li><li><strong>Les bords sont ceux de la boîte englobante</strong> de chaque élément dans la vue active. Un élément qui n'a pas de boîte englobante dans cette vue est laissé de côté.</li><li><strong>Aucune catégorie n'est filtrée.</strong> Tout élément sélectionné et visible dans la vue active est pris en compte. S'il en reste moins de 2 (ou 3 pour répartir), l'outil le signale.</li><li><strong>Un seul axe à la fois.</strong> Chaque bouton déplace sur un axe ; l'autre coordonnée ne change pas.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

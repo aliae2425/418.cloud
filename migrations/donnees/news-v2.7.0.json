@@ -1,0 +1,46 @@
+{
+  "type": "news",
+  "cle": "v2.7.0",
+  "titre": "v2.7.0 · Profils d'export et jeux sans paramètres Revit",
+  "rubrique": null,
+  "ordre": 0,
+  "date": "2026-09-18 11:52:45",
+  "sections": [
+    {
+      "ancre": "nouveau",
+      "titre": "Nouveau",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>L'export par jeu ne dépend plus des paramètres de la maquette, et les réglages s'enregistrent en profils.</p><ul><li><strong>Export</strong> : profils d'export, pour enregistrer et rappeler un ensemble de réglages sous un nom. <a href=\"/wiki/badges-export\">Voir la doc</a></li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "ameliore",
+      "titre": "Amélioré",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Export</strong> : en mode « Par jeu », les badges EXPORT / CARNET / DWG se cochent directement dans la fenêtre. Rien n'est écrit dans la maquette, ce qui évite les blocages en maquette partagée ; les paramètres Oui/Non des jeux ne servent plus qu'à pré-remplir les badges.</li><li><strong>Export</strong> : la durée de l'export s'affiche à la fin.</li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "corrige",
+      "titre": "Corrigé",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Export</strong> : les badges des jeux dont le titre contient un accent sont bien conservés.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "type": "wiki",
+  "cle": "badges-export",
+  "titre": "Badges des jeux de feuilles",
+  "rubrique": "reference",
+  "ordre": 2,
+  "date": "2026-12-17 10:00:00",
+  "sections": [
+    {
+      "ancre": "badges-pas-parametres",
+      "titre": "Des badges, pas des paramètres Revit",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>En mode <strong>Par jeu</strong>, Export doit savoir quels jeux partent, et sous quelle forme. Cette information se règle avec quatre badges, sur la carte de chaque jeu, dans l'onglet <strong>Par jeu</strong>.</p><p><strong>418 ne lit et n'écrit aucun paramètre dans la maquette pour ça.</strong> Les badges fonctionnent donc aussi en travail collaboratif, quand les paramètres du jeu ne sont pas modifiables.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> une ancienne version lisait trois paramètres Oui/Non des jeux (Export, Carnet, DWG), à mapper dans <strong>Paramètres → Mappage des paramètres</strong>. Ce mappage n'existe plus. Les paramètres Oui/Non de vos jeux ne sont plus lus : cochez les badges à la place.</p></blockquote>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'onglet « Par jeu » d'Export, avec deux cartes de jeu et leurs badges EXPORT, PDF, CARNET et DWG, l'un coché, l'autre non.</p></blockquote>"
+        }
+      ]
+    },
+    {
+      "ancre": "les-quatre-badges",
+      "titre": "Les quatre badges",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<table><thead><tr><th>Badge</th><th>Ce qu'il dit</th><th>Par défaut</th></tr></thead><tbody><tr><td><strong>EXPORT</strong></td><td>Le jeu part. Sans lui, le jeu est ignoré, quels que soient les autres badges.</td><td>Éteint</td></tr><tr><td><strong>PDF</strong></td><td>Le jeu sort en PDF.</td><td>Allumé</td></tr><tr><td><strong>CARNET</strong></td><td>Le PDF du jeu est assemblé en un seul fichier. Éteint : un PDF par feuille.</td><td>Éteint</td></tr><tr><td><strong>DWG</strong></td><td>Le jeu sort aussi en DWG.</td><td>Éteint</td></tr></tbody></table><p>EXPORT dit seulement que le jeu part. PDF et DWG disent le format. CARNET précise le PDF.</p><p>L'en-tête de l'onglet compte les jeux qualifiés, c'est-à-dire ceux dont le badge EXPORT est allumé, et leurs feuilles.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "memorisation",
+      "titre": "Où sont mémorisés les badges",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Les badges sont enregistrés sur votre poste, dans <code>data/batch_export.json</code>, et rien n'est écrit dans le modèle. Ils sont rangés par <strong>titre de jeu</strong> :</p><ul><li>un jeu renommé est vu comme un nouveau jeu, et repart avec les badges par défaut ;</li><li>deux projets qui ont un jeu du même titre partagent ses badges ;</li><li>les badges ne font pas partie des profils d'export.</li></ul><p>Voir <a href=\"/wiki/reglages\">Réglages et profils</a>.</p>"
+        }
+      ]
+    },
+    {
+      "ancre": "editer-un-jeu",
+      "titre": "Ordre et feuilles exclues",
+      "niveau": 2,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Sur la carte d'un jeu, le bouton d'édition (infobulle « Éditer le jeu ») ouvre l'ordre d'impression et la liste des feuilles exportées.</p><ul><li>Par défaut, les feuilles sortent dans l'ordre naturel de leur numéro : <code>A9</code> avant <code>A10</code>. C'est aussi l'ordre des pages du carnet.</li><li>Une feuille décochée est retirée de toutes les sorties du jeu : PDF par feuille, carnet et DWG.</li><li>Un jeu dont toutes les feuilles sont exclues est sauté.</li></ul>"
+        }
+      ]
+    },
+    {
+      "ancre": "aucun-jeu-coche",
+      "titre": "« Aucun jeu coché pour l'export »",
+      "niveau": 1,
+      "web_seulement": false,
+      "blocs": [
+        {
+          "type": "texte",
+          "html": "<p>Si aucun jeu n'a son badge EXPORT allumé, Export s'arrête avant de produire quoi que ce soit et affiche :</p>"
+        },
+        {
+          "type": "code",
+          "code": "Aucun jeu coché pour l'export (N jeu(x) trouvé(s)). Cochez au moins un badge Export dans l'onglet « Par jeu »."
+        },
+        {
+          "type": "texte",
+          "html": "<p>Allumez EXPORT sur au moins un jeu et relancez. Si le modèle n'a aucun jeu de feuilles, le message est :</p>"
+        },
+        {
+          "type": "code",
+          "code": "Aucun jeu de feuilles trouvé dans ce document."
+        },
+        {
+          "type": "texte",
+          "html": "<p>Un jeu coché EXPORT mais sans PDF ni DWG ne produit rien. Un avertissement le signale dans la fenêtre de sortie de pyRevit.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> l'ancienne documentation parlait de « Aucun jeu qualifié ». C'est le même cas : aucun jeu ne porte le badge EXPORT.</p></blockquote>"
+        }
+      ]
+    }
+  ]
+}
