@@ -1,30 +1,25 @@
 {% extends 'base.html.twig' %}
 {# Connexion, étape 1 sur 2 : l'identifiant et le mot de passe. L'étape 2 est totp.html.twig. #}
 {% block titre %}418 · Connexion{% endblock %}
-{% block classe %}connexion{% endblock %}
+{% block classe %}connexion nuit{% endblock %}
 {% block contenu %}
 <main class="connexion-scene">
-  <section class="connexion-carte" aria-labelledby="titre-connexion">
-    <p class="connexion-marque">418<span>.cloud</span></p>
-    <ol class="etapes" aria-label="Étapes de connexion">
-      <li class="active" aria-current="step">Identifiants</li>
-      <li>Code</li>
-    </ol>
+  <section class="carte" aria-labelledby="titre-connexion">
+    <p class="marque">418<span>.cloud</span></p>
+    <twig:Etapes :etapes="['Identifiants', 'Code']" :etape="1" />
     <h1 id="titre-connexion">Administration</h1>
-    <p class="connexion-aide">Le wiki et les patch notes, sans passer par le code.</p>
+    <p class="chapeau">Le wiki et les patch notes, sans passer par le code.</p>
 
-    {% for message in app.flashes('erreur') %}<p class="connexion-erreur" role="alert">{{ message }}</p>{% endfor %}
-    {% if erreur %}<p class="connexion-erreur" role="alert">{{ erreur.messageKey|trans(erreur.messageData, 'security') }}</p>{% endif %}
+    {% for message in app.flashes('erreur') %}<p class="alerte" role="alert">{{ message }}</p>{% endfor %}
+    {% if erreur %}<p class="alerte" role="alert">{{ erreur.messageKey|trans(erreur.messageData, 'security') }}</p>{% endif %}
 
     <form method="post" action="{{ path('connexion') }}">
-      <label for="nom">Identifiant</label>
-      <input id="nom" type="text" name="_username" value="{{ dernier_nom }}" autocomplete="username" required autofocus>
-      <label for="mdp">Mot de passe</label>
-      <input id="mdp" type="password" name="_password" autocomplete="current-password" required>
+      <twig:Champ id="nom" label="Identifiant" name="_username" :value="dernier_nom" autocomplete="username" required autofocus />
+      <twig:Champ id="mdp" label="Mot de passe" name="_password" type="password" autocomplete="current-password" required />
       <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-      <button class="cta-principal" type="submit">Continuer</button>
+      <twig:Bouton large>Continuer</twig:Bouton>
     </form>
-    <p class="connexion-pied"><a href="/">← Retour au site</a></p>
+    <p class="connexion-retour"><a href="/">← Retour au site</a></p>
   </section>
 </main>
 {% endblock %}

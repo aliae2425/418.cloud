@@ -6,13 +6,14 @@
   <title>{% block titre %}418{% endblock %}</title>
   {# Avant la CSS : le thème est posé avant le premier rendu, sans éclair. #}
   <script src="/assets/theme.js"></script>
+  <link rel="stylesheet" href="/assets/composants.css">
   <link rel="stylesheet" href="/assets/418.css">
 </head>
 <body class="{% block classe %}{% endblock %}">
   {% set ici = app.request.pathInfo %}
   <header class="barre">
     <nav>
-      <a class="marque" href="/">418.cloud</a>
+      <a class="site" href="/">418.cloud</a>
       <a href="/wiki"{{ ici starts with '/wiki' ? ' aria-current="page"' }}>Documentation</a>
       <a href="/news/"{{ ici starts with '/news' ? ' aria-current="page"' }}>Nouveautés</a>
       <!-- target=_blank : dans Revit, l'extension ouvre ces liens dans le navigateur. -->

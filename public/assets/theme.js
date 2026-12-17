@@ -33,3 +33,18 @@ function defiler() {
 addEventListener('scroll', defiler, {passive: true});
 addEventListener('resize', defiler);
 addEventListener('DOMContentLoaded', defiler);
+
+// Bloc de code (composant BlocCode, [data-copier]) : un bouton Copier.
+addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-copier]').forEach(function (bloc) {
+    var b = document.createElement('button');
+    b.className = 'copier'; b.type = 'button'; b.textContent = 'Copier';
+    b.onclick = function () {
+      navigator.clipboard.writeText(bloc.querySelector('code').textContent).then(function () {
+        b.textContent = 'Copié';
+        setTimeout(function () { b.textContent = 'Copier'; }, 1500);
+      });
+    };
+    bloc.append(b);
+  });
+});

@@ -1,0 +1,3 @@
+{# Pastille d'état. etat : ok | attente | erreur. #}
+{% props etat = 'ok' %}
+<span {{ attributes.defaults({class: 'pastille pastille--' ~ etat}) }}>{% block content %}{% endblock %}</span>

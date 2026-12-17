@@ -26,12 +26,36 @@ src/
 ├── EventListener/    en-têtes HTTP (ETag, CORS, cache), erreurs JSON de l'API…
 └── Form/             sections et blocs de l'admin, filtre HTML à l'enregistrement
 templates/            Twig : site, partials des blocs, connexion, surcharges
-public/assets/        418.css, theme.js, fond.jpg, admin.js, vendor/tinymce/
+└── components/       composants réutilisables (voir plus bas)
+public/assets/        composants.css · 418.css · admin.css · theme.js · admin.js · vendor/tinymce/
 data/                 catalogue.json (généré) · maison.json (tenu à la main)
 outils/               generer.py (le catalogue) · routeur.php (php -S)
 docker/               nginx, php-fpm, php.ini, demarrer.sh
 tests/                routes.php (de bout en bout) · noyau.php (filtre, médias, TOTP)
 ```
+
+## Les composants
+
+Une seule source pour l'apparence du site **et** de l'admin :
+
+- `public/assets/composants.css` : les jetons (couleurs de 418.extension,
+  polices, rayons) et les composants. Noms en français, pour ne pas croiser
+  Bootstrap dans l'admin. `.nuit` passe une zone en scène sombre.
+- `templates/components/` : leur gabarit Twig, appelé avec `<twig:Nom …>`.
+
+| composant | CSS | rôle |
+|---|---|---|
+| `<twig:Bouton>` | `.bouton--plein`, `.bouton--verre`, `.bouton--large` | lien si `href`, sinon `<button>` |
+| `<twig:Carte>` | `.carte`, `.carte--lien` | surface, cliquable si `href` ; `etiquette`, `titre` |
+| `<twig:Pastille>` | `.pastille--ok/attente/erreur` | un état |
+| `<twig:Surtitre>` | `.surtitre` | petit titre en capitales |
+| `<twig:Champ>` | `.champ`, `.champ-code` | étiquette + champ |
+| `<twig:BlocCode>` | `.bloc-code` | code + bouton Copier (theme.js) |
+| `<twig:Etapes>` | `.etapes` | étapes d'un parcours |
+| `<twig:Hero>` | `.hero`, `.hero--vitrine` | la scène de l'accueil (blocs `boutons`, `pied`) |
+
+`418.css` ne garde que la base et les mises en page (barre, hero, vitrine,
+connexion, wiki) ; `admin.css` branche EasyAdmin sur les mêmes jetons.
 
 ## Travailler en local
 

@@ -1,11 +1,8 @@
 {% extends 'base.html.twig' %}
 {% block titre %}418 · {{ status_code }}{% endblock %}
+{% block classe %}accueil nuit{% endblock %}
 {% block contenu %}
-<section class="hero">
-  <div class="hero-titre">
-    <h1>{{ status_code }}</h1>
-    <p class="tagline">{{ status_code == 404 ? 'Cette page n\'existe pas.' : 'Une erreur est survenue.' }}</p>
-    <div class="cta"><a class="cta-principal" href="/">Accueil</a></div>
-  </div>
-</section>
+<twig:Hero :titre="status_code" :auteur="false" :tagline="status_code == 404 ? 'Cette page n’existe pas.' : 'Une erreur est survenue.'">
+  <twig:block name="boutons"><twig:Bouton href="/">Accueil</twig:Bouton></twig:block>
+</twig:Hero>
 {% endblock %}

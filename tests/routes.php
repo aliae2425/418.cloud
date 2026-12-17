@@ -117,10 +117,10 @@ verifier('le wiki n\'est pas une note', requete("$site/api/news/wiki?format=1")[
 // Étape 3 : le site HTML.
 [$s, $h, $c] = requete("$site/?version=2.16.0&theme=sombre");
 verifier('accueil HTML', $s === 200 && str_contains($h['content-type'] ?? '', 'text/html') && str_contains($c, 'class="hero"'));
-verifier('accueil Revit : vue compacte', str_contains($c, 'class="accueil"') && !str_contains($c, 'vitrine-corps'));
+verifier('accueil Revit : vue compacte', str_contains($c, 'class="accueil nuit"') && !str_contains($c, 'vitrine-corps'));
 verifier('accueil : theme.js avant la CSS', strpos($c, 'theme.js') < strpos($c, '418.css'));
 [$s, , $c] = requete("$site/");
-verifier('accueil navigateur : vitrine', $s === 200 && str_contains($c, 'class="vitrine"') && str_contains($c, 'id="installer"'));
+verifier('accueil navigateur : vitrine', $s === 200 && str_contains($c, 'class="vitrine nuit"') && str_contains($c, 'id="installer"'));
 verifier('vitrine : dernière note', str_contains($c, 'Nouveautés v2.10.0'));
 verifier('pages : pas de CORS', !isset($h['access-control-allow-origin']));
 [$s, , $c] = requete("$site/wiki");

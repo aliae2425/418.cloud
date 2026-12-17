@@ -92,6 +92,7 @@ final class TableauController extends AbstractDashboardController
     public function configureAssets(): Assets
     {
         return Assets::new()
+            ->addCssFile('/assets/composants.css')
             ->addCssFile('/assets/admin.css')
             ->addJsFile('/assets/vendor/tinymce/tinymce.min.js')
             ->addJsFile('/assets/admin.js');

@@ -1,0 +1,3 @@
+{# Un bloc de code, avec le bouton Copier (posé par theme.js). #}
+{% props code %}
+<pre {{ attributes.defaults({class: 'bloc-code', 'data-copier': ''}) }}><code>{{ code }}</code></pre>

@@ -1,0 +1,8 @@
+{# Les étapes d'un parcours ; `etape` (à partir de 1) est la courante. #}
+{% props etapes, etape = 1 %}
+<ol {{ attributes.defaults({class: 'etapes', 'aria-label': 'Étapes'}) }}>
+  {% for nom in etapes %}
+    <li class="{{ loop.index < etape ? 'etape--faite' : (loop.index == etape ? 'etape--active') }}"
+        {{- loop.index == etape ? ' aria-current="step"' }}>{{ nom }}</li>
+  {% endfor %}
+</ol>

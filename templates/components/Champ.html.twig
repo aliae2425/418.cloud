@@ -1,0 +1,6 @@
+{# Une étiquette et son champ. Les autres attributs vont sur l'<input>. #}
+{% props id, label, name, type = 'text', value = null %}
+<div class="champ">
+  <label for="{{ id }}">{{ label }}</label>
+  <input {{ attributes }} id="{{ id }}" name="{{ name }}" type="{{ type }}"{% if value is not null %} value="{{ value }}"{% endif %}>
+</div>

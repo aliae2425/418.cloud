@@ -1,21 +1,26 @@
-/* L'admin aux couleurs de 418 : l'accent bleu, la nuit de l'accueil pour la
-   barre latérale, Segoe UI. Chargé par TableauController::configureAssets(). */
+/* L'admin aux couleurs de 418. Chargé après composants.css (jetons et
+   composants communs) par TableauController::configureAssets(). */
+
+/* Les composants suivent le thème choisi dans le menu d'EasyAdmin. */
+.ea-light-scheme { color-scheme: light; }
+.ea-dark-scheme { color-scheme: dark; }
+
+/* EasyAdmin branché sur les jetons de 418. */
 :root, .ea-light-scheme, .ea-dark-scheme {
-  --color-primary: #0078D4;
-  --link-color: #0078D4;
-  --link-hover-color: #1A8CE6;
-  --button-primary-bg: #0078D4;
-  --button-primary-hover-bg: #1A8CE6;
+  --color-primary: var(--accent);
+  --link-color: var(--lien);
+  --link-hover-color: var(--accent-survol);
+  --button-primary-bg: var(--accent);
+  --button-primary-hover-bg: var(--accent-survol);
   --button-primary-active-bg: #006CBE;
   --button-primary-border-color: transparent;
-  --font-family-base: "Segoe UI Variable", "Segoe UI", system-ui, Arial, sans-serif;
-  --nuit: #232631;
+  --font-family-base: var(--police);
 }
-.ea-dark-scheme { --link-color: #6CB8FF; --link-hover-color: #A8D4FF; --body-bg: #1B1E26; }
+.ea-dark-scheme { --body-bg: #1B1E26; }
 
 /* Barre latérale : toujours la nuit de l'accueil. */
 .ea .sidebar, .ea .sidebar-wrapper, .ea .responsive-header {
-  --sidebar-bg: var(--nuit);
+  --sidebar-bg: #232631;
   --sidebar-menu-color: #B8C2CF;
   --sidebar-menu-icon-color: #8A96A6;
   --sidebar-menu-header-color: #6F7B8C;
@@ -24,49 +29,24 @@
   --sidebar-border-color: rgba(255, 255, 255, .08);
   --sidebar-logo-color: #FFFFFF;
 }
-.ea .sidebar-wrapper { background: var(--nuit); }
+.ea .sidebar-wrapper { background: #232631; }
 .ea .main-header .logo, .ea .responsive-header .logo { color: #FFFFFF; }
-.marque-418 { font: 900 30px/1 "Segoe UI Black", "Arial Black", sans-serif; letter-spacing: -1px; }
+.marque-418 { font: var(--police-marque); font-size: 30px; letter-spacing: -1px; }
 .marque-cloud { font-weight: 600; font-size: 15px; color: #A8D4FF; margin-left: 2px; }
-.ea .menu-item.active .menu-item-contents { box-shadow: inset 3px 0 0 #0078D4; }
+.ea .menu-item.active .menu-item-contents { box-shadow: inset 3px 0 0 var(--accent); }
 
-/* --- Tableau de bord -------------------------------------------------------- */
-.tb { display: grid; gap: 24px; max-width: 1100px; }
+/* --- Tableau de bord : la mise en page ; le reste, ce sont les composants -------- */
+.tb { display: grid; gap: 24px; }
 .tb-accueil {
-  position: relative; overflow: hidden; padding: 28px 32px; border-radius: 14px; color: #F3F3F3;
-  background: linear-gradient(90deg, var(--nuit) 45%, rgba(35, 38, 49, .55)), url("/assets/fond.jpg") right bottom / auto 140% no-repeat, var(--nuit);
+  padding: 28px 32px; border-radius: var(--rayon-grand); color: var(--texte);
+  background: linear-gradient(90deg, var(--nuit) 45%, rgba(35, 38, 49, .55)),
+    url("/assets/fond.jpg") right bottom / auto 140% no-repeat, var(--nuit);
 }
-.tb-surtitre { margin: 0 0 6px; color: #6CB8FF; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.tb-accueil h2 { font: 900 32px/1.1 "Segoe UI Black", "Arial Black", sans-serif; letter-spacing: -.5px; margin: 0 0 8px; color: #FFFFFF; }
-.tb-accueil p { color: #C9D2DD; max-width: 52ch; margin: 0 0 20px; }
-.tb-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.tb-accueil .btn-secondary { background: rgba(44, 49, 58, .8); border-color: rgba(255, 255, 255, .16); color: #F3F3F3; }
-.tb-accueil .btn-secondary:hover { background: rgba(58, 64, 76, .9); }
-
-.tb-cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-.tb-carte {
-  display: flex; flex-direction: column; gap: 2px; padding: 20px 22px; border-radius: 12px; text-decoration: none;
-  color: inherit; background: var(--bs-body-bg, #fff); border: 1px solid var(--border-color, #E0E0E0);
-  transition: border-color .15s, box-shadow .15s, transform .15s;
-}
-.tb-carte:hover { border-color: #0078D4; box-shadow: 0 8px 24px rgba(0, 120, 212, .14); transform: translateY(-2px); color: inherit; }
-.tb-etiquette { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted, #5D5D5D); }
-.tb-etiquette i { color: #0078D4; margin-right: 4px; }
-.tb-chiffre { font: 900 42px/1.1 "Segoe UI Black", "Arial Black", sans-serif; margin-top: 8px; }
-.tb-legende { color: var(--text-muted, #5D5D5D); margin-bottom: 10px; }
-.tb-date { font-size: 12px; color: var(--text-muted, #5D5D5D); margin-top: 6px; }
-.tb-etat {
-  align-self: flex-start; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-}
-.tb-etat.ok { color: #0E6B2F; background: #DDF5E4; }
-.tb-etat.attente { color: #7A4B00; background: #FFF0D1; }
-.tb-etat.erreur { color: #8A1C12; background: #FDE1DE; }
-.ea-dark-scheme .tb-etat.ok { color: #9BE3B1; background: rgba(46, 160, 87, .2); }
-.ea-dark-scheme .tb-etat.attente { color: #FFD48A; background: rgba(214, 145, 0, .2); }
-.ea-dark-scheme .tb-etat.erreur { color: #FFB4AB; background: rgba(196, 43, 28, .25); }
-
-.tb-liste { padding: 20px 22px; border-radius: 12px; background: var(--bs-body-bg, #fff); border: 1px solid var(--border-color, #E0E0E0); }
+.tb-accueil .marque { font-size: 32px; margin: 0 0 8px; color: #FFFFFF; }
+.tb-accueil p:not(.surtitre) { color: var(--secondaire); max-width: 52ch; margin: 0 0 20px; }
+.tb-accueil .bouton { min-width: 0; padding: 9px 16px; font-size: 14px; }
+.tb-chiffre { font: var(--police-marque); font-size: 42px; margin-top: 8px; color: var(--texte); }
+.tb .carte .pastille { margin-top: 10px; }
 .tb-liste-tete { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-.tb-liste-tete h3 { font-size: 16px; font-weight: 700; margin: 0; }
+.tb-liste-tete h3 { font-size: 16px; font-weight: 700; margin: 0; color: var(--texte); }
 .tb-liste .table { margin: 0; }
-.tb-vide { margin: 8px 0 0; color: var(--text-muted, #5D5D5D); }

@@ -1,0 +1,8 @@
+{# Carte : une surface ; cliquable si `href`. `etiquette` et `titre` sont facultatifs. #}
+{% props href = null, etiquette = null, titre = null %}
+{% set balise = href ? 'a' : 'div' %}
+<{{ balise }} {{ attributes.defaults({class: 'carte' ~ (href ? ' carte--lien')}) }}{% if href %} href="{{ href }}"{% endif %}>
+  {% if etiquette %}<span class="carte-etiquette">{{ etiquette }}</span>{% endif %}
+  {% if titre %}<strong class="carte-titre">{{ titre }}</strong>{% endif %}
+  {% block content %}{% endblock %}
+</{{ balise }}>

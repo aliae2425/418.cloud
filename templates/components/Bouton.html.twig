@@ -1,0 +1,8 @@
+{# Bouton : un lien si `href`, sinon un <button>. variante : plein | verre. #}
+{% props href = null, variante = 'plein', type = 'submit', large = false %}
+{% set classes = 'bouton bouton--' ~ variante ~ (large ? ' bouton--large') %}
+{% if href %}
+  <a {{ attributes.defaults({class: classes}) }} href="{{ href }}">{% block content %}{% endblock %}</a>
+{% else %}
+  <button {{ attributes.defaults({class: classes}) }} type="{{ type }}">{{ block('content') }}</button>
+{% endif %}
