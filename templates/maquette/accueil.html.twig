@@ -2,10 +2,10 @@
 {% block titre %}418 · Maquette · Accueil{% endblock %}
 {% block contenu %}
 <main>
-  {# --- Hero : le titre à gauche, une fenêtre de code à droite --- #}
+  {# --- Hero : texte sur 7 colonnes, axonométrie des panneaux sur 5 --- #}
   <section class="mq-hero">
-    <div class="mq-int mq-hero-int">
-      <div>
+    <div class="mq-int mq-grille">
+      <div class="c-7 mq-hero-texte">
         <a class="mq-annonce" href="#"><twig:Pastille>Nouveau</twig:Pastille> Lorem ipsum 2.16 est disponible →</a>
         <h1>Lorem ipsum <span class="mq-degrade">dolor sit amet</span>, en un clic.</h1>
         <p class="mq-chapeau">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
@@ -15,64 +15,44 @@
         </div>
         <p class="mq-note">Lorem ipsum · Revit 2026 · pyRevit 5</p>
       </div>
-      <div class="mq-terminal" aria-hidden="true">
-        <div class="mq-terminal-barre"><i></i><i></i><i></i><span>Terminal</span></div>
-        <pre><code><span class="mq-c">$</span> pyrevit extend ui 418 https://github.com/lorem/ipsum.git
-<span class="mq-g">✓</span> Lorem ipsum dolor sit amet
-<span class="mq-g">✓</span> Consectetur adipiscing elit
-<span class="mq-c">$</span> pyrevit extensions update 418
-<span class="mq-g">✓</span> 418 v2.16.0 — sed do eiusmod</code></pre>
+      <div class="c-5 mq-axo-cadre">
+        {# Les panneaux empilés en axonométrie (vue isométrique, sans perspective). #}
+        <div class="mq-axo">
+          <div class="mq-axo-plan mq-axo-plan--fond" style="--n: 0">{% include 'maquette/_panneau.html.twig' with {titre: 'Matériaux', sorte: 'grille', lignes: 8, rail: ['Liste', 'Édition', 'Remplacer']} %}</div>
+          <div class="mq-axo-plan mq-axo-plan--milieu" style="--n: 1">{% include 'maquette/_panneau.html.twig' with {titre: 'Renommer', rail: ['Sélection', 'Nommage', 'Aperçu'], actif: 1} %}</div>
+          <div class="mq-axo-plan" style="--n: 2">{% include 'maquette/_panneau.html.twig' with {titre: 'Export', rail: ['Jeux', 'Feuilles', 'Réglages'], lignes: 7} %}</div>
+        </div>
       </div>
     </div>
   </section>
 
-  {# --- Chiffres --- #}
-  <section class="mq-chiffres">
-    <div class="mq-int">
-      {% for chiffre, legende in {'12': 'outils', '8': 'onglets', '0': 'modification sans aperçu', '2026': 'Revit'} %}
-        <div><strong class="marque">{{ chiffre }}</strong><span>{{ legende }}</span></div>
-      {% endfor %}
-    </div>
-  </section>
-
-  {# --- Fonctionnalités --- #}
-  <section class="mq-section" id="fonctions">
-    <div class="mq-int">
-      <div class="mq-section-tete">
-        <twig:Surtitre>Fonctionnalités</twig:Surtitre>
-        <h2>Lorem ipsum dolor sit amet, consectetur adipiscing.</h2>
-        <p class="mq-chapeau">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+  {# --- Les 4 grands thèmes : texte 5/12, panneau 7/12, en alternance --- #}
+  {% for theme in [
+    {num: '01', id: 'exporter', titre: 'Exporter', accroche: 'Lorem ipsum dolor sit amet, PDF et DWG en lot.', panneau: {titre: 'Export', rail: ['Jeux', 'Feuilles', 'Réglages'], lignes: 7}},
+    {num: '02', id: 'organiser', titre: 'Organiser', accroche: 'Dupliquer et renommer, consectetur adipiscing.', panneau: {titre: 'Renommer', rail: ['Sélection', 'Nommage', 'Aperçu'], actif: 1}},
+    {num: '03', id: 'graphisme', titre: 'Graphisme', accroche: 'Matériaux, images et SVG, sed do eiusmod.', panneau: {titre: 'Matériaux', sorte: 'grille', lignes: 8, rail: ['Liste', 'Édition', 'Remplacer']}},
+    {num: '04', id: 'openarchi', titre: 'OpenArchi', accroche: 'Un assistant dans Revit, ut labore et dolore.', panneau: {titre: 'OpenArchi', sorte: 'chat', rail: ['Discussion', 'Outils', 'Réglages']}},
+  ] %}
+    <section class="mq-theme{{ loop.index is even ? ' mq-theme--inverse' }}" id="{{ theme.id }}">
+      <div class="mq-int mq-grille">
+        <div class="c-5 mq-theme-texte">
+          <p class="mq-theme-num">{{ theme.num }}</p>
+          <twig:Surtitre>{{ theme.titre }}</twig:Surtitre>
+          <h2>{{ theme.accroche }}</h2>
+          <p class="mq-chapeau">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          <ul class="mq-coches">
+            <li>Excepteur sint occaecat cupidatat non proident</li>
+            <li>Sunt in culpa qui officia deserunt mollit</li>
+            <li>Anim id est laborum, sed ut perspiciatis</li>
+          </ul>
+          <a class="lien-fleche" href="{{ path('maquette_doc') }}">En savoir plus</a>
+        </div>
+        <div class="c-7 mq-theme-visuel">
+          {% include 'maquette/_panneau.html.twig' with theme.panneau %}
+        </div>
       </div>
-      <ul class="cartes mq-cartes">
-        {% for i, f in ['Export', 'Duplicate', 'Rename', 'Tools', 'Manage', 'Align'] %}
-          <li>
-            <twig:Carte href="#" :etiquette="f" titre="Lorem ipsum dolor">
-              <span class="mq-icone-carte" aria-hidden="true">{{ i + 1 }}</span>
-              Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
-            </twig:Carte>
-          </li>
-        {% endfor %}
-      </ul>
-    </div>
-  </section>
-
-  {# --- Deux colonnes : texte + visuel --- #}
-  <section class="mq-section mq-alterne">
-    <div class="mq-int mq-deux">
-      <div>
-        <twig:Surtitre>Aperçu avant tout</twig:Surtitre>
-        <h2>Ut enim ad minim veniam, quis nostrud exercitation.</h2>
-        <p class="mq-chapeau">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-        <ul class="mq-coches">
-          <li>Excepteur sint occaecat cupidatat non proident</li>
-          <li>Sunt in culpa qui officia deserunt mollit</li>
-          <li>Anim id est laborum, sed ut perspiciatis</li>
-        </ul>
-        <a class="lien-fleche" href="#">Lorem ipsum</a>
-      </div>
-      <div class="mq-visuel" role="img" aria-label="Capture d'écran (à venir)"><span>Capture 16:10</span></div>
-    </div>
-  </section>
+    </section>
+  {% endfor %}
 
   {# --- Nouveautés --- #}
   <section class="mq-section">

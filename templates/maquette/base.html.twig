@@ -33,6 +33,16 @@
 
   {% block contenu %}{% endblock %}
 
+  {# Les 12 colonnes par-dessus la page : touche G. #}
+  <div class="mq-grille mq-grille-voir" aria-hidden="true">{% for i in 1..12 %}<span></span>{% endfor %}</div>
+  <script>
+  addEventListener('keydown', e => {
+    if (e.key.toLowerCase() === 'g' && !e.ctrlKey && !e.metaKey && !e.target.closest('input, textarea')) {
+      document.querySelector('.mq-grille-voir').classList.toggle('visible');
+    }
+  });
+  </script>
+
   <footer class="mq-pied">
     <div class="mq-pied-int">
       <div class="mq-pied-marque">

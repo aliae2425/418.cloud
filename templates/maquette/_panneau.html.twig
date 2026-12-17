@@ -1,0 +1,33 @@
+{#
+  Un faux panneau de 418 (fenêtre WPF), dessiné en CSS : en attendant les
+  vraies captures. Variables : titre, rail (liste d'étiquettes du rail),
+  actif (index du rail), lignes (nombre de lignes), sorte (liste | grille | chat).
+#}
+{% set rail = rail|default(['Sélection', 'Nommage', 'Options']) %}
+{% set actif = actif|default(0) %}
+{% set sorte = sorte|default('liste') %}
+<div class="pn" aria-hidden="true">
+  <div class="pn-barre"><span class="marque">418</span> · {{ titre }}<i></i><i></i><i></i></div>
+  <div class="pn-corps">
+    <ul class="pn-rail">
+      {% for r in rail %}<li{{ loop.index0 == actif ? ' class="actif"' }}><b></b>{{ r }}</li>{% endfor %}
+    </ul>
+    <div class="pn-zone">
+      {% if sorte == 'grille' %}
+        <div class="pn-grille">{% for i in 1..(lignes|default(6)) %}<span style="--t: {{ (i * 47) % 360 }}"></span>{% endfor %}</div>
+      {% elseif sorte == 'chat' %}
+        <div class="pn-bulle pn-bulle--moi"></div>
+        <div class="pn-bulle"><s></s><s></s><s></s></div>
+        <div class="pn-bulle pn-bulle--moi pn-bulle--court"></div>
+        <div class="pn-bulle"><s></s><s></s></div>
+        <div class="pn-saisie"></div>
+      {% else %}
+        <div class="pn-recherche"></div>
+        {% for i in 1..(lignes|default(6)) %}
+          <div class="pn-ligne{{ i is odd ? ' pn-ligne--coche' }}"><b></b><s style="--l: {{ 40 + (i * 13) % 45 }}%"></s><em></em></div>
+        {% endfor %}
+      {% endif %}
+      <div class="pn-actions"><span></span><span class="pn-ok"></span></div>
+    </div>
+  </div>
+</div>
