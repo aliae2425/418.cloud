@@ -236,19 +236,17 @@ body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.
 
 /* --- Vue éclatée au trait (hero, colonnes 6 à 12) -------------------------------
    Un SVG isométrique (_axo.svg.twig) : il déborde à gauche et à droite pour que
-   la grille au sol file sous le texte et hors de la colonne. Au survol, les
-   couches de la pile s'écartent. */
+   la grille au sol file sous le texte et hors de la colonne. Au centre, le plan
+   d'une maison et la maison en hologramme, qui flotte et monte au survol. */
 .mq-axo-cadre { position: relative; min-height: 640px; }
 .mq-axo-svg {
   position: absolute; top: -40px; bottom: -80px; left: -32%; width: calc(132% + 8vw);
   height: calc(100% + 120px); overflow: visible;
 }
-.mq-axo-svg [class^="axo-c"] { transition: transform .6s ease; }
-.mq-axo-cadre:hover .axo-c2 { transform: translateY(-14px); }
-.mq-axo-cadre:hover .axo-c3 { transform: translateY(-30px); }
-.mq-axo-cadre:hover .axo-c4 { transform: translateY(-50px); }
+.axo-holo { transition: transform .6s ease; }
+.mq-axo-cadre:hover .axo-holo { transform: translateY(-16px); }
 @media (prefers-reduced-motion: no-preference) {
-  .axo-c4 { animation: axo-flotte 4s ease-in-out infinite alternate; }
+  .axo-holo { animation: axo-flotte 4s ease-in-out infinite alternate; }
 }
 @keyframes axo-flotte { to { translate: 0 -8px; } }
 
