@@ -231,19 +231,51 @@ body.mq { margin: 0; background: var(--nuit); color: var(--texte); font: 15px/1.
   .mq-suite { grid-template-columns: 1fr; }
 }
 
-/* --- Axonométrie en Three.js (hero, colonnes 8 à 12) ------------------------------
-   maquette-axo.js dessine dans ce cadre. Il déborde à droite et en bas pour
-   que la grande grille au sol file hors de la colonne, fondue dans la nuit. */
-.mq-axo-cadre { position: relative; min-height: 560px; }
-.mq-axo3d {
-  position: absolute; inset: -80px -12vw -40px -80px;
-  mask: radial-gradient(ellipse 75% 75% at 50% 50%, #000 60%, transparent 100%);
+/* --- Axonométrie des panneaux (hero, colonnes 8 à 12) ----------------------------
+   Projection isométrique sans perspective : le sol est tourné de 60° autour
+   de X puis de -45° autour de Z. Chaque panneau se dresse sur le sol
+   (rotateX -90°, pivot en bas), sur une ligne de profondeur --n × 32 %.
+   Au survol, les panneaux s'écartent. */
+.mq-axo-cadre { display: grid; place-items: center; min-height: 540px; }
+.mq-axo {
+  --pas: 30%;                     /* écart entre deux panneaux, sur le sol */
+  position: relative; width: 62%; max-width: 300px; aspect-ratio: 1;
+  margin-top: 140px;              /* les panneaux montent : on descend le sol */
+  transform: rotateX(60deg) rotateZ(-45deg); transform-style: preserve-3d;
+  transition: --pas .6s;
 }
-.mq-axo3d canvas { display: block; width: 100%; height: 100%; }
-@media (max-width: 900px) {
-  .mq-axo-cadre { min-height: 420px; }
-  .mq-axo3d { inset: -40px -24px -60px; }
+.mq-axo:hover { --pas: 40%; }
+.mq-axo-sol {
+  position: absolute; inset: -18%; border-radius: 8px;
+  background:
+    linear-gradient(rgba(108, 184, 255, .10) 1px, transparent 1px) 0 0 / 10% 10%,
+    linear-gradient(90deg, rgba(108, 184, 255, .10) 1px, transparent 1px) 0 0 / 10% 10%,
+    radial-gradient(closest-side, rgba(0, 120, 212, .25), transparent);
+  mask: radial-gradient(closest-side, #000 55%, transparent);
 }
+.mq-axo-plan {
+  position: absolute; left: 4%; width: 92%; height: 125%;
+  /* Le bas du panneau posé sur sa ligne du sol, puis dressé. */
+  bottom: calc(100% - 12% - var(--n) * var(--pas));
+  transform-origin: 50% 100%;
+  transform: rotateX(-90deg);
+  transition: bottom .6s ease;
+}
+/* L'ombre du panneau, couchée sur le sol devant lui. */
+.mq-axo-plan::after {
+  content: ""; position: absolute; left: 4%; right: 4%; bottom: 0; height: 14%;
+  transform-origin: 50% 100%; transform: rotateX(90deg);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .55), transparent);
+}
+.mq-axo-plan .pn { height: 100%; box-shadow: 0 0 0 1px rgba(108, 184, 255, .18), 0 20px 50px rgba(0, 0, 0, .45); }
+/* Étroit et haut : le rail passe au-dessus du contenu. */
+.mq-axo-plan .pn-corps { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+.mq-axo-plan .pn-rail { display: flex; gap: 4px; padding: 8px; border-right: 0; border-bottom: 1px solid #444A57; }
+.mq-axo-plan .pn-rail li { padding: 4px 6px; }
+.mq-axo-plan .pn-grille { grid-template-columns: repeat(2, 1fr); }
+/* Les plans du fond, plus loin : éteints. */
+.mq-axo-plan[style*="--n: 0"] .pn { filter: brightness(.62); }
+.mq-axo-plan[style*="--n: 1"] .pn { filter: brightness(.8); }
 
 /* --- Faux panneau de 418 (en attendant les captures) ------------------------------ */
 .pn {

@@ -1,12 +1,5 @@
 {% extends 'maquette/base.html.twig' %}
 {% block titre %}418 · Maquette · Accueil{% endblock %}
-{% block scripts %}
-  <script type="importmap">{"imports": {
-    "three": "/assets/vendor/three/three.module.min.js",
-    "three/addons/": "/assets/vendor/three/addons/"
-  }}</script>
-  <script type="module" src="/assets/maquette-axo.js"></script>
-{% endblock %}
 {% block contenu %}
 <main>
   {# --- Hero : texte sur 7 colonnes, axonométrie des panneaux sur 5 --- #}
@@ -24,8 +17,14 @@
       </div>
       <div class="c-5 mq-axo-cadre">
         {# Les panneaux empilés en axonométrie (vue isométrique, sans perspective). #}
-        {# Axonométrie en Three.js (maquette-axo.js) : trois panneaux en volume sur une grande grille. #}
-        <div class="mq-axo3d" data-axo3d aria-label="Les panneaux de 418, en volume" role="img"></div>
+        {# Axonométrie : un sol isométrique (rotateX 60° rotateZ -45°) ; les
+           panneaux s'y dressent (rotateX -90°), du fond (--n: 0) vers l'avant. #}
+        <div class="mq-axo">
+          <div class="mq-axo-sol"></div>
+          <div class="mq-axo-plan" style="--n: 0">{% include 'maquette/_panneau.html.twig' with {titre: 'Matériaux', sorte: 'grille', lignes: 8, rail: ['Liste', 'Édition']} %}</div>
+          <div class="mq-axo-plan" style="--n: 1">{% include 'maquette/_panneau.html.twig' with {titre: 'Renommer', rail: ['Sélection', 'Nommage'], actif: 1, lignes: 7} %}</div>
+          <div class="mq-axo-plan" style="--n: 2">{% include 'maquette/_panneau.html.twig' with {titre: 'Export', rail: ['Jeux', 'Feuilles'], lignes: 7} %}</div>
+        </div>
       </div>
     </div>
   </section>
