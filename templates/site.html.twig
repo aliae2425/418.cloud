@@ -15,7 +15,7 @@
 {# Le site public : sombre. La connexion et les erreurs gardent base.html.twig. #}
 <body class="mq nuit">
   {% set ici = app.request.pathInfo %}
-  <header class="mq-entete">
+  {% block entete %}<header class="mq-entete">
     <div class="mq-entete-int">
       <a class="mq-logo" href="/"><span class="marque">418</span><span>.cloud</span></a>
       <nav class="mq-nav" aria-label="Principal">
@@ -32,7 +32,7 @@
       </a>
       <twig:Bouton href="/#installer" class="mq-cta">Installer</twig:Bouton>
     </div>
-  </header>
+  </header>{% endblock %}
 
   {% block contenu %}{% endblock %}
 
@@ -48,7 +48,7 @@
     </script>
   {% endif %}
 
-  <footer class="mq-pied">
+  {% block pied %}<footer class="mq-pied">
     <div class="mq-pied-int">
       <div class="mq-pied-marque">
         <a class="mq-logo" href="/"><span class="marque">418</span><span>.cloud</span></a>
@@ -74,6 +74,6 @@
       <span>© {{ 'now'|date('Y') }} 418 · by Aliae</span>
       <span>I'm a teapot.</span>
     </div>
-  </footer>
+  </footer>{% endblock %}
 </body>
 </html>

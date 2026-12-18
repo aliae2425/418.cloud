@@ -1,7 +1,10 @@
 {% extends 'site.html.twig' %}
 {# La fenêtre « À propos » de l'extension (/extension?version=…) : dans Revit,
-   760 × 440 ; site.css la met en compact (@media de la fenêtre Revit). #}
+   760 × 440 ; site.css la met en compact (@media de la fenêtre Revit). Ni barre
+   ni pied de page du site : une ligne de signature collée en bas. #}
 {% block titre %}418 · À propos{% endblock %}
+{% block entete %}{% endblock %}
+{% block pied %}{% endblock %}
 {% block contenu %}
 <main class="mq-ext">
   <section class="mq-ext-hero">
@@ -14,14 +17,18 @@
           <twig:Bouton href="{{ version ? '/news/v' ~ version : '/news/' }}">Nouveautés{{ version ? ' de la ' ~ version }}</twig:Bouton>
           <twig:Bouton href="/wiki" variante="verre">Documentation</twig:Bouton>
         </div>
-        <p class="mq-note">by Aliae ·
-          <a href="https://github.com/aliae2425/418.extension" target="_blank" rel="noopener">GitHub ↗</a> ·
-          <a href="https://github.com/aliae2425/418.extension/issues/new" target="_blank" rel="noopener">Boîte à idées ↗</a></p>
       </div>
       <div class="c-6 mq-axo-cadre">
         {% include '_axo.svg.twig' %}
       </div>
     </div>
   </section>
+  {# Dans Revit, l'extension ouvre les liens target=_blank dans le navigateur. #}
+  <footer class="mq-int mq-ext-pied">
+    <span>by Aliae ·
+      <a href="https://github.com/aliae2425/418.extension" target="_blank" rel="noopener">GitHub ↗</a> ·
+      <a href="https://github.com/aliae2425/418.extension/issues/new" target="_blank" rel="noopener">Boîte à idées ↗</a></span>
+    <a class="mq-navigateur" href="{{ app.request.uri }}" target="_blank" rel="noopener">Ouvrir dans le navigateur ↗</a>
+  </footer>
 </main>
 {% endblock %}

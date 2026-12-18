@@ -288,8 +288,13 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
 
 /* --- /extension : la page « À propos » de l'extension ------------------------------ */
 .mq-navigateur { display: none; }
-.mq-ext { flex: 1; display: grid; align-items: center; }
-.mq-ext-hero { position: relative; overflow: hidden; padding: 48px 0; }
+/* Pleine hauteur : le contenu centré, la signature collée en bas. */
+.mq-ext { flex: 1; display: flex; flex-direction: column; }
+.mq-ext-hero { flex: 1; display: grid; align-items: center; position: relative; overflow: hidden; padding: 48px 0; }
+.mq-ext-pied {
+  display: flex; justify-content: space-between; gap: 16px; padding: 12px 0 14px;
+  border-top: 1px solid rgba(255, 255, 255, .08); font-size: 13px; color: var(--secondaire);
+}
 .mq-ext-hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: radial-gradient(ellipse 60% 60% at 15% 20%, rgba(0, 120, 212, .28), transparent 70%);
@@ -329,7 +334,7 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
   .mq-ext-hero h1 { font-size: 26px; margin: 10px 0; }
   .mq-ext-hero .mq-chapeau { font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
   .mq-ext-hero .bouton { padding: 8px 14px; font-size: 13px; min-width: 0; }
-  .mq-ext-hero .mq-note { margin-top: 12px; font-size: 12px; }
+  .mq-ext-pied { padding: 8px 0 10px; font-size: 12px; }
   .mq-ext .mq-axo-cadre { min-height: 300px; aspect-ratio: auto; order: 0; }
   .mq-ext .mq-axo-svg { top: -30px; bottom: auto; height: 380px; left: -20%; width: 150%; }
 }
