@@ -9,8 +9,8 @@
       {% if p.rubrique != rubrique %}
         {% if rubrique is not null %}</ul>{% endif %}
         {% set rubrique = p.rubrique %}
-        <p class="mq-page-nav-titre">{{ p.nomRubrique }}</p>
-        <ul>
+        <p class="mq-page-nav-titre" data-rubrique="{{ p.rubrique }}">{{ p.nomRubrique }}</p>
+        <ul data-rubrique="{{ p.rubrique }}">
       {% endif %}
       <li>
         <a href="/wiki/{{ p.cle }}"{{ p.cle == page.cle ? ' aria-current="page"' }}>{{ p.titre }}</a>
@@ -39,7 +39,7 @@
 
     <nav class="mq-suite" aria-label="Pages voisines">
       {% if precedente %}
-        <a class="carte carte--lien" href="/wiki/{{ precedente.cle }}"><span class="carte-etiquette">← Précédent</span><strong class="carte-titre">{{ precedente.titre }}</strong></a>
+        <a class="carte carte--lien" href="/wiki/{{ precedente.cle }}" data-rubrique="{{ precedente.rubrique }}"><span class="carte-etiquette">← Précédent</span><strong class="carte-titre">{{ precedente.titre }}</strong></a>
       {% else %}<span></span>{% endif %}
       {% if suivante %}
         <a class="carte carte--lien mq-suite-droite" href="/wiki/{{ suivante.cle }}"><span class="carte-etiquette">Suivant →</span><strong class="carte-titre">{{ suivante.titre }}</strong></a>

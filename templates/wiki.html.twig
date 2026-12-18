@@ -18,7 +18,7 @@
           {% for cle, nom in constant('App\\Entity\\Page::RUBRIQUES') %}
             {% set pages = rubriques[cle]|default([]) %}
             {% if pages %}
-              <article class="carte mq-rubrique">
+              <article class="carte mq-rubrique" data-rubrique="{{ cle }}">
                 <span class="mq-icone-carte" aria-hidden="true">{{ loop.index }}</span>
                 <h2><a href="/wiki/{{ pages[0].cle }}">{{ nom }}</a></h2>
                 <ul>

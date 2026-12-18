@@ -349,6 +349,20 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
     padding: 0; border: 0; border-radius: 0; background: none; font-size: 13px;
   }
   .mq-page-nav a { padding: 3px 8px; }
+  /* Déjà dans l'extension : Démarrer (installation, premiers pas) n'a rien à y faire. */
+  [data-rubrique="demarrer"] { display: none !important; }
+  .mq-page-nav-titre { margin-top: 0; }
+  .mq-page-nav ul { margin-bottom: 14px; }
+  /* Index de la doc : un titre simple, les rubriques en cartes compactes sur deux colonnes. */
+  .mq-doc-hero { padding: 16px 0 0; text-align: left; }
+  .mq-doc-hero::before, .mq-doc-hero .surtitre, .mq-doc-hero .mq-chapeau { display: none; }
+  .mq-doc-hero h1 { font-size: 22px; max-width: none; margin: 0; }
+  .mq-doc-hero + .mq-section { padding: 14px 0 24px; }
+  .mq-doc-grille { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mq-rubrique { padding: 14px 16px; gap: 4px; }
+  .mq-rubrique .mq-icone-carte { display: none; }
+  .mq-rubrique h2 { font-size: 16px; }
+  .mq-rubrique ul { gap: 2px; font-size: 13px; }
   .mq-page-bascule { position: sticky; top: 52px; z-index: 2; margin-bottom: 8px; padding: 4px 10px; font-size: 12px; background: #23262F; }
   .mq-nav a:first-child, .mq-nav a:last-child, .mq-icone, .mq-cta, .mq-pied, .mq-logo:not(.mq-logo--revit) { display: none; }
   .mq-logo--revit { display: inline-flex; }
