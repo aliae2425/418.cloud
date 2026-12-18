@@ -27,7 +27,7 @@
     },
     {
       "ancre": "materiaux",
-      "titre": "Matériaux",
+      "titre": "Matériaux [bêta]",
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
@@ -43,7 +43,7 @@
     },
     {
       "ancre": "editer-un-materiau",
-      "titre": "Éditer un matériau",
+      "titre": "Éditer un matériau [bêta]",
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
@@ -55,7 +55,7 @@
     },
     {
       "ancre": "renommer-et-remplacer",
-      "titre": "Renommer et remplacer des matériaux",
+      "titre": "Renommer et remplacer des matériaux [bêta]",
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
