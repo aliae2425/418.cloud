@@ -39,7 +39,7 @@
     },
     {
       "ancre": "audit",
-      "titre": "Audit du modèle (bêta)",
+      "titre": "Audit du modèle [bêta]",
       "niveau": 2,
       "web_seulement": false,
       "blocs": [

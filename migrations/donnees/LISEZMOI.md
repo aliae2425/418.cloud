@@ -31,6 +31,10 @@ HTML autorisé dans un bloc texte (filtre `contenu`) : `p h3 h4 ul ol(start)
 li strong em code br blockquote table thead tbody tr th td a(href)
 img(src sous /medias/)`. Rien d'autre (pas de `class`, pas de `div`).
 
+Étiquettes, dans un titre de section ou un bloc texte : `[bêta]` (outil en
+bêta) et `[release]` (outil qui sort de bêta), rendues en pastille par
+`Rendu::ETIQUETTES`.
+
 Capture à fournir : l'image d'attente animée, la description dans `alt`,
 `<p><img src="/assets/capture-a-venir.svg" alt="Capture à venir : ce qu'elle montre."></p>`,
 à remplacer par l'image dans l'admin.

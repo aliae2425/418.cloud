@@ -13,6 +13,16 @@ use Twig\Environment;
  */
 final class Rendu
 {
+    /**
+     * Étiquettes à taper dans le texte ou le titre d'une section : un outil
+     * en bêta, un outil qui en sort. Rendues en pastille (composants.css).
+     */
+    public const ETIQUETTES = [
+        '[bêta]' => '<span class="pastille pastille--attente">Bêta</span>',
+        '[beta]' => '<span class="pastille pastille--attente">Bêta</span>',
+        '[release]' => '<span class="pastille pastille--ok">Release</span>',
+    ];
+
     public function __construct(private Environment $twig, private LoggerInterface $logger)
     {
     }
@@ -31,6 +41,12 @@ final class Rendu
         ));
     }
 
+    /** Remplace les étiquettes `[bêta]`, `[release]` par leur pastille ; le HTML reçu est déjà sûr. */
+    public function etiquettes(string $html): string
+    {
+        return strtr($html, self::ETIQUETTES);
+    }
+
     /**
      * Le HTML d'une section. Avec `$hote` (`https://cloud.418.archi`), les
      * images et liens internes deviennent absolus, pour un client qui tourne
@@ -45,9 +61,15 @@ final class Rendu
                 $this->logger->warning('type de bloc inconnu', ['type' => $type, 'ancre' => $section->getAncre()]);
                 continue;
             }
-            $blocs .= $this->twig->render("blocs/$type.html.twig", ['bloc' => $bloc]);
+            $rendu = $this->twig->render("blocs/$type.html.twig", ['bloc' => $bloc]);
+            // Pas dans un bloc de code : `[bêta]` y reste du texte.
+            $blocs .= $type === 'texte' ? $this->etiquettes($rendu) : $rendu;
         }
-        $html = $this->twig->render('partials/section.html.twig', ['section' => $section, 'blocs' => $blocs]);
+        $html = $this->twig->render('partials/section.html.twig', [
+            'section' => $section,
+            'titre' => $this->etiquettes(htmlspecialchars($section->getTitre())),
+            'blocs' => $blocs,
+        ]);
 
         return $hote === null ? $html : preg_replace('#\b(src|href)="/(?!/)#', '$1="'.$hote.'/', $html);
     }

@@ -140,6 +140,10 @@ verifier('doc : section web seulement présente', str_contains($c, 'id="installa
 verifier('doc : liens restés relatifs', str_contains($c, 'src="/medias/x.png"'));
 verifier('doc : précédente dans l\'ordre de lecture', str_contains($c, '← Précédent') && str_contains($c, 'href="/wiki/premiers-pas"') && !str_contains($c, 'Suivant →'));
 verifier('doc : brouillon → 404', requete("$site/wiki/brouillon")[0] === 404);
+[, , $c] = requete("$site/wiki/premiers-pas");
+verifier('étiquettes : pastille dans le titre, le texte et le sommaire', str_contains($c, '<h2>Bienvenue <span class="pastille pastille--attente">Bêta</span></h2>')
+    && str_contains($c, 'Bonjour <span class="pastille pastille--ok">Release</span>.') && substr_count($c, 'pastille--attente">Bêta') === 2);
+verifier('étiquettes : pas dans un bloc de code', str_contains($c, '<code>[bêta]</code>'));
 [$s, , $c] = requete("$site/news/");
 verifier('news/ : la plus récente', $s === 200 && str_contains($c, 'Nouveautés v2.10.0') && !str_contains($c, 'v2.11.0'));
 verifier('news : par mois, sections sous la note, version précédente', str_contains($c, '>Décembre 2026<') && str_contains($c, 'href="#nouveau"') && str_contains($c, '← Version précédente') && !str_contains($c, 'Version suivante →'));

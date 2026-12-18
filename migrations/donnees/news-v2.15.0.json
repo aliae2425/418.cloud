@@ -79,7 +79,7 @@
     },
     {
       "ancre": "openarchi",
-      "titre": "OpenArchi : outils 418 et PDF (bêta)",
+      "titre": "OpenArchi : outils 418 et PDF [bêta]",
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
@@ -97,7 +97,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<ul><li><strong>Export</strong> : un bouton trie les jeux (cochés en premier, ou ordre de l'arborescence) et retient votre choix. <strong>Fermer</strong>, dans la fenêtre de fin d'export, ferme aussi la fenêtre d'Export.</li><li><strong>Matériaux</strong> : l'outil repasse en bêta. Il n'apparaît que si <strong>Load Beta Tools</strong> est coché dans pyRevit (bêta).</li></ul>"
+          "html": "<ul><li><strong>Export</strong> : un bouton trie les jeux (cochés en premier, ou ordre de l'arborescence) et retient votre choix. <strong>Fermer</strong>, dans la fenêtre de fin d'export, ferme aussi la fenêtre d'Export.</li><li><strong>Matériaux</strong> : l'outil repasse en bêta. Il n'apparaît que si <strong>Load Beta Tools</strong> est coché dans pyRevit [bêta].</li></ul>"
         }
       ]
     }

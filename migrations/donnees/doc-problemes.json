@@ -122,7 +122,7 @@
       "blocs": [
         {
           "type": "texte",
-          "html": "<p>Au lancement de Revit, 418 enchaîne plusieurs étapes : lecture des réglages pyRevit, volet OpenArchi (bêta), routes 418, fenêtre Nouveautés, menu du clic droit. Chaque étape est isolée : si l'une échoue, les autres continuent, et son erreur est écrite dans le journal avec le nom de l'étape. Une fonction manque, l'extension démarre quand même.</p><p>Si une fonction manque après le démarrage, ouvrez le journal et cherchez le mot <code>échec</code>.</p>"
+          "html": "<p>Au lancement de Revit, 418 enchaîne plusieurs étapes : lecture des réglages pyRevit, volet OpenArchi [bêta], routes 418, fenêtre Nouveautés, menu du clic droit. Chaque étape est isolée : si l'une échoue, les autres continuent, et son erreur est écrite dans le journal avec le nom de l'étape. Une fonction manque, l'extension démarre quand même.</p><p>Si une fonction manque après le démarrage, ouvrez le journal et cherchez le mot <code>échec</code>.</p>"
         }
       ]
     },

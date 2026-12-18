@@ -18,7 +18,7 @@
         <a href="/news/{{ n.cle }}"{{ page and n.cle == page.cle ? ' aria-current="page"' }}>{{ n.cle }}</a>
         {% if page and n.cle == page.cle and sections %}
           <ul class="mq-page-toc">
-            {% for s in sections %}<li><a class="niveau-{{ s.niveau }}" href="#{{ s.ancre }}">{{ s.titre }}</a></li>{% endfor %}
+            {% for s in sections %}<li><a class="niveau-{{ s.niveau }}" href="#{{ s.ancre }}">{{ rendu.etiquettes(s.titre|e)|raw }}</a></li>{% endfor %}
           </ul>
         {% endif %}
       </li>

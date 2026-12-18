@@ -34,11 +34,11 @@
         },
         {
           "type": "texte",
-          "html": "<table><thead><tr><th>Fichier</th><th>Contenu</th></tr></thead><tbody><tr><td><code>batch_export.json</code></td><td>Les réglages d'Export, badges des jeux compris</td></tr><tr><td><code>profils\\*.json</code></td><td>Un fichier par profil d'export enregistré</td></tr><tr><td><code>nouveautes.json</code></td><td>La dernière version dont la fenêtre Nouveautés a été montrée</td></tr><tr><td><code>audit.json</code></td><td>Les réglages d'Audit (bêta), s'il a servi</td></tr><tr><td><code>418.log</code></td><td>Le journal. Voir <a href=\"/wiki/problemes\">Problèmes fréquents</a>.</td></tr></tbody></table>"
+          "html": "<table><thead><tr><th>Fichier</th><th>Contenu</th></tr></thead><tbody><tr><td><code>batch_export.json</code></td><td>Les réglages d'Export, badges des jeux compris</td></tr><tr><td><code>profils\\*.json</code></td><td>Un fichier par profil d'export enregistré</td></tr><tr><td><code>nouveautes.json</code></td><td>La dernière version dont la fenêtre Nouveautés a été montrée</td></tr><tr><td><code>audit.json</code></td><td>Les réglages d'Audit [bêta], s'il a servi</td></tr><tr><td><code>418.log</code></td><td>Le journal. Voir <a href=\"/wiki/problemes\">Problèmes fréquents</a>.</td></tr></tbody></table>"
         },
         {
           "type": "texte",
-          "html": "<p>Une exception : les clés d'accès d'OpenArchi (bêta) ne vont jamais dans <code>data</code>. Elles sont rangées hors de l'extension, pour qu'une copie du dossier ne les emporte pas :</p>"
+          "html": "<p>Une exception : les clés d'accès d'OpenArchi [bêta] ne vont jamais dans <code>data</code>. Elles sont rangées hors de l'extension, pour qu'une copie du dossier ne les emporte pas :</p>"
         },
         {
           "type": "code",

@@ -24,7 +24,9 @@ final class SectionType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('titre', TextType::class)
+            ->add('titre', TextType::class, [
+                'help' => 'Étiquettes, ici comme dans le texte : [bêta] pour un outil en bêta, [release] quand il en sort.',
+            ])
             ->add('niveau', ChoiceType::class, [
                 'choices' => ['Titre 1' => 1, 'Titre 2' => 2, 'Titre 3' => 3],
                 'help' => 'Son rang dans le sommaire : un Titre 2 se range sous le Titre 1 qui le précède.',

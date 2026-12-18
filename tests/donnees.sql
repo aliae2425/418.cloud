@@ -21,5 +21,5 @@ INSERT INTO section (id, page_id, ordre, ancre, titre, web_seulement, blocs) VAL
    '[{"type":"texte","html":"<p>Dix.</p>"}]'),
   (4, 2, 1, 'nouveau', 'Nouveau', 0,
    '[{"type":"texte","html":"<p>Neuf.</p>"}]'),
-  (5, 5, 1, 'bienvenue', 'Bienvenue', 0,
-   '[{"type":"texte","html":"<p>Bonjour.</p>"}]');
+  (5, 5, 1, 'bienvenue', 'Bienvenue [bêta]', 0,
+   '[{"type":"texte","html":"<p>Bonjour [release].</p>"},{"type":"code","code":"[bêta]"}]');

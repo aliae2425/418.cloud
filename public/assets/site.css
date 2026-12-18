@@ -259,3 +259,7 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
 @media (max-width: 1100px) and (min-width: 901px) {
   .mq-quoi-liste .c-3 { grid-column-end: span 6; }
 }
+
+/* --- Étiquettes [bêta] / [release] dans le contenu (Rendu::ETIQUETTES) --------------- */
+.mq-page-contenu .pastille { vertical-align: middle; margin-left: 4px; }
+.mq-page-nav .pastille { font-size: 10px; padding: 0 6px; margin-left: 4px; vertical-align: 1px; }
