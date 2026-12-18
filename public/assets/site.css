@@ -135,7 +135,9 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
 }
 .mq-doc-hero h1 { font-size: clamp(36px, 4.5vw, 54px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; margin: 0 auto 16px; max-width: 18ch; }
 .mq-doc-hero .mq-chapeau { margin-inline: auto; }
-.mq-doc-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.mq-doc-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; counter-reset: rubrique; }
+/* Le numéro de la rubrique : un compteur, qui saute les cartes masquées (fenêtre Revit). */
+.mq-icone-carte::before { counter-increment: rubrique; content: counter(rubrique); }
 .mq-icone-carte {
   display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 4px;
   border-radius: 10px; font-weight: 800; color: #FFFFFF; background: linear-gradient(135deg, #0078D4, #6CB8FF);
@@ -354,15 +356,17 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
   .mq-page-nav-titre { margin-top: 0; }
   .mq-page-nav ul { margin-bottom: 14px; }
   /* Index de la doc : un titre simple, les rubriques en cartes compactes sur deux colonnes. */
-  .mq-doc-hero { padding: 16px 0 0; text-align: left; }
-  .mq-doc-hero::before, .mq-doc-hero .surtitre, .mq-doc-hero .mq-chapeau { display: none; }
-  .mq-doc-hero h1 { font-size: 22px; max-width: none; margin: 0; }
-  .mq-doc-hero + .mq-section { padding: 14px 0 24px; }
-  .mq-doc-grille { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .mq-rubrique { padding: 14px 16px; gap: 4px; }
-  .mq-rubrique .mq-icone-carte { display: none; }
+  .mq-doc-hero { padding: 10px 0 0; text-align: left; }
+  .mq-doc-hero::before { background: radial-gradient(ellipse 60% 140% at 10% 0%, rgba(0, 120, 212, .28), transparent 70%); }
+  .mq-doc-hero .surtitre, .mq-doc-hero .mq-chapeau { display: none; }
+  .mq-doc-hero h1 { font-size: 20px; max-width: none; margin: 0; }
+  .mq-doc-hero + .mq-section { padding: 10px 0 12px; }
+  .mq-doc-grille { grid-template-columns: 1fr 1fr; gap: 10px; }
+  /* Icône et titre sur une ligne : la couleur revient sans ajouter de hauteur. */
+  .mq-rubrique { display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: start; column-gap: 8px; row-gap: 4px; padding: 10px 14px; }
+  .mq-rubrique .mq-icone-carte { width: 22px; height: 22px; margin: 0; border-radius: 6px; font-size: 12px; }
   .mq-rubrique h2 { font-size: 16px; }
-  .mq-rubrique ul { gap: 2px; font-size: 13px; }
+  .mq-rubrique ul { grid-column: 1 / -1; gap: 1px; font-size: 13px; line-height: 1.45; }
   .mq-page-bascule { position: sticky; top: 52px; z-index: 2; margin-bottom: 8px; padding: 4px 10px; font-size: 12px; background: #23262F; }
   .mq-nav a:first-child, .mq-nav a:last-child, .mq-icone, .mq-cta, .mq-pied, .mq-logo:not(.mq-logo--revit) { display: none; }
   .mq-logo--revit { display: inline-flex; }

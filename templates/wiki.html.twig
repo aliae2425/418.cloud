@@ -19,7 +19,7 @@
             {% set pages = rubriques[cle]|default([]) %}
             {% if pages %}
               <article class="carte mq-rubrique" data-rubrique="{{ cle }}">
-                <span class="mq-icone-carte" aria-hidden="true">{{ loop.index }}</span>
+                <span class="mq-icone-carte" aria-hidden="true"></span>
                 <h2><a href="/wiki/{{ pages[0].cle }}">{{ nom }}</a></h2>
                 <ul>
                   {% for p in pages %}<li><a href="/wiki/{{ p.cle }}">{{ p.titre }}</a></li>{% endfor %}
