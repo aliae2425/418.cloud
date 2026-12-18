@@ -86,7 +86,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la section Profils des Paramètres d'Export, avec la liste Profil actif et les boutons Enregistrer, Importer, Exporter, Supprimer.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : la section Profils des Paramètres d&#x27;Export, avec la liste Profil actif et les boutons Enregistrer, Importer, Exporter, Supprimer.\"></p>"
         }
       ]
     },

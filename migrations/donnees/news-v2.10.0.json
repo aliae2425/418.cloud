@@ -37,7 +37,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la fenêtre « Ordre d'impression » d'un jeu, une ligne en cours de glisser-déposer.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : la fenêtre « Ordre d&#x27;impression » d&#x27;un jeu, une ligne en cours de glisser-déposer.\"></p>"
         }
       ]
     },

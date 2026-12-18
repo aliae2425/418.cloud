@@ -12,7 +12,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p><strong>Onglet 418 › panneau Rename</strong>, trois boutons : <strong>Renommer jeu</strong>, <strong>Renommer feuilles</strong>, <strong>Renommer vues</strong>.</p><p>Aussi au <strong>clic droit</strong>, dans l'arborescence du projet ou dans une vue : selon ce qui est sélectionné, le menu propose <strong>418 · Renommer les jeux</strong>, <strong>418 · Renommer les feuilles</strong> ou <strong>418 · Renommer les vues</strong>. C'est le même outil que le bouton, ouvert sur votre sélection.</p>"}
+        {
+          "type": "texte",
+          "html": "<p><strong>Onglet 418 › panneau Rename</strong>, trois boutons : <strong>Renommer jeu</strong>, <strong>Renommer feuilles</strong>, <strong>Renommer vues</strong>.</p><p>Aussi au <strong>clic droit</strong>, dans l'arborescence du projet ou dans une vue : selon ce qui est sélectionné, le menu propose <strong>418 · Renommer les jeux</strong>, <strong>418 · Renommer les feuilles</strong> ou <strong>418 · Renommer les vues</strong>. C'est le même outil que le bouton, ouvert sur votre sélection.</p>"
+        }
       ]
     },
     {
@@ -21,7 +24,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Renommer trente éléments comme on en renommerait un, et relire le résultat avant qu'il soit écrit.</p><ul><li><strong>Renommer jeu</strong> : un jeu de feuilles et, en cascade, le numéro et le nom de ses feuilles et le nom des vues posées dessus.</li><li><strong>Renommer feuilles</strong> : le numéro et le nom des feuilles, chacun de son côté.</li><li><strong>Renommer vues</strong> : le nom des vues.</li></ul>"}
+        {
+          "type": "texte",
+          "html": "<p>Renommer trente éléments comme on en renommerait un, et relire le résultat avant qu'il soit écrit.</p><ul><li><strong>Renommer jeu</strong> : un jeu de feuilles et, en cascade, le numéro et le nom de ses feuilles et le nom des vues posées dessus.</li><li><strong>Renommer feuilles</strong> : le numéro et le nom des feuilles, chacun de son côté.</li><li><strong>Renommer vues</strong> : le nom des vues.</li></ul>"
+        }
       ]
     },
     {
@@ -30,7 +36,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<ol><li>Ouvrez l'outil. Si des éléments sont déjà sélectionnés dans Revit, ils arrivent cochés et la fenêtre s'ouvre directement sur <strong>Nommage</strong>.</li><li>Sinon, page <strong>Sélection</strong> : cochez les éléments. La recherche filtre la liste ; <strong>Tout</strong> et <strong>Aucun</strong> agissent sur toute la liste ; <code>Ctrl</code>+clic bascule une ligne, <code>Maj</code>+clic coche une plage. <strong>Suivant</strong>.</li><li>Page <strong>Nommage</strong> : remplissez les champs. L'aperçu se met à jour à chaque frappe.</li><li>Relisez l'aperçu.</li><li>Cliquez le bouton du bas (<strong>Renommer les jeux sélectionnés</strong>, <strong>les feuilles</strong>, <strong>les vues</strong>). La fenêtre se ferme.</li></ol><p>Tout le renommage tient en une seule opération Revit : un <code>Ctrl+Z</code> l'annule en entier.</p>"}
+        {
+          "type": "texte",
+          "html": "<ol><li>Ouvrez l'outil. Si des éléments sont déjà sélectionnés dans Revit, ils arrivent cochés et la fenêtre s'ouvre directement sur <strong>Nommage</strong>.</li><li>Sinon, page <strong>Sélection</strong> : cochez les éléments. La recherche filtre la liste ; <strong>Tout</strong> et <strong>Aucun</strong> agissent sur toute la liste ; <code>Ctrl</code>+clic bascule une ligne, <code>Maj</code>+clic coche une plage. <strong>Suivant</strong>.</li><li>Page <strong>Nommage</strong> : remplissez les champs. L'aperçu se met à jour à chaque frappe.</li><li>Relisez l'aperçu.</li><li>Cliquez le bouton du bas (<strong>Renommer les jeux sélectionnés</strong>, <strong>les feuilles</strong>, <strong>les vues</strong>). La fenêtre se ferme.</li></ol><p>Tout le renommage tient en une seule opération Revit : un <code>Ctrl+Z</code> l'annule en entier.</p>"
+        }
       ]
     },
     {
@@ -39,7 +48,10 @@
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Chaque bloc de nommage a quatre champs. Ils s'appliquent dans cet ordre : remplacement dans le nom actuel, puis ajout du préfixe et du suffixe.</p><ul><li><strong>Préfixe</strong> : ajouté devant.</li><li><strong>Rechercher (regex)</strong> : le texte à trouver dans le nom actuel. C'est une expression régulière : un point y désigne n'importe quel caractère, écrivez <code>\\.</code> pour un vrai point. <code>^</code> désigne le début du nom, <code>$</code> la fin. Dans Renommer feuilles et Renommer vues, une expression invalide est signalée sous le champ.</li><li><strong>Remplacer</strong> : ce qui remplace le texte trouvé. Vide, le texte trouvé est supprimé. Sans Rechercher, ce champ n'agit pas.</li><li><strong>Suffixe</strong> : ajouté derrière.</li></ul><p>Jetons utilisables dans Préfixe, Remplacer et Suffixe :</p><table><thead><tr><th>Jeton</th><th>Valeur</th></tr></thead><tbody><tr><td><code>{date}</code></td><td>date du jour, <code>AAAA-MM-JJ</code></td></tr><tr><td><code>{annee}</code> <code>{mois}</code> <code>{jour}</code></td><td>année sur 4 chiffres, mois et jour sur 2</td></tr><tr><td><code>{n}</code></td><td>1, 2, 3… dans l'ordre de la liste, compté séparément pour chaque bloc</td></tr></tbody></table><p>Exemple : sur des vues <code>Plan RDC</code>, <code>Plan R+1</code>, Rechercher <code>^Plan</code>, Remplacer <code>APD - Plan</code> donne <code>APD - Plan RDC</code>, <code>APD - Plan R+1</code>.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>Chaque bloc de nommage a quatre champs. Ils s'appliquent dans cet ordre : remplacement dans le nom actuel, puis ajout du préfixe et du suffixe.</p><ul><li><strong>Préfixe</strong> : ajouté devant.</li><li><strong>Rechercher (regex)</strong> : le texte à trouver dans le nom actuel. C'est une expression régulière : un point y désigne n'importe quel caractère, écrivez <code>\\.</code> pour un vrai point. <code>^</code> désigne le début du nom, <code>$</code> la fin. Dans Renommer feuilles et Renommer vues, une expression invalide est signalée sous le champ.</li><li><strong>Remplacer</strong> : ce qui remplace le texte trouvé. Vide, le texte trouvé est supprimé. Sans Rechercher, ce champ n'agit pas.</li><li><strong>Suffixe</strong> : ajouté derrière.</li></ul><p>Jetons utilisables dans Préfixe, Remplacer et Suffixe :</p><table><thead><tr><th>Jeton</th><th>Valeur</th></tr></thead><tbody><tr><td><code>{date}</code></td><td>date du jour, <code>AAAA-MM-JJ</code></td></tr><tr><td><code>{annee}</code> <code>{mois}</code> <code>{jour}</code></td><td>année sur 4 chiffres, mois et jour sur 2</td></tr><tr><td><code>{n}</code></td><td>1, 2, 3… dans l'ordre de la liste, compté séparément pour chaque bloc</td></tr></tbody></table><p>Exemple : sur des vues <code>Plan RDC</code>, <code>Plan R+1</code>, Rechercher <code>^Plan</code>, Remplacer <code>APD - Plan</code> donne <code>APD - Plan RDC</code>, <code>APD - Plan R+1</code>.</p>"
+        }
       ]
     },
     {
@@ -48,8 +60,14 @@
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Trois blocs, chacun activé par sa case :</p><ul><li><strong>Jeu</strong> : le nom du jeu de feuilles. Coché d'office.</li><li><strong>N° feuille</strong> : active deux lignes, <strong>N° feuille</strong> et <strong>Nom feuille</strong>, appliquées à toutes les feuilles des jeux cochés.</li><li><strong>Vues</strong> : le nom des vues posées sur ces feuilles.</li></ul><p>La cascade descend du jeu à ses feuilles, puis aux vues de chaque feuille. Un bloc décoché n'est pas touché, même s'il est rempli. Une vue posée sur plusieurs feuilles, comme une légende, n'est renommée qu'une fois.</p><p>Exemple, passage d'APS à APD : cochez les trois blocs et mettez Rechercher <code>APS</code>, Remplacer <code>APD</code> dans chacun. Le jeu, les noms de feuilles et les noms de vues qui contiennent APS basculent ensemble.</p>"},
-        {"type": "texte", "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la page Nommage de Renommer jeu, les trois blocs cochés avec APS → APD, et l'aperçu listant Jeu, N° feuille, Feuille et Vue.</p></blockquote>"}
+        {
+          "type": "texte",
+          "html": "<p>Trois blocs, chacun activé par sa case :</p><ul><li><strong>Jeu</strong> : le nom du jeu de feuilles. Coché d'office.</li><li><strong>N° feuille</strong> : active deux lignes, <strong>N° feuille</strong> et <strong>Nom feuille</strong>, appliquées à toutes les feuilles des jeux cochés.</li><li><strong>Vues</strong> : le nom des vues posées sur ces feuilles.</li></ul><p>La cascade descend du jeu à ses feuilles, puis aux vues de chaque feuille. Un bloc décoché n'est pas touché, même s'il est rempli. Une vue posée sur plusieurs feuilles, comme une légende, n'est renommée qu'une fois.</p><p>Exemple, passage d'APS à APD : cochez les trois blocs et mettez Rechercher <code>APS</code>, Remplacer <code>APD</code> dans chacun. Le jeu, les noms de feuilles et les noms de vues qui contiennent APS basculent ensemble.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : la page Nommage de Renommer jeu, les trois blocs cochés avec APS → APD, et l&#x27;aperçu listant Jeu, N° feuille, Feuille et Vue.\"></p>"
+        }
       ]
     },
     {
@@ -58,7 +76,10 @@
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Deux lignes, <strong>N° feuille</strong> et <strong>Nom feuille</strong>, réglées séparément. Vous pouvez renuméroter sans toucher aux noms, ou l'inverse. Les vues posées sur les feuilles ne changent pas.</p><p>Exemple : préfixe <code>DCE-</code> sur la ligne N° feuille, rien sur Nom feuille. <code>A101</code> devient <code>DCE-A101</code>, le nom reste.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>Deux lignes, <strong>N° feuille</strong> et <strong>Nom feuille</strong>, réglées séparément. Vous pouvez renuméroter sans toucher aux noms, ou l'inverse. Les vues posées sur les feuilles ne changent pas.</p><p>Exemple : préfixe <code>DCE-</code> sur la ligne N° feuille, rien sur Nom feuille. <code>A101</code> devient <code>DCE-A101</code>, le nom reste.</p>"
+        }
       ]
     },
     {
@@ -67,7 +88,10 @@
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Une ligne, <strong>Nom vue</strong>. La liste de sélection propose toutes les vues du modèle, hors feuilles et gabarits de vue, avec leur type.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>Une ligne, <strong>Nom vue</strong>. La liste de sélection propose toutes les vues du modèle, hors feuilles et gabarits de vue, avec leur type.</p>"
+        }
       ]
     },
     {
@@ -76,7 +100,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>L'aperçu et le renommage sortent du même calcul : ce qui est montré est ce qui est écrit.</p><ul><li><strong>Renommer jeu</strong> : seuls les éléments qui changent, avec leur catégorie (Jeu, N° feuille, Feuille, Vue) et <em>ancien → nouveau</em>. S'il n'y a rien, l'aperçu l'indique : « Aucun changement ».</li><li><strong>Renommer feuilles</strong> : toutes les feuilles cochées, numéro et nom obtenus côte à côte.</li><li><strong>Renommer vues</strong> : toutes les vues cochées, avec leur type et le nom obtenu.</li></ul><p>L'aperçu vous protège de la faute de frappe, pas de la mauvaise décision. Relisez-le.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>L'aperçu et le renommage sortent du même calcul : ce qui est montré est ce qui est écrit.</p><ul><li><strong>Renommer jeu</strong> : seuls les éléments qui changent, avec leur catégorie (Jeu, N° feuille, Feuille, Vue) et <em>ancien → nouveau</em>. S'il n'y a rien, l'aperçu l'indique : « Aucun changement ».</li><li><strong>Renommer feuilles</strong> : toutes les feuilles cochées, numéro et nom obtenus côte à côte.</li><li><strong>Renommer vues</strong> : toutes les vues cochées, avec leur type et le nom obtenu.</li></ul><p>L'aperçu vous protège de la faute de frappe, pas de la mauvaise décision. Relisez-le.</p>"
+        }
       ]
     },
     {
@@ -85,7 +112,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<ul><li><strong>Nom ou numéro déjà pris</strong> : Revit refuse deux numéros de feuille identiques, ou deux vues du même nom. 418 ajoute alors <code>*</code> à la fin et réessaie, jusqu'à cinq fois. Au-delà, l'élément garde son nom, sans message. Ce cas n'apparaît pas dans l'aperçu.</li><li>Les caractères refusés par Revit sont retirés des noms : <code>\\ : { } [ ] | ; &lt; &gt; ? ` ~</code>.</li><li>Les éléments dont le nom ne change pas ne sont pas touchés.</li><li>Une seule fenêtre 418 à la fois : cliquer un autre bouton 418 ramène celle qui est ouverte.</li><li>Pour copier puis renommer, voir <a href=\"/wiki/dupliquer\">Dupliquer jeux, feuilles et vues</a>. Pour nommer des fichiers exportés, voir <a href=\"/wiki/nommage\">Nommage des fichiers</a>.</li></ul>"}
+        {
+          "type": "texte",
+          "html": "<ul><li><strong>Nom ou numéro déjà pris</strong> : Revit refuse deux numéros de feuille identiques, ou deux vues du même nom. 418 ajoute alors <code>*</code> à la fin et réessaie, jusqu'à cinq fois. Au-delà, l'élément garde son nom, sans message. Ce cas n'apparaît pas dans l'aperçu.</li><li>Les caractères refusés par Revit sont retirés des noms : <code>\\ : { } [ ] | ; &lt; &gt; ? ` ~</code>.</li><li>Les éléments dont le nom ne change pas ne sont pas touchés.</li><li>Une seule fenêtre 418 à la fois : cliquer un autre bouton 418 ramène celle qui est ouverte.</li><li>Pour copier puis renommer, voir <a href=\"/wiki/dupliquer\">Dupliquer jeux, feuilles et vues</a>. Pour nommer des fichiers exportés, voir <a href=\"/wiki/nommage\">Nommage des fichiers</a>.</li></ul>"
+        }
       ]
     }
   ]

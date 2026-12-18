@@ -42,7 +42,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : une image avec deux régions remplies dessinées par-dessus, puis le résultat : deux morceaux d'image et les zones en cadre vert.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : une image avec deux régions remplies dessinées par-dessus, puis le résultat : deux morceaux d&#x27;image et les zones en cadre vert.\"></p>"
         }
       ]
     },
@@ -94,7 +94,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la fenêtre « Largeur cible » avec le rappel de taille du tracé source.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : la fenêtre « Largeur cible » avec le rappel de taille du tracé source.\"></p>"
         }
       ]
     },

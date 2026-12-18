@@ -37,7 +37,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : le volet OpenArchi ancré dans Revit, avec une question, la réponse et le pied du volet indiquant le modèle.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : le volet OpenArchi ancré dans Revit, avec une question, la réponse et le pied du volet indiquant le modèle.\"></p>"
         }
       ]
     },

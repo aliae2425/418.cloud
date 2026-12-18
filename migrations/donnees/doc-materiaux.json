@@ -58,7 +58,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'onglet Audit : le score, les compteurs et un groupe « Noms proches » déplié.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : l&#x27;onglet Audit : le score, les compteurs et un groupe « Noms proches » déplié.\"></p>"
         }
       ]
     },
@@ -102,7 +102,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'éditeur d'un matériau, avec l'aperçu comparatif du motif aux quatre échelles.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : l&#x27;éditeur d&#x27;un matériau, avec l&#x27;aperçu comparatif du motif aux quatre échelles.\"></p>"
         }
       ]
     },

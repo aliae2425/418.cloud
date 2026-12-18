@@ -70,6 +70,7 @@ foreach ([
     '<a href="#export">ancre</a>' => '<a href="#export">ancre</a>',
     '<a href="https://github.com/aliae2425">gh</a>' => '<a href="https://github.com/aliae2425">gh</a>',
     '<img src="/medias/x.png" alt="x">' => 'src="/medias/x.png"',
+    '<img src="/assets/capture-a-venir.svg" alt="x">' => 'src="/assets/capture-a-venir.svg"',
 ] as $html => $garde) {
     verifier("filtre : garde $html", str_contains($filtre($html), $garde));
 }

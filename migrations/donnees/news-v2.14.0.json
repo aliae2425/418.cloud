@@ -37,7 +37,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la page Nommage de Dupliquer jeu, lignes Jeu et N° feuille remplies, avec l'aperçu.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : la page Nommage de Dupliquer jeu, lignes Jeu et N° feuille remplies, avec l&#x27;aperçu.\"></p>"
         }
       ]
     },

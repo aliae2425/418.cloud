@@ -38,7 +38,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : le ruban 418 avec le panneau OpenArchi, et le volet Chat ancré sur un côté de Revit.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : le ruban 418 avec le panneau OpenArchi, et le volet Chat ancré sur un côté de Revit.\"></p>"
         }
       ]
     },
@@ -110,7 +110,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : le menu ouvert par /connect, avec les trois voies.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : le menu ouvert par /connect, avec les trois voies.\"></p>"
         }
       ]
     },
@@ -162,7 +162,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : une demande d'accord dans le fil, avec les boutons Refuser, Accorder et Toujours.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : une demande d&#x27;accord dans le fil, avec les boutons Refuser, Accorder et Toujours.\"></p>"
         }
       ]
     },

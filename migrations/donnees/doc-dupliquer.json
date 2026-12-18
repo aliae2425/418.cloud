@@ -12,7 +12,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p><strong>Onglet 418 › panneau Duplicate</strong>, trois boutons : <strong>Dupliquer jeu</strong>, <strong>Dupliquer feuilles</strong>, <strong>Dupliquer vues</strong>.</p><p>Aussi au <strong>clic droit</strong>, dans l'arborescence du projet ou dans une vue : selon ce qui est sélectionné, le menu propose <strong>418 · Dupliquer les jeux</strong>, <strong>418 · Dupliquer les feuilles</strong> ou <strong>418 · Dupliquer les vues</strong>. C'est le même outil que le bouton, ouvert sur votre sélection.</p>"}
+        {
+          "type": "texte",
+          "html": "<p><strong>Onglet 418 › panneau Duplicate</strong>, trois boutons : <strong>Dupliquer jeu</strong>, <strong>Dupliquer feuilles</strong>, <strong>Dupliquer vues</strong>.</p><p>Aussi au <strong>clic droit</strong>, dans l'arborescence du projet ou dans une vue : selon ce qui est sélectionné, le menu propose <strong>418 · Dupliquer les jeux</strong>, <strong>418 · Dupliquer les feuilles</strong> ou <strong>418 · Dupliquer les vues</strong>. C'est le même outil que le bouton, ouvert sur votre sélection.</p>"
+        }
       ]
     },
     {
@@ -21,7 +24,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Copier en une fois ce que Revit fait copier un par un, et nommer les copies au passage.</p><ul><li><strong>Dupliquer jeu</strong> : chaque copie d'un jeu de feuilles devient un nouveau jeu, garni des copies de ses feuilles.</li><li><strong>Dupliquer feuilles</strong> : des feuilles avec leur contenu (vues, légendes, nomenclatures, éléments posés).</li><li><strong>Dupliquer vues</strong> : des vues en N copies, dans le mode de duplication choisi.</li></ul>"}
+        {
+          "type": "texte",
+          "html": "<p>Copier en une fois ce que Revit fait copier un par un, et nommer les copies au passage.</p><ul><li><strong>Dupliquer jeu</strong> : chaque copie d'un jeu de feuilles devient un nouveau jeu, garni des copies de ses feuilles.</li><li><strong>Dupliquer feuilles</strong> : des feuilles avec leur contenu (vues, légendes, nomenclatures, éléments posés).</li><li><strong>Dupliquer vues</strong> : des vues en N copies, dans le mode de duplication choisi.</li></ul>"
+        }
       ]
     },
     {
@@ -30,7 +36,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>La fenêtre se parcourt de haut en bas par le rail de gauche : <strong>Sélection</strong>, puis <strong>Paramètres</strong>, puis <strong>Nommage</strong>. Dupliquer vues réunit les deux dernières étapes dans <strong>Options</strong>.</p><ol><li><strong>Sélection</strong> : cochez les éléments à dupliquer. La recherche filtre la liste. <strong>Tout</strong> et <strong>Aucun</strong> agissent sur toute la liste. Un clic ou <code>Ctrl</code>+clic bascule une ligne, <code>Maj</code>+clic coche une plage. <strong>Suivant</strong>.</li><li><strong>Paramètres</strong> : ce qui suit la copie et combien de copies.</li><li><strong>Nommage</strong> : comment nommer les copies. L'aperçu se met à jour à chaque frappe.</li><li>Le bouton du bas lance la duplication. La fenêtre se ferme.</li></ol><p>Si des éléments sont déjà sélectionnés dans Revit, ils arrivent cochés et la fenêtre s'ouvre directement à l'étape suivante. Les copies sont créées dans l'ordre de la liste. Toute la duplication tient en une seule opération Revit : un <code>Ctrl+Z</code> l'annule en entier.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>La fenêtre se parcourt de haut en bas par le rail de gauche : <strong>Sélection</strong>, puis <strong>Paramètres</strong>, puis <strong>Nommage</strong>. Dupliquer vues réunit les deux dernières étapes dans <strong>Options</strong>.</p><ol><li><strong>Sélection</strong> : cochez les éléments à dupliquer. La recherche filtre la liste. <strong>Tout</strong> et <strong>Aucun</strong> agissent sur toute la liste. Un clic ou <code>Ctrl</code>+clic bascule une ligne, <code>Maj</code>+clic coche une plage. <strong>Suivant</strong>.</li><li><strong>Paramètres</strong> : ce qui suit la copie et combien de copies.</li><li><strong>Nommage</strong> : comment nommer les copies. L'aperçu se met à jour à chaque frappe.</li><li>Le bouton du bas lance la duplication. La fenêtre se ferme.</li></ol><p>Si des éléments sont déjà sélectionnés dans Revit, ils arrivent cochés et la fenêtre s'ouvre directement à l'étape suivante. Les copies sont créées dans l'ordre de la liste. Toute la duplication tient en une seule opération Revit : un <code>Ctrl+Z</code> l'annule en entier.</p>"
+        }
       ]
     },
     {
@@ -39,8 +48,14 @@
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Chaque ligne de nommage a quatre champs : <strong>Préfixe</strong>, <strong>Rechercher (regex)</strong>, <strong>Remplacer</strong>, <strong>Suffixe</strong>. Le nom de la copie part toujours du nom de l'original.</p><ul><li><strong>Remplacer</strong> n'agit que si <strong>Rechercher</strong> est rempli.</li><li>La recherche est une expression régulière. Un point y désigne n'importe quel caractère : pour chercher un vrai point, écrivez <code>\\.</code>. <code>^</code> désigne le début du nom, <code>$</code> la fin.</li><li>Les jetons s'utilisent dans Préfixe, Remplacer et Suffixe.</li></ul><table><thead><tr><th>Jeton</th><th>Valeur</th></tr></thead><tbody><tr><td><code>{n}</code></td><td>numéro de la copie : 1, 2, 3… pour chaque original</td></tr><tr><td><code>{i}</code></td><td>rang dans l'ensemble des copies créées : 1, 2, 3…</td></tr><tr><td><code>{i|5}</code></td><td>même rang, compté à partir de 5</td></tr><tr><td><code>{i|01}</code></td><td>même rang sur 2 chiffres : 01, 02… (<code>{i|001}</code> : 001, 002…)</td></tr><tr><td><code>{date}</code></td><td>date du jour, <code>AAAA-MM-JJ</code></td></tr><tr><td><code>{annee}</code> <code>{mois}</code> <code>{jour}</code></td><td>année sur 4 chiffres, mois et jour sur 2</td></tr><tr><td><code>{type}</code></td><td>type de la vue (Dupliquer vues seulement)</td></tr></tbody></table><p>Exemple : deux copies de la feuille <code>A101</code>, suffixe du numéro <code>-{n}</code>, donnent <code>A101-1</code> et <code>A101-2</code>.</p>"},
-        {"type": "texte", "html": "<blockquote><p><strong>Bon à savoir :</strong> si le nom ou le numéro voulu est déjà pris dans le modèle, 418 ajoute <code>(2)</code>, <code>(3)</code>… à la fin. Une copie de feuille sans nommage reprend donc le numéro de l'original suivi de <code>(2)</code>.</p></blockquote>"}
+        {
+          "type": "texte",
+          "html": "<p>Chaque ligne de nommage a quatre champs : <strong>Préfixe</strong>, <strong>Rechercher (regex)</strong>, <strong>Remplacer</strong>, <strong>Suffixe</strong>. Le nom de la copie part toujours du nom de l'original.</p><ul><li><strong>Remplacer</strong> n'agit que si <strong>Rechercher</strong> est rempli.</li><li>La recherche est une expression régulière. Un point y désigne n'importe quel caractère : pour chercher un vrai point, écrivez <code>\\.</code>. <code>^</code> désigne le début du nom, <code>$</code> la fin.</li><li>Les jetons s'utilisent dans Préfixe, Remplacer et Suffixe.</li></ul><table><thead><tr><th>Jeton</th><th>Valeur</th></tr></thead><tbody><tr><td><code>{n}</code></td><td>numéro de la copie : 1, 2, 3… pour chaque original</td></tr><tr><td><code>{i}</code></td><td>rang dans l'ensemble des copies créées : 1, 2, 3…</td></tr><tr><td><code>{i|5}</code></td><td>même rang, compté à partir de 5</td></tr><tr><td><code>{i|01}</code></td><td>même rang sur 2 chiffres : 01, 02… (<code>{i|001}</code> : 001, 002…)</td></tr><tr><td><code>{date}</code></td><td>date du jour, <code>AAAA-MM-JJ</code></td></tr><tr><td><code>{annee}</code> <code>{mois}</code> <code>{jour}</code></td><td>année sur 4 chiffres, mois et jour sur 2</td></tr><tr><td><code>{type}</code></td><td>type de la vue (Dupliquer vues seulement)</td></tr></tbody></table><p>Exemple : deux copies de la feuille <code>A101</code>, suffixe du numéro <code>-{n}</code>, donnent <code>A101-1</code> et <code>A101-2</code>.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> si le nom ou le numéro voulu est déjà pris dans le modèle, 418 ajoute <code>(2)</code>, <code>(3)</code>… à la fin. Une copie de feuille sans nommage reprend donc le numéro de l'original suivi de <code>(2)</code>.</p></blockquote>"
+        }
       ]
     },
     {
@@ -49,7 +64,10 @@
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Chaque jeu sélectionné est copié autant de fois que demandé dans <strong>Copies</strong>. Chaque copie forme un nouveau jeu de feuilles qui reçoit les copies de toutes les feuilles de l'original. La duplication des feuilles elle-même est celle de Dupliquer feuilles : mêmes Paramètres, mêmes options.</p><p>La page Nommage ajoute une ligne <strong>Jeu</strong> aux lignes <strong>Vue</strong>, <strong>N° feuille</strong> et <strong>Nom feuille</strong>. Le renommage descend en cascade : jeu, puis ses feuilles, puis les vues posées dessus.</p><ul><li><code>{n}</code> vaut le numéro de la copie du jeu.</li><li><code>{i}</code> compte les jeux créés pour la ligne Jeu, et les feuilles créées pour les lignes de feuille.</li><li>Si le nom du nouveau jeu existe déjà, il prend <code>(2)</code>, <code>(3)</code>…</li></ul><p>Exemple : passer d'un jeu APS à un jeu APD. Ligne Jeu : Rechercher <code>APS</code>, Remplacer <code>APD</code>. Ligne N° feuille : Rechercher <code>^A</code>, Remplacer <code>D</code>. La feuille <code>A101</code> devient <code>D101</code> dans le nouveau jeu.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>Chaque jeu sélectionné est copié autant de fois que demandé dans <strong>Copies</strong>. Chaque copie forme un nouveau jeu de feuilles qui reçoit les copies de toutes les feuilles de l'original. La duplication des feuilles elle-même est celle de Dupliquer feuilles : mêmes Paramètres, mêmes options.</p><p>La page Nommage ajoute une ligne <strong>Jeu</strong> aux lignes <strong>Vue</strong>, <strong>N° feuille</strong> et <strong>Nom feuille</strong>. Le renommage descend en cascade : jeu, puis ses feuilles, puis les vues posées dessus.</p><ul><li><code>{n}</code> vaut le numéro de la copie du jeu.</li><li><code>{i}</code> compte les jeux créés pour la ligne Jeu, et les feuilles créées pour les lignes de feuille.</li><li>Si le nom du nouveau jeu existe déjà, il prend <code>(2)</code>, <code>(3)</code>…</li></ul><p>Exemple : passer d'un jeu APS à un jeu APD. Ligne Jeu : Rechercher <code>APS</code>, Remplacer <code>APD</code>. Ligne N° feuille : Rechercher <code>^A</code>, Remplacer <code>D</code>. La feuille <code>A101</code> devient <code>D101</code> dans le nouveau jeu.</p>"
+        }
       ]
     },
     {
@@ -58,8 +76,14 @@
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Chaque copie reçoit un cartouche du même type que l'original, puis le contenu choisi dans <strong>Paramètres</strong>.</p><p><strong>Mode de duplication des vues</strong> : <strong>Dupliquer</strong> (par défaut), <strong>Avec détails</strong> ou <strong>Dépendante</strong>. Les vues copiées sont posées au même endroit, avec le même type de fenêtre. Une vue 3D ne peut pas être dépendante : en mode Dépendante, elle est dupliquée simplement.</p><p><strong>Copies</strong> : le nombre de copies par feuille.</p><p><strong>Éléments inclus</strong> :</p><table><thead><tr><th>Élément</th><th>Coché par défaut</th></tr></thead><tbody><tr><td>Vues</td><td>oui</td></tr><tr><td>Légendes</td><td>oui</td></tr><tr><td>Nomenclatures</td><td>oui</td></tr><tr><td>Images</td><td>oui</td></tr><tr><td>Lignes</td><td>oui</td></tr><tr><td>Texte</td><td>oui</td></tr><tr><td>Nuages de révision (avec leurs étiquettes)</td><td>non</td></tr><tr><td>DWG</td><td>non</td></tr><tr><td>Symboles</td><td>non</td></tr><tr><td>Cotes</td><td>non</td></tr><tr><td>Révisions additionnelles</td><td>non</td></tr></tbody></table><p><strong>Réutiliser l'existant</strong>, Légendes et Nomenclatures, tous deux cochés par défaut :</p><ul><li>coché : la copie affiche la même légende, la même nomenclature que l'original ;</li><li>décoché : la légende est dupliquée avec ses détails, la nomenclature est dupliquée.</li></ul><p>Le nommage s'applique au numéro et au nom des feuilles, et au nom des vues copiées. Les légendes et nomenclatures dupliquées gardent le nom que Revit leur donne. Décocher <strong>Vues</strong> rend la ligne de nommage Vue sans effet.</p>"},
-        {"type": "texte", "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la page Paramètres de Dupliquer feuilles, mode « Avec détails », Copies à 2, volet « Éléments inclus » déplié.</p></blockquote>"}
+        {
+          "type": "texte",
+          "html": "<p>Chaque copie reçoit un cartouche du même type que l'original, puis le contenu choisi dans <strong>Paramètres</strong>.</p><p><strong>Mode de duplication des vues</strong> : <strong>Dupliquer</strong> (par défaut), <strong>Avec détails</strong> ou <strong>Dépendante</strong>. Les vues copiées sont posées au même endroit, avec le même type de fenêtre. Une vue 3D ne peut pas être dépendante : en mode Dépendante, elle est dupliquée simplement.</p><p><strong>Copies</strong> : le nombre de copies par feuille.</p><p><strong>Éléments inclus</strong> :</p><table><thead><tr><th>Élément</th><th>Coché par défaut</th></tr></thead><tbody><tr><td>Vues</td><td>oui</td></tr><tr><td>Légendes</td><td>oui</td></tr><tr><td>Nomenclatures</td><td>oui</td></tr><tr><td>Images</td><td>oui</td></tr><tr><td>Lignes</td><td>oui</td></tr><tr><td>Texte</td><td>oui</td></tr><tr><td>Nuages de révision (avec leurs étiquettes)</td><td>non</td></tr><tr><td>DWG</td><td>non</td></tr><tr><td>Symboles</td><td>non</td></tr><tr><td>Cotes</td><td>non</td></tr><tr><td>Révisions additionnelles</td><td>non</td></tr></tbody></table><p><strong>Réutiliser l'existant</strong>, Légendes et Nomenclatures, tous deux cochés par défaut :</p><ul><li>coché : la copie affiche la même légende, la même nomenclature que l'original ;</li><li>décoché : la légende est dupliquée avec ses détails, la nomenclature est dupliquée.</li></ul><p>Le nommage s'applique au numéro et au nom des feuilles, et au nom des vues copiées. Les légendes et nomenclatures dupliquées gardent le nom que Revit leur donne. Décocher <strong>Vues</strong> rend la ligne de nommage Vue sans effet.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : la page Paramètres de Dupliquer feuilles, mode « Avec détails », Copies à 2, volet « Éléments inclus » déplié.\"></p>"
+        }
       ]
     },
     {
@@ -68,7 +92,10 @@
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>La liste propose toutes les vues du modèle, hors feuilles et gabarits de vue. La page <strong>Options</strong> regroupe :</p><ul><li>le mode : <strong>Dupliquer</strong>, <strong>Avec détails</strong> ou <strong>Dépendante</strong> ;</li><li><strong>Copies</strong> : le nombre de copies par vue ;</li><li>une ligne de nommage (Préfixe, Rechercher, Remplacer, Suffixe), avec en plus le jeton <code>{type}</code>, le type de vue Revit (par exemple <code>FloorPlan</code>).</li></ul><p>Quel que soit le mode choisi, une nomenclature est dupliquée simplement et une légende avec ses détails. Sans nommage, les copies gardent le nom que Revit leur donne. Une expression régulière invalide est signalée sous le champ Rechercher.</p><p>Après la duplication, les nouvelles vues sont sélectionnées dans Revit.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>La liste propose toutes les vues du modèle, hors feuilles et gabarits de vue. La page <strong>Options</strong> regroupe :</p><ul><li>le mode : <strong>Dupliquer</strong>, <strong>Avec détails</strong> ou <strong>Dépendante</strong> ;</li><li><strong>Copies</strong> : le nombre de copies par vue ;</li><li>une ligne de nommage (Préfixe, Rechercher, Remplacer, Suffixe), avec en plus le jeton <code>{type}</code>, le type de vue Revit (par exemple <code>FloorPlan</code>).</li></ul><p>Quel que soit le mode choisi, une nomenclature est dupliquée simplement et une légende avec ses détails. Sans nommage, les copies gardent le nom que Revit leur donne. Une expression régulière invalide est signalée sous le champ Rechercher.</p><p>Après la duplication, les nouvelles vues sont sélectionnées dans Revit.</p>"
+        }
       ]
     },
     {
@@ -77,8 +104,14 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>L'aperçu montre les noms avant que rien ne soit créé.</p><ul><li><strong>Dupliquer jeu</strong> et <strong>Dupliquer feuilles</strong> : « Aperçu des éléments créés », un arbre jeu › feuille › vues, chaque ligne en <em>avant → après</em>. Les niveaux se déplient. Un niveau n'apparaît que si l'un de ses champs de nommage est rempli, ou pour porter un niveau inférieur renommé. Tant qu'aucun champ n'est rempli, l'aperçu reste vide.</li><li><strong>Dupliquer vues</strong> : « Aperçu des noms créés », chaque vue source suivie du nom de chacune de ses copies.</li></ul><p>L'aperçu montre le nom visé. Si ce nom est déjà pris dans le modèle, le <code>(2)</code> s'ajoute à la création et n'apparaît pas dans l'aperçu.</p>"},
-        {"type": "texte", "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la page Nommage de Dupliquer jeu, lignes Jeu et N° feuille remplies, aperçu déplié sur un jeu et ses feuilles.</p></blockquote>"}
+        {
+          "type": "texte",
+          "html": "<p>L'aperçu montre les noms avant que rien ne soit créé.</p><ul><li><strong>Dupliquer jeu</strong> et <strong>Dupliquer feuilles</strong> : « Aperçu des éléments créés », un arbre jeu › feuille › vues, chaque ligne en <em>avant → après</em>. Les niveaux se déplient. Un niveau n'apparaît que si l'un de ses champs de nommage est rempli, ou pour porter un niveau inférieur renommé. Tant qu'aucun champ n'est rempli, l'aperçu reste vide.</li><li><strong>Dupliquer vues</strong> : « Aperçu des noms créés », chaque vue source suivie du nom de chacune de ses copies.</li></ul><p>L'aperçu montre le nom visé. Si ce nom est déjà pris dans le modèle, le <code>(2)</code> s'ajoute à la création et n'apparaît pas dans l'aperçu.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : la page Nommage de Dupliquer jeu, lignes Jeu et N° feuille remplies, aperçu déplié sur un jeu et ses feuilles.\"></p>"
+        }
       ]
     },
     {
@@ -87,7 +120,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<ul><li>Dupliquer jeu et Dupliquer feuilles retirent des noms les caractères refusés par Revit : <code>\\ : { } [ ] | ; &lt; &gt; ? ` ~</code>.</li><li>Une seule fenêtre 418 à la fois : cliquer un autre bouton 418 ramène celle qui est ouverte.</li><li>Pour renommer des éléments existants sans les copier, voir <a href=\"/wiki/renommer\">Renommer en cascade</a>.</li></ul><p>L'aperçu vous protège de la faute de frappe, pas de la mauvaise décision. Relisez-le.</p>"}
+        {
+          "type": "texte",
+          "html": "<ul><li>Dupliquer jeu et Dupliquer feuilles retirent des noms les caractères refusés par Revit : <code>\\ : { } [ ] | ; &lt; &gt; ? ` ~</code>.</li><li>Une seule fenêtre 418 à la fois : cliquer un autre bouton 418 ramène celle qui est ouverte.</li><li>Pour renommer des éléments existants sans les copier, voir <a href=\"/wiki/renommer\">Renommer en cascade</a>.</li></ul><p>L'aperçu vous protège de la faute de frappe, pas de la mauvaise décision. Relisez-le.</p>"
+        }
       ]
     }
   ]

@@ -22,7 +22,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'onglet 418 complet dans le ruban, avec les panneaux Export, Duplicate, Rename, Tools et Align.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : l&#x27;onglet 418 complet dans le ruban, avec les panneaux Export, Duplicate, Rename, Tools et Align.\"></p>"
         },
         {
           "type": "texte",
@@ -110,7 +110,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : le menu du clic droit sur deux feuilles sélectionnées dans l'arborescence, avec les entrées « 418 · Dupliquer les feuilles » et « 418 · Renommer les feuilles ».</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : le menu du clic droit sur deux feuilles sélectionnées dans l&#x27;arborescence, avec les entrées « 418 · Dupliquer les feuilles » et « 418 · Renommer les feuilles ».\"></p>"
         }
       ]
     },

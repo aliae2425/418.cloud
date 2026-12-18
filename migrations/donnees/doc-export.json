@@ -12,8 +12,14 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Un jeu de feuilles, un dossier, un PDF. Comptez deux minutes.</p><ol><li>Ouvrez votre projet, puis <strong>onglet 418 › panneau Export › bouton Export</strong>.</li><li>Dans le rail de gauche, restez sur <strong>Par jeu</strong>. Chaque jeu de feuilles du modèle a sa carte.</li><li>Sur la carte du jeu à sortir, cliquez le badge <strong>EXPORT</strong>. Le badge <strong>PDF</strong> est déjà allumé.</li><li>En bas de la fenêtre, vérifiez le dossier de destination. Pour en changer, saisissez un chemin ou cliquez <strong>Parcourir…</strong>. Sans réglage, c'est <code>Documents\\Exports</code>.</li><li>Cliquez <strong>Exporter</strong>.</li><li>Si des feuilles ne portent pas la date du jour, une fenêtre les liste. Choisissez <strong>Mettre à jour et exporter</strong>, <strong>Exporter sans modifier</strong> ou <strong>Annuler</strong>.</li><li>À la fin, la fenêtre <strong>Export terminé</strong> s'affiche. <strong>Ouvrir dans l'explorateur</strong> vous mène au dossier.</li></ol><p>Les badges sont mémorisés. La prochaine fois, le même export tient en un clic sur <strong>Exporter</strong>.</p>"},
-        {"type": "texte", "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la page « Par jeu » avec une carte de jeu, badges EXPORT et PDF allumés, et le pied de fenêtre (destination, bouton Exporter).</p></blockquote>"}
+        {
+          "type": "texte",
+          "html": "<p>Un jeu de feuilles, un dossier, un PDF. Comptez deux minutes.</p><ol><li>Ouvrez votre projet, puis <strong>onglet 418 › panneau Export › bouton Export</strong>.</li><li>Dans le rail de gauche, restez sur <strong>Par jeu</strong>. Chaque jeu de feuilles du modèle a sa carte.</li><li>Sur la carte du jeu à sortir, cliquez le badge <strong>EXPORT</strong>. Le badge <strong>PDF</strong> est déjà allumé.</li><li>En bas de la fenêtre, vérifiez le dossier de destination. Pour en changer, saisissez un chemin ou cliquez <strong>Parcourir…</strong>. Sans réglage, c'est <code>Documents\\Exports</code>.</li><li>Cliquez <strong>Exporter</strong>.</li><li>Si des feuilles ne portent pas la date du jour, une fenêtre les liste. Choisissez <strong>Mettre à jour et exporter</strong>, <strong>Exporter sans modifier</strong> ou <strong>Annuler</strong>.</li><li>À la fin, la fenêtre <strong>Export terminé</strong> s'affiche. <strong>Ouvrir dans l'explorateur</strong> vous mène au dossier.</li></ol><p>Les badges sont mémorisés. La prochaine fois, le même export tient en un clic sur <strong>Exporter</strong>.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : la page « Par jeu » avec une carte de jeu, badges EXPORT et PDF allumés, et le pied de fenêtre (destination, bouton Exporter).\"></p>"
+        }
       ]
     },
     {
@@ -22,7 +28,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p><strong>Onglet 418 › panneau Export › bouton Export.</strong> Cet outil n'a pas d'entrée dans le menu du clic droit.</p><p>La fenêtre ne bloque pas Revit : vous pouvez continuer à travailler pendant qu'elle est ouverte. Un second clic sur le bouton la ramène au premier plan. Elle se ferme d'elle-même si vous fermez le document.</p>"}
+        {
+          "type": "texte",
+          "html": "<p><strong>Onglet 418 › panneau Export › bouton Export.</strong> Cet outil n'a pas d'entrée dans le menu du clic droit.</p><p>La fenêtre ne bloque pas Revit : vous pouvez continuer à travailler pendant qu'elle est ouverte. Un second clic sur le bouton la ramène au premier plan. Elle se ferme d'elle-même si vous fermez le document.</p>"
+        }
       ]
     },
     {
@@ -31,7 +40,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Sortir des feuilles en PDF et en DWG, en lot, avec des noms de fichiers réguliers. Deux façons de choisir ce qui part :</p><ul><li><strong>Par jeu</strong> : vous cochez des jeux de feuilles une fois pour toutes. Chaque export suivant reproduit le même résultat.</li><li><strong>Feuille par feuille</strong> : vous cochez PDF ou DWG ligne par ligne, pour un envoi ponctuel.</li></ul><p>Le troisième bouton du rail, <strong>Paramètres</strong>, regroupe le nommage, les setups d'impression, la date du cartouche, les exclusions et les profils.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>Sortir des feuilles en PDF et en DWG, en lot, avec des noms de fichiers réguliers. Deux façons de choisir ce qui part :</p><ul><li><strong>Par jeu</strong> : vous cochez des jeux de feuilles une fois pour toutes. Chaque export suivant reproduit le même résultat.</li><li><strong>Feuille par feuille</strong> : vous cochez PDF ou DWG ligne par ligne, pour un envoi ponctuel.</li></ul><p>Le troisième bouton du rail, <strong>Paramètres</strong>, regroupe le nommage, les setups d'impression, la date du cartouche, les exclusions et les profils.</p>"
+        }
       ]
     },
     {
@@ -40,8 +52,14 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Chaque jeu de feuilles du modèle est une carte. Quatre badges décident de ce qui sort :</p><table><thead><tr><th>Badge</th><th>Effet</th></tr></thead><tbody><tr><td><strong>EXPORT</strong></td><td>Le jeu part à l'export. Éteint, le jeu est ignoré quels que soient les autres badges.</td></tr><tr><td><strong>PDF</strong></td><td>Le jeu sort en PDF : un fichier par feuille.</td></tr><tr><td><strong>CARNET</strong></td><td>Les PDF du jeu sont assemblés en un seul fichier, le carnet.</td></tr><tr><td><strong>DWG</strong></td><td>Le jeu sort aussi en DWG : toujours un fichier par feuille.</td></tr></tbody></table><p>Un jeu jamais réglé arrive avec EXPORT éteint et PDF allumé. Un jeu coché EXPORT sans PDF ni DWG ne produit rien.</p><p>En tête de page, un compteur indique le nombre de jeux qualifiés et de feuilles. Le bouton à côté change le tri de la liste : jeux cochés en premier, ou ordre de l'arborescence du projet.</p>"},
-        {"type": "texte", "html": "<blockquote><p><strong>Bon à savoir :</strong> les badges sont mémorisés sur votre poste, par nom de jeu. Ils ne sont jamais écrits dans la maquette, ce qui permet de les utiliser en travail collaboratif. En contrepartie, un jeu renommé repart tout éteint, et un jeu du même nom dans un autre projet reprend les mêmes badges.</p></blockquote>"}
+        {
+          "type": "texte",
+          "html": "<p>Chaque jeu de feuilles du modèle est une carte. Quatre badges décident de ce qui sort :</p><table><thead><tr><th>Badge</th><th>Effet</th></tr></thead><tbody><tr><td><strong>EXPORT</strong></td><td>Le jeu part à l'export. Éteint, le jeu est ignoré quels que soient les autres badges.</td></tr><tr><td><strong>PDF</strong></td><td>Le jeu sort en PDF : un fichier par feuille.</td></tr><tr><td><strong>CARNET</strong></td><td>Les PDF du jeu sont assemblés en un seul fichier, le carnet.</td></tr><tr><td><strong>DWG</strong></td><td>Le jeu sort aussi en DWG : toujours un fichier par feuille.</td></tr></tbody></table><p>Un jeu jamais réglé arrive avec EXPORT éteint et PDF allumé. Un jeu coché EXPORT sans PDF ni DWG ne produit rien.</p><p>En tête de page, un compteur indique le nombre de jeux qualifiés et de feuilles. Le bouton à côté change le tri de la liste : jeux cochés en premier, ou ordre de l'arborescence du projet.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> les badges sont mémorisés sur votre poste, par nom de jeu. Ils ne sont jamais écrits dans la maquette, ce qui permet de les utiliser en travail collaboratif. En contrepartie, un jeu renommé repart tout éteint, et un jeu du même nom dans un autre projet reprend les mêmes badges.</p></blockquote>"
+        }
       ]
     },
     {
@@ -50,7 +68,10 @@
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Par défaut, les feuilles d'un jeu partent dans l'ordre naturel des numéros : <code>A9</code> avant <code>A10</code>. Pour changer cet ordre ou retirer des feuilles :</p><ol><li>Cliquez le bouton d'édition de la carte. La fenêtre <strong>Ordre d'impression</strong> s'ouvre.</li><li>Glissez une ligne pour la déplacer, ou utilisez <strong>↑</strong> et <strong>↓</strong>. <strong>Trier par numéro</strong> revient à l'ordre naturel.</li><li>Décochez les feuilles à laisser de côté.</li><li>Cliquez <strong>Appliquer</strong>.</li></ol><p>Les feuilles décochées sont retirées de toutes les sorties du jeu : PDF, carnet et DWG. Un jeu dont toutes les feuilles sont exclues est sauté. Une carte modifiée prend une bordure jaune et affiche un bouton qui annule ses modifications.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>Par défaut, les feuilles d'un jeu partent dans l'ordre naturel des numéros : <code>A9</code> avant <code>A10</code>. Pour changer cet ordre ou retirer des feuilles :</p><ol><li>Cliquez le bouton d'édition de la carte. La fenêtre <strong>Ordre d'impression</strong> s'ouvre.</li><li>Glissez une ligne pour la déplacer, ou utilisez <strong>↑</strong> et <strong>↓</strong>. <strong>Trier par numéro</strong> revient à l'ordre naturel.</li><li>Décochez les feuilles à laisser de côté.</li><li>Cliquez <strong>Appliquer</strong>.</li></ol><p>Les feuilles décochées sont retirées de toutes les sorties du jeu : PDF, carnet et DWG. Un jeu dont toutes les feuilles sont exclues est sauté. Une carte modifiée prend une bordure jaune et affiche un bouton qui annule ses modifications.</p>"
+        }
       ]
     },
     {
@@ -59,8 +80,14 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Toutes les feuilles du modèle, une ligne chacune : jeu, numéro, nom, nom du fichier prévu, et deux cases <strong>PDF</strong> et <strong>DWG</strong>.</p><ul><li><strong>Rechercher une feuille…</strong> filtre la liste au fil de la frappe.</li><li><strong>Filtrer par</strong> propose les jeux de feuilles (<em>Jeu : …</em>) et les jeux d'impression Revit (<em>Impression : …</em>). Plusieurs filtres actifs s'additionnent.</li><li>Sélectionnez plusieurs lignes avec <code>Maj</code> ou <code>Ctrl</code>. Cocher PDF ou DWG sur une ligne sélectionnée coche toute la sélection.</li><li><strong>Tout PDF</strong> et <strong>Tout DWG</strong> basculent les lignes affichées. <strong>Masquer les non sélectionnées</strong> ne laisse que ce qui part.</li><li><strong>Ordre…</strong> ouvre la même fenêtre d'ordre d'impression que pour les jeux, appliquée aux feuilles affichées.</li></ul><p>Le pied de fenêtre propose <strong>Combiné</strong> : toutes les feuilles cochées PDF fusionnent en un seul fichier. Son nom est le <strong>Titre du PDF</strong>, pris tel quel (sans jetons). Vide, le fichier s'appelle <code>export.pdf</code>. Le DWG, lui, reste un fichier par feuille.</p>"},
-        {"type": "texte", "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la page « Feuille par feuille » avec quelques lignes cochées PDF/DWG, le menu « Filtrer par » ouvert et l'option Combiné activée.</p></blockquote>"}
+        {
+          "type": "texte",
+          "html": "<p>Toutes les feuilles du modèle, une ligne chacune : jeu, numéro, nom, nom du fichier prévu, et deux cases <strong>PDF</strong> et <strong>DWG</strong>.</p><ul><li><strong>Rechercher une feuille…</strong> filtre la liste au fil de la frappe.</li><li><strong>Filtrer par</strong> propose les jeux de feuilles (<em>Jeu : …</em>) et les jeux d'impression Revit (<em>Impression : …</em>). Plusieurs filtres actifs s'additionnent.</li><li>Sélectionnez plusieurs lignes avec <code>Maj</code> ou <code>Ctrl</code>. Cocher PDF ou DWG sur une ligne sélectionnée coche toute la sélection.</li><li><strong>Tout PDF</strong> et <strong>Tout DWG</strong> basculent les lignes affichées. <strong>Masquer les non sélectionnées</strong> ne laisse que ce qui part.</li><li><strong>Ordre…</strong> ouvre la même fenêtre d'ordre d'impression que pour les jeux, appliquée aux feuilles affichées.</li></ul><p>Le pied de fenêtre propose <strong>Combiné</strong> : toutes les feuilles cochées PDF fusionnent en un seul fichier. Son nom est le <strong>Titre du PDF</strong>, pris tel quel (sans jetons). Vide, le fichier s'appelle <code>export.pdf</code>. Le DWG, lui, reste un fichier par feuille.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : la page « Feuille par feuille » avec quelques lignes cochées PDF/DWG, le menu « Filtrer par » ouvert et l&#x27;option Combiné activée.\"></p>"
+        }
       ]
     },
     {
@@ -69,7 +96,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Avant d'exporter, vous voyez le nom de chaque fichier :</p><ul><li><strong>Par jeu</strong> : chaque carte liste ses feuilles avec le nom de fichier prévu. Badge CARNET allumé, le nom du carnet (<code>.pdf</code>) s'affiche sur la carte.</li><li><strong>Feuille par feuille</strong> : le nom prévu apparaît sous le nom de chaque feuille.</li><li><strong>Éditeur de nommage</strong> : l'aperçu suit le motif à chaque frappe.</li></ul><p>L'aperçu vous protège de la faute de frappe, pas de la mauvaise décision. Relisez-le.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>Avant d'exporter, vous voyez le nom de chaque fichier :</p><ul><li><strong>Par jeu</strong> : chaque carte liste ses feuilles avec le nom de fichier prévu. Badge CARNET allumé, le nom du carnet (<code>.pdf</code>) s'affiche sur la carte.</li><li><strong>Feuille par feuille</strong> : le nom prévu apparaît sous le nom de chaque feuille.</li><li><strong>Éditeur de nommage</strong> : l'aperçu suit le motif à chaque frappe.</li></ul><p>L'aperçu vous protège de la faute de frappe, pas de la mauvaise décision. Relisez-le.</p>"
+        }
       ]
     },
     {
@@ -78,7 +108,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Le pied de fenêtre porte la destination et les options d'organisation. Elles sont mémorisées entre les sessions.</p><table><thead><tr><th>Option</th><th>Mode</th><th>Effet</th></tr></thead><tbody><tr><td><strong>Destination</strong></td><td>Les deux</td><td>Dossier de sortie. Saisie libre ou <strong>Parcourir…</strong>. Si le dossier mémorisé n'existe plus, l'export retombe sur <code>Documents\\Exports</code>.</td></tr><tr><td><strong>Sous-dossier par jeu</strong> / <strong>Séparer par jeu</strong></td><td>Par jeu / Feuille par feuille</td><td>Un sous-dossier au nom du jeu d'origine des feuilles. C'est le même réglage sous deux noms.</td></tr><tr><td><strong>Séparer PDF / DWG</strong></td><td>Les deux</td><td>Un sous-dossier <code>PDF</code> et un sous-dossier <code>DWG</code>.</td></tr><tr><td><strong>Avec annotations</strong></td><td>Les deux</td><td>Imprime tout : ignore les exclusions réglées dans Paramètres.</td></tr><tr><td><strong>Combiné</strong></td><td>Feuille par feuille</td><td>Un seul PDF pour toutes les feuilles cochées, nommé par le <strong>Titre du PDF</strong>.</td></tr></tbody></table><p>Avec les deux séparations actives, un PDF arrive dans <code>Destination\\Nom du jeu\\PDF\\</code>. Le PDF combiné ne va jamais dans un sous-dossier de jeu : ses feuilles peuvent venir de plusieurs jeux.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>Le pied de fenêtre porte la destination et les options d'organisation. Elles sont mémorisées entre les sessions.</p><table><thead><tr><th>Option</th><th>Mode</th><th>Effet</th></tr></thead><tbody><tr><td><strong>Destination</strong></td><td>Les deux</td><td>Dossier de sortie. Saisie libre ou <strong>Parcourir…</strong>. Si le dossier mémorisé n'existe plus, l'export retombe sur <code>Documents\\Exports</code>.</td></tr><tr><td><strong>Sous-dossier par jeu</strong> / <strong>Séparer par jeu</strong></td><td>Par jeu / Feuille par feuille</td><td>Un sous-dossier au nom du jeu d'origine des feuilles. C'est le même réglage sous deux noms.</td></tr><tr><td><strong>Séparer PDF / DWG</strong></td><td>Les deux</td><td>Un sous-dossier <code>PDF</code> et un sous-dossier <code>DWG</code>.</td></tr><tr><td><strong>Avec annotations</strong></td><td>Les deux</td><td>Imprime tout : ignore les exclusions réglées dans Paramètres.</td></tr><tr><td><strong>Combiné</strong></td><td>Feuille par feuille</td><td>Un seul PDF pour toutes les feuilles cochées, nommé par le <strong>Titre du PDF</strong>.</td></tr></tbody></table><p>Avec les deux séparations actives, un PDF arrive dans <code>Destination\\Nom du jeu\\PDF\\</code>. Le PDF combiné ne va jamais dans un sous-dossier de jeu : ses feuilles peuvent venir de plusieurs jeux.</p>"
+        }
       ]
     },
     {
@@ -87,9 +120,18 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Dans <strong>Paramètres › Nommage des fichiers</strong>, deux motifs :</p><ul><li><strong>Feuille</strong> : le nom de chaque PDF et de chaque DWG par feuille.</li><li><strong>Carnet</strong> : le nom du PDF assemblé d'un jeu.</li></ul><p>Le crayon ouvre l'éditeur. Saisissez le motif librement, ou cliquez un jeton pour l'insérer au curseur. L'aperçu se met à jour pendant la saisie. <strong>Enregistrer</strong> valide.</p>"},
-        {"type": "code", "code": "{projet_numero}-{numero}_{nom}   →   2412-A101_Plan RDC.pdf"},
-        {"type": "texte", "html": "<p>Sans motif, une feuille sort sous <code>numéro_nom</code> et un carnet sous le nom du jeu. Les caractères interdits par Windows sont remplacés par <code>_</code>. La liste complète des jetons est sur la page <a href=\"/wiki/nommage\">Nommage des fichiers</a>.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>Dans <strong>Paramètres › Nommage des fichiers</strong>, deux motifs :</p><ul><li><strong>Feuille</strong> : le nom de chaque PDF et de chaque DWG par feuille.</li><li><strong>Carnet</strong> : le nom du PDF assemblé d'un jeu.</li></ul><p>Le crayon ouvre l'éditeur. Saisissez le motif librement, ou cliquez un jeton pour l'insérer au curseur. L'aperçu se met à jour pendant la saisie. <strong>Enregistrer</strong> valide.</p>"
+        },
+        {
+          "type": "code",
+          "code": "{projet_numero}-{numero}_{nom}   →   2412-A101_Plan RDC.pdf"
+        },
+        {
+          "type": "texte",
+          "html": "<p>Sans motif, une feuille sort sous <code>numéro_nom</code> et un carnet sous le nom du jeu. Les caractères interdits par Windows sont remplacés par <code>_</code>. La liste complète des jetons est sur la page <a href=\"/wiki/nommage\">Nommage des fichiers</a>.</p>"
+        }
       ]
     },
     {
@@ -98,7 +140,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Quand un fichier du même nom est déjà dans le dossier, l'export s'arrête et demande : « … existe déjà dans le dossier de destination. Le remplacer ? »</p><ul><li><strong>Oui</strong> : remplace ce fichier. La question reviendra au suivant.</li><li><strong>Oui pour tous</strong> : remplace ce fichier et tous les suivants, sans redemander.</li><li><strong>Non</strong> : aucun fichier existant ne sera remplacé pendant cet export. Une seconde question suit :<ul><li><strong>Ajouter (1), (2)… à la fin du nom</strong> : les nouveaux fichiers sont écrits à côté des anciens ;</li><li><strong>Arrêter l'export</strong> : l'export s'interrompt, les fichiers déjà présents sont conservés.</li></ul></li></ul><p>Rien n'est remplacé sans un oui explicite.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>Quand un fichier du même nom est déjà dans le dossier, l'export s'arrête et demande : « … existe déjà dans le dossier de destination. Le remplacer ? »</p><ul><li><strong>Oui</strong> : remplace ce fichier. La question reviendra au suivant.</li><li><strong>Oui pour tous</strong> : remplace ce fichier et tous les suivants, sans redemander.</li><li><strong>Non</strong> : aucun fichier existant ne sera remplacé pendant cet export. Une seconde question suit :<ul><li><strong>Ajouter (1), (2)… à la fin du nom</strong> : les nouveaux fichiers sont écrits à côté des anciens ;</li><li><strong>Arrêter l'export</strong> : l'export s'interrompt, les fichiers déjà présents sont conservés.</li></ul></li></ul><p>Rien n'est remplacé sans un oui explicite.</p>"
+        }
       ]
     },
     {
@@ -107,7 +152,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Le dernier bouton du rail ouvre les réglages. Ils sont mémorisés sur votre poste, entre les sessions. Voir aussi <a href=\"/wiki/reglages\">Réglages</a>.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>Le dernier bouton du rail ouvre les réglages. Ils sont mémorisés sur votre poste, entre les sessions. Voir aussi <a href=\"/wiki/reglages\">Réglages</a>.</p>"
+        }
       ]
     },
     {
@@ -116,7 +164,10 @@
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p><strong>Setup PDF</strong> et <strong>Setup DWG</strong> : choisissez les configurations d'export Revit à utiliser. 418 ne les crée pas, il les reprend du modèle.</p>"}
+        {
+          "type": "texte",
+          "html": "<p><strong>Setup PDF</strong> et <strong>Setup DWG</strong> : choisissez les configurations d'export Revit à utiliser. 418 ne les crée pas, il les reprend du modèle.</p>"
+        }
       ]
     },
     {
@@ -125,7 +176,10 @@
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Avant l'export, 418 vérifie que les feuilles exportées portent la date du jour.</p><ul><li><strong>Format</strong> : la forme de la date. Par défaut <code>JJ.MM.AAAA</code>.</li><li><strong>Paramètre</strong> : le paramètre qui porte la date. Par défaut, la <em>Date d'émission de la feuille</em> ; la liste propose aussi les paramètres texte de vos cartouches.</li><li><strong>Vérifier avant l'export</strong> : coché par défaut.</li></ul><p>Si des dates diffèrent, une fenêtre liste les feuilles concernées : <strong>Mettre à jour et exporter</strong>, <strong>Exporter sans modifier</strong> ou <strong>Annuler</strong>. La mise à jour écrit la date dans le modèle. Une date non modifiable est sautée, et le pied de fenêtre l'indique.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>Avant l'export, 418 vérifie que les feuilles exportées portent la date du jour.</p><ul><li><strong>Format</strong> : la forme de la date. Par défaut <code>JJ.MM.AAAA</code>.</li><li><strong>Paramètre</strong> : le paramètre qui porte la date. Par défaut, la <em>Date d'émission de la feuille</em> ; la liste propose aussi les paramètres texte de vos cartouches.</li><li><strong>Vérifier avant l'export</strong> : coché par défaut.</li></ul><p>Si des dates diffèrent, une fenêtre liste les feuilles concernées : <strong>Mettre à jour et exporter</strong>, <strong>Exporter sans modifier</strong> ou <strong>Annuler</strong>. La mise à jour écrit la date dans le modèle. Une date non modifiable est sautée, et le pied de fenêtre l'indique.</p>"
+        }
       ]
     },
     {
@@ -134,7 +188,10 @@
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Quatre listes : <strong>Types de texte</strong>, <strong>Styles de ligne</strong>, <strong>Zones de remplissage</strong>, <strong>Types de cote</strong>. Les éléments des types cochés sont masqués sur les feuilles et leurs vues pendant l'export, puis réaffichés. Le modèle n'est pas modifié.</p><p>Pour un export complet ponctuel, activez <strong>Avec annotations</strong> dans le pied de fenêtre plutôt que de tout décocher.</p>"}
+        {
+          "type": "texte",
+          "html": "<p>Quatre listes : <strong>Types de texte</strong>, <strong>Styles de ligne</strong>, <strong>Zones de remplissage</strong>, <strong>Types de cote</strong>. Les éléments des types cochés sont masqués sur les feuilles et leurs vues pendant l'export, puis réaffichés. Le modèle n'est pas modifié.</p><p>Pour un export complet ponctuel, activez <strong>Avec annotations</strong> dans le pied de fenêtre plutôt que de tout décocher.</p>"
+        }
       ]
     },
     {
@@ -143,8 +200,14 @@
       "niveau": 2,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<p>Un profil enregistre un jeu de réglages sous un nom : motifs de nommage, setups PDF et DWG, options d'organisation, date du cartouche et exclusions. Choisir un profil dans <strong>Profil actif</strong> l'applique.</p><ul><li><strong>Enregistrer…</strong> : les réglages courants deviennent un profil.</li><li><strong>Exporter…</strong> : écrit les réglages courants dans un fichier à partager.</li><li><strong>Importer…</strong> : ajoute un profil reçu d'un autre poste.</li><li><strong>Supprimer</strong> : supprime le profil actif ; les réglages en cours restent.</li></ul><p>Le profil <strong>Défaut</strong> est toujours présent : feuille en <code>{numero}_{nom}</code>, carnet en <code>{titre}</code>, setups vides, aucune option d'organisation.</p>"},
-        {"type": "texte", "html": "<blockquote><p><strong>Bon à savoir :</strong> un profil ne contient ni le dossier de destination, ni les badges des jeux, ni le titre du PDF combiné. Ils dépendent du poste ou du projet, pas de la convention d'export.</p></blockquote>"}
+        {
+          "type": "texte",
+          "html": "<p>Un profil enregistre un jeu de réglages sous un nom : motifs de nommage, setups PDF et DWG, options d'organisation, date du cartouche et exclusions. Choisir un profil dans <strong>Profil actif</strong> l'applique.</p><ul><li><strong>Enregistrer…</strong> : les réglages courants deviennent un profil.</li><li><strong>Exporter…</strong> : écrit les réglages courants dans un fichier à partager.</li><li><strong>Importer…</strong> : ajoute un profil reçu d'un autre poste.</li><li><strong>Supprimer</strong> : supprime le profil actif ; les réglages en cours restent.</li></ul><p>Le profil <strong>Défaut</strong> est toujours présent : feuille en <code>{numero}_{nom}</code>, carnet en <code>{titre}</code>, setups vides, aucune option d'organisation.</p>"
+        },
+        {
+          "type": "texte",
+          "html": "<blockquote><p><strong>Bon à savoir :</strong> un profil ne contient ni le dossier de destination, ni les badges des jeux, ni le titre du PDF combiné. Ils dépendent du poste ou du projet, pas de la convention d'export.</p></blockquote>"
+        }
       ]
     },
     {
@@ -153,7 +216,10 @@
       "niveau": 1,
       "web_seulement": false,
       "blocs": [
-        {"type": "texte", "html": "<ul><li>Le DWG sort toujours en un fichier par feuille, même avec le badge CARNET. Les vues de la feuille y sont fusionnées, sans fichiers de référence à côté.</li><li>L'export ne modifie pas le modèle. Seule exception : la mise à jour de la date du cartouche, si vous la choisissez.</li><li>Un export arrêté sur un fichier existant n'affiche pas la fenêtre de fin.</li><li>Revit 2026 minimum.</li></ul><p>Un export qui ne sort rien, un badge qui ne se mémorise pas : voir <a href=\"/wiki/problemes\">Problèmes fréquents</a>.</p>"}
+        {
+          "type": "texte",
+          "html": "<ul><li>Le DWG sort toujours en un fichier par feuille, même avec le badge CARNET. Les vues de la feuille y sont fusionnées, sans fichiers de référence à côté.</li><li>L'export ne modifie pas le modèle. Seule exception : la mise à jour de la date du cartouche, si vous la choisissez.</li><li>Un export arrêté sur un fichier existant n'affiche pas la fenêtre de fin.</li><li>Revit 2026 minimum.</li></ul><p>Un export qui ne sort rien, un badge qui ne se mémorise pas : voir <a href=\"/wiki/problemes\">Problèmes fréquents</a>.</p>"
+        }
       ]
     }
   ]

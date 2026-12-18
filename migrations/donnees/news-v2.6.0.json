@@ -37,7 +37,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'onglet Audit de Matériaux : le score sur 100, les compteurs et un groupe « Noms proches » déplié.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : l&#x27;onglet Audit de Matériaux : le score sur 100, les compteurs et un groupe « Noms proches » déplié.\"></p>"
         }
       ]
     },

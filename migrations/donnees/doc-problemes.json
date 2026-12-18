@@ -142,7 +142,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'emplacement du fichier 418.log dans l'Explorateur Windows, dossier data de l'extension.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : l&#x27;emplacement du fichier 418.log dans l&#x27;Explorateur Windows, dossier data de l&#x27;extension.\"></p>"
         }
       ]
     }

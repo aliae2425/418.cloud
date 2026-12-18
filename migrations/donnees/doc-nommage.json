@@ -38,7 +38,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'éditeur de nommage d'Export, avec les badges colorés par source et l'aperçu du nom résolu.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : l&#x27;éditeur de nommage d&#x27;Export, avec les badges colorés par source et l&#x27;aperçu du nom résolu.\"></p>"
         }
       ]
     },

@@ -42,7 +42,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : une rangée d'étiquettes avant et après « Aligner en haut », l'élément épinglé restant en place.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : une rangée d&#x27;étiquettes avant et après « Aligner en haut », l&#x27;élément épinglé restant en place.\"></p>"
         }
       ]
     },

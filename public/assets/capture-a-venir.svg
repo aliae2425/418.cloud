@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Capture à venir">
+  <!-- Emplacement d'une capture d'écran pas encore fournie : un squelette qui
+       scintille, comme un chargement. À remplacer par l'image dans l'admin. -->
+  <defs>
+    <linearGradient id="reflet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cadre"><rect width="1600" height="900" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#cadre)">
+    <rect width="1600" height="900" fill="#1B1E26"/>
+    <!-- Une fausse fenêtre : barre de titre, rail, lignes. -->
+    <rect width="1600" height="72" fill="#23272F"/>
+    <rect x="40" y="26" width="220" height="20" rx="10" fill="#2E3340"/>
+    <rect y="72" width="360" height="828" fill="#1F222A"/>
+    <rect x="40" y="120" width="280" height="28" rx="8" fill="#2A2F3A"/>
+    <rect x="40" y="172" width="220" height="28" rx="8" fill="#262A33"/>
+    <rect x="40" y="224" width="250" height="28" rx="8" fill="#262A33"/>
+    <rect x="420" y="120" width="1120" height="44" rx="22" fill="#23272F"/>
+    <rect x="420" y="200" width="1120" height="56" rx="10" fill="#23272F"/>
+    <rect x="420" y="276" width="1120" height="56" rx="10" fill="#23272F"/>
+    <rect x="420" y="352" width="1120" height="56" rx="10" fill="#23272F"/>
+    <rect x="420" y="428" width="1120" height="56" rx="10" fill="#23272F"/>
+    <rect x="420" y="504" width="1120" height="56" rx="10" fill="#23272F"/>
+    <rect x="1240" y="812" width="140" height="48" rx="10" fill="#2A2F3A"/>
+    <rect x="1400" y="812" width="160" height="48" rx="10" fill="#0E3A5E"/>
+    <!-- Le reflet qui balaie. -->
+    <rect x="-800" width="800" height="900" fill="url(#reflet)">
+      <animate attributeName="x" from="-800" to="1600" dur="1.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>

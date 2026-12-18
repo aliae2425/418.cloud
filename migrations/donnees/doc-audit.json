@@ -54,7 +54,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : la fenêtre Audit : score, anneau par thème et liste des problèmes critiques.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : la fenêtre Audit : score, anneau par thème et liste des problèmes critiques.\"></p>"
         }
       ]
     },

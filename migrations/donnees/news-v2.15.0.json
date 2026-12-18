@@ -37,7 +37,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : le menu du clic droit sur deux feuilles sélectionnées dans l'arborescence, avec les entrées « 418 · Dupliquer les feuilles » et « 418 · Renommer les feuilles ».</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : le menu du clic droit sur deux feuilles sélectionnées dans l&#x27;arborescence, avec les entrées « 418 · Dupliquer les feuilles » et « 418 · Renommer les feuilles ».\"></p>"
         }
       ]
     },

@@ -22,7 +22,7 @@
         },
         {
           "type": "texte",
-          "html": "<blockquote><p>📷 <strong>Capture à venir</strong> : l'onglet « Par jeu » d'Export, avec deux cartes de jeu et leurs badges EXPORT, PDF, CARNET et DWG, l'un coché, l'autre non.</p></blockquote>"
+          "html": "<p><img src=\"/assets/capture-a-venir.svg\" alt=\"Capture à venir : l&#x27;onglet « Par jeu » d&#x27;Export, avec deux cartes de jeu et leurs badges EXPORT, PDF, CARNET et DWG, l&#x27;un coché, l&#x27;autre non.\"></p>"
         }
       ]
     },
