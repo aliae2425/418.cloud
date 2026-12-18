@@ -121,12 +121,12 @@ verifier('note inconnue → 404', requete("$site/api/news/v9.9.9?format=1")[0] =
 verifier('une page de doc n\'est pas une note', requete("$site/api/news/export?format=1")[0] === 404);
 
 // Étape 3 : le site HTML.
-[$s, $h, $c] = requete("$site/?version=2.16.0&theme=sombre");
-verifier('accueil HTML', $s === 200 && str_contains($h['content-type'] ?? '', 'text/html') && str_contains($c, 'class="hero"'));
-verifier('accueil Revit : vue compacte', str_contains($c, 'class="accueil nuit"') && !str_contains($c, 'mq-entete'));
-[$s, , $c2] = requete("$site/landextention?version=2.16.0");
-verifier('/landextention : la même page de l\'extension', $s === 200 && $c2 === $c);
-verifier('accueil : theme.js avant la CSS', strpos($c, 'theme.js') < strpos($c, '418.css'));
+[$s, $h, $c] = requete("$site/extension?version=2.16.0&theme=sombre");
+verifier('/extension : la fenêtre À propos, nouveau design', $s === 200 && str_contains($h['content-type'] ?? '', 'text/html') && str_contains($c, 'class="mq-ext"') && str_contains($c, 'Version 2.16.0 installée'));
+verifier('/extension : nouveautés de la version, ouvrir dans le navigateur', str_contains($c, 'href="/news/v2.16.0"') && str_contains($c, 'class="mq-navigateur"'));
+verifier('/extension : version invalide ignorée', !str_contains(requete("$site/extension?version=%3Cb%3E")[2], 'installée'));
+verifier('/?version= : la même page (extensions jusqu’à la 2.15)', str_contains(requete("$site/?version=2.16.0")[2], 'Version 2.16.0 installée'));
+verifier('accueil : theme.js avant la CSS', strpos($c, 'theme.js') < strpos($c, 'site.css'));
 [$s, , $c] = requete("$site/");
 verifier('accueil navigateur : site', $s === 200 && str_contains($c, 'class="mq nuit"') && str_contains($c, 'id="installer"') && str_contains($c, 'id="fonctions"'));
 verifier('accueil : annonce de la dernière note, sans brouillon', str_contains($c, 'Nouveautés v2.10.0') && !str_contains($c, 'v2.11.0'));

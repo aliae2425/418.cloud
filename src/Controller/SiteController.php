@@ -26,14 +26,18 @@ final class SiteController
     }
 
     /**
-     * La page de l'extension : la modale « À propos » (760 × 440) ouvre
-     * `/landextention?version=…`, une vue compacte, sans barre. `?theme` est
-     * lu par theme.js.
+     * La fenêtre « À propos » de l'extension (760 × 440 dans Revit) ouvre
+     * `/extension?version=…` ; site.css la met en compact à cette taille.
+     * `?theme` est lu par theme.js.
      */
-    #[Route('/landextention', name: 'accueil_revit')]
-    public function accueilRevit(): Response
+    #[Route('/extension', name: 'extension')]
+    public function extension(Request $requete): Response
     {
-        return $this->page('accueil_revit.html.twig');
+        $version = (string) $requete->query->get('version', '');
+
+        return $this->page('extension.html.twig', [
+            'version' => preg_match('/^'.Page::REGEX_VERSION.'$/', $version) ? ltrim($version, 'v') : null,
+        ]);
     }
 
     /**
@@ -44,7 +48,7 @@ final class SiteController
     public function accueil(Request $requete): Response
     {
         if ($requete->query->has('version')) {
-            return $this->accueilRevit();
+            return $this->extension($requete);
         }
         $versions = $this->pages->versionsPubliees();
 

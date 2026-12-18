@@ -1,0 +1,27 @@
+{% extends 'site.html.twig' %}
+{# La fenêtre « À propos » de l'extension (/extension?version=…) : dans Revit,
+   760 × 440 ; site.css la met en compact (@media de la fenêtre Revit). #}
+{% block titre %}418 · À propos{% endblock %}
+{% block contenu %}
+<main class="mq-ext">
+  <section class="mq-ext-hero">
+    <div class="mq-int mq-grille">
+      <div class="c-6">
+        {% if version %}<twig:Pastille>Version {{ version }} installée</twig:Pastille>{% endif %}
+        <h1>Ce qu'un architecte refait dix fois par semaine, <span class="mq-attenue">en un clic.</span></h1>
+        <p class="mq-chapeau">Chaque outil montre un aperçu : rien ne change dans le modèle tant que vous n'avez pas validé.</p>
+        <div class="boutons">
+          <twig:Bouton href="{{ version ? '/news/v' ~ version : '/news/' }}">Nouveautés{{ version ? ' de la ' ~ version }}</twig:Bouton>
+          <twig:Bouton href="/wiki" variante="verre">Documentation</twig:Bouton>
+        </div>
+        <p class="mq-note">by Aliae ·
+          <a href="https://github.com/aliae2425/418.extension" target="_blank" rel="noopener">GitHub ↗</a> ·
+          <a href="https://github.com/aliae2425/418.extension/issues/new" target="_blank" rel="noopener">Boîte à idées ↗</a></p>
+      </div>
+      <div class="c-6 mq-axo-cadre">
+        {% include '_axo.svg.twig' %}
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

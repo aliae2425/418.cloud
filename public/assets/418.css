@@ -98,10 +98,6 @@ code { font: var(--police-code); }
   .hero h1 { font-size: 64px; }
 }
 
-/* --- Accueil Revit : une seule vue, rien ne défile ------------------------------ */
-body.accueil { height: 100vh; overflow: hidden; }
-.accueil .barre { display: none; }
-@media (max-width: 640px) { body.accueil { height: auto; overflow: auto; } }
 
 /* --- Connexion à l'admin : une carte sur la scène de l'accueil --------------------- */
 .chapeau { color: var(--secondaire); font-size: 16px; margin: 0 0 20px; }
