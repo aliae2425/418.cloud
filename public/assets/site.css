@@ -234,16 +234,16 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
 /* --- Vue éclatée au trait (hero, colonnes 6 à 12) -------------------------------
    Un SVG isométrique (_axo.svg.twig) : il déborde à gauche et à droite pour que
    la grille au sol file sous le texte et hors de la colonne. Au centre, le plan
-   d'une maison et la maison en hologramme, qui flotte et monte au survol. */
+   d'une théière et la théière en hologramme, qui flotte et monte au survol. */
 .mq-axo-cadre { position: relative; min-height: 640px; }
 .mq-axo-svg {
   position: absolute; top: -40px; bottom: -80px; left: -32%; width: calc(132% + 8vw);
   height: calc(100% + 120px); overflow: visible;
 }
 /* L'hologramme monte de --flotte (animation) + --survol (au survol), en px.
-   Les traits de projection partent du plan et s'étirent d'autant (38 px au
-   repos, la hauteur entre le plan et le pied de l'hologramme) : ils ne se
-   décrochent jamais. Leurs pointillés défilent vers le haut. */
+   Les traits de projection partent du contour du plan et s'étirent d'autant
+   (86 px au repos, du plan au ventre de l'hologramme) : ils ne se décrochent
+   jamais. Leurs pointillés défilent vers le haut. */
 @property --flotte { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --survol { syntax: "<number>"; inherits: true; initial-value: 0; }
 .mq-axo-svg { transition: --survol .6s ease; }
@@ -251,7 +251,7 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
 .axo-holo { translate: 0 calc(-1px * (var(--flotte) + var(--survol))); }
 .axo-proj polyline {
   transform-box: fill-box; transform-origin: bottom; vector-effect: non-scaling-stroke;
-  scale: 1 calc((38 + var(--flotte) + var(--survol)) / 38);
+  scale: 1 calc((86 + var(--flotte) + var(--survol)) / 86);
 }
 @media (prefers-reduced-motion: no-preference) {
   .mq-axo-svg { animation: axo-flotte 4s ease-in-out infinite alternate; }
