@@ -26,15 +26,25 @@ final class SiteController
     }
 
     /**
-     * Deux accueils. L'extension ouvre toujours `/?version=…` (modale « À propos »,
-     * 760 × 440) : elle a sa vue compacte, sans barre. Un navigateur a la vitrine.
-     * `?theme` est lu par theme.js.
+     * La page de l'extension : la modale « À propos » (760 × 440) ouvre
+     * `/landextention?version=…`, une vue compacte, sans barre. `?theme` est
+     * lu par theme.js.
+     */
+    #[Route('/landextention', name: 'accueil_revit')]
+    public function accueilRevit(): Response
+    {
+        return $this->page('accueil_revit.html.twig');
+    }
+
+    /**
+     * L'accueil du site. Les extensions jusqu'à la 2.15 ouvrent `/?version=…` :
+     * elles gardent la page de l'extension.
      */
     #[Route('/', name: 'accueil')]
     public function accueil(Request $requete): Response
     {
         if ($requete->query->has('version')) {
-            return $this->page('accueil_revit.html.twig');
+            return $this->accueilRevit();
         }
         $versions = $this->pages->versionsPubliees();
 

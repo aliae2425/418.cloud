@@ -124,6 +124,8 @@ verifier('une page de doc n\'est pas une note', requete("$site/api/news/export?f
 [$s, $h, $c] = requete("$site/?version=2.16.0&theme=sombre");
 verifier('accueil HTML', $s === 200 && str_contains($h['content-type'] ?? '', 'text/html') && str_contains($c, 'class="hero"'));
 verifier('accueil Revit : vue compacte', str_contains($c, 'class="accueil nuit"') && !str_contains($c, 'mq-entete'));
+[$s, , $c2] = requete("$site/landextention?version=2.16.0");
+verifier('/landextention : la même page de l\'extension', $s === 200 && $c2 === $c);
 verifier('accueil : theme.js avant la CSS', strpos($c, 'theme.js') < strpos($c, '418.css'));
 [$s, , $c] = requete("$site/");
 verifier('accueil navigateur : site', $s === 200 && str_contains($c, 'class="mq nuit"') && str_contains($c, 'id="installer"') && str_contains($c, 'id="fonctions"'));
