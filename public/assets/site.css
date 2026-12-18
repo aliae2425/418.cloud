@@ -287,7 +287,7 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
 .mq-page-nav .pastille { font-size: 10px; padding: 0 6px; margin-left: 4px; vertical-align: 1px; }
 
 /* --- /extension : la page « À propos » de l'extension ------------------------------ */
-.mq-navigateur { display: none; }
+.mq-navigateur, .mq-logo--revit { display: none; }
 /* Pleine hauteur : le contenu centré, la signature collée en bas. */
 .mq-ext { flex: 1; display: flex; flex-direction: column; }
 .mq-ext-hero { flex: 1; display: grid; align-items: center; position: relative; overflow: hidden; padding: 48px 0; }
@@ -300,8 +300,8 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
   background: radial-gradient(ellipse 60% 60% at 15% 20%, rgba(0, 120, 212, .28), transparent 70%);
 }
 .mq-ext-hero .mq-grille { align-items: center; row-gap: 24px; }
-.mq-ext-hero h1 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.06; font-weight: 800; letter-spacing: -.02em; margin: 16px 0; }
-.mq-ext-hero .mq-chapeau { font-size: 16px; margin-bottom: 24px; }
+.mq-ext-hero h1 { font-size: clamp(72px, 9vw, 128px); line-height: 1; color: #FFFFFF; margin: 16px 0 12px; }
+.mq-ext-hero .mq-chapeau { font-size: clamp(18px, 1.8vw, 24px); font-weight: 600; line-height: 1.35; color: var(--texte); margin-bottom: 28px; }
 .mq-ext .mq-axo-cadre { min-height: 460px; }
 
 /* --- La fenêtre « À propos » de Revit -----------------------------------------------
@@ -316,7 +316,8 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
   .mq-logo .marque { font-size: 20px; }
   .mq-nav { order: 0; width: auto; margin: 0; padding: 0; overflow: visible; }
   .mq-nav a { padding: 4px 10px; font-size: 13px; }
-  .mq-nav a:first-child, .mq-nav a:last-child, .mq-icone, .mq-cta, .mq-pied { display: none; }
+  .mq-nav a:first-child, .mq-nav a:last-child, .mq-icone, .mq-cta, .mq-pied, .mq-logo:not(.mq-logo--revit) { display: none; }
+  .mq-logo--revit { display: inline-flex; }
   .mq-navigateur {
     display: inline-block; margin-left: auto; font-size: 13px; text-decoration: none;
     color: var(--secondaire) !important; white-space: nowrap;
@@ -331,8 +332,8 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
   /* La modale tient sans défiler : texte à gauche, illustration à droite. */
   .mq-ext-hero { padding: 12px 0; }
   .mq-ext-hero .mq-grille > .c-6 { grid-column: auto / span 6; }
-  .mq-ext-hero h1 { font-size: 26px; margin: 10px 0; }
-  .mq-ext-hero .mq-chapeau { font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+  .mq-ext-hero h1 { font-size: 72px; margin: 8px 0 6px; }
+  .mq-ext-hero .mq-chapeau { font-size: 17px; line-height: 1.35; margin-bottom: 16px; }
   .mq-ext-hero .bouton { padding: 8px 14px; font-size: 13px; min-width: 0; }
   .mq-ext-pied { padding: 8px 0 10px; font-size: 12px; }
   .mq-ext .mq-axo-cadre { min-height: 300px; aspect-ratio: auto; order: 0; }

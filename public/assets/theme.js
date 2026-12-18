@@ -10,6 +10,20 @@ if (theme === 'sombre' || theme === 'clair') {
   document.documentElement.setAttribute('data-theme', theme);
 }
 
+// `/extension?version=…` : la version installée, gardée pour la session ; le
+// logo de la fenêtre Revit ([data-extension]) y ramène avec elle.
+var version = location.pathname === '/extension' ? new URLSearchParams(location.search).get('version') : null;
+try {
+  if (version) sessionStorage.setItem('version', version);
+  else version = sessionStorage.getItem('version');
+} catch (e) {}
+addEventListener('DOMContentLoaded', function () {
+  if (!version) return;
+  document.querySelectorAll('[data-extension]').forEach(function (a) {
+    a.href = '/extension?version=' + encodeURIComponent(version);
+  });
+});
+
 // La barre du site (base.html.twig) se cache dès que la page défile
 // (html.defile). Sa hauteur est mesurée : elle change quand les liens
 // passent à la ligne.

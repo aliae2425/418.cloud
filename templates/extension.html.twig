@@ -11,8 +11,8 @@
     <div class="mq-int mq-grille">
       <div class="c-6">
         {% if version %}<twig:Pastille>Version {{ version }} installée</twig:Pastille>{% endif %}
-        <h1>Ce qu'un architecte refait dix fois par semaine, <span class="mq-attenue">en un clic.</span></h1>
-        <p class="mq-chapeau">Chaque outil montre un aperçu : rien ne change dans le modèle tant que vous n'avez pas validé.</p>
+        <h1 class="marque">418</h1>
+        <p class="mq-chapeau">Ce qu'un architecte refait dix fois par semaine, <span class="mq-attenue">en un clic.</span></p>
         <div class="boutons">
           <twig:Bouton href="{{ version ? '/news/v' ~ version : '/news/' }}">Nouveautés{{ version ? ' de la ' ~ version }}</twig:Bouton>
           <twig:Bouton href="/wiki" variante="verre">Documentation</twig:Bouton>

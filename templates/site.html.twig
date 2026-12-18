@@ -18,6 +18,9 @@
   {% block entete %}<header class="mq-entete">
     <div class="mq-entete-int">
       <a class="mq-logo" href="/"><span class="marque">418</span><span>.cloud</span></a>
+      {# Fenêtre « À propos » de Revit seulement (site.css) : retour à la modale ;
+         theme.js y remet la version installée. #}
+      <a class="mq-logo mq-logo--revit" href="/extension" data-extension><span class="marque">418</span><span>.cloud</span></a>
       <nav class="mq-nav" aria-label="Principal">
         <a href="/#fonctions">Fonctionnalités</a>
         <a href="/wiki"{{ ici starts with '/wiki' ? ' aria-current="page"' }}>Documentation</a>

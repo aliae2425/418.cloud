@@ -124,6 +124,8 @@ verifier('une page de doc n\'est pas une note', requete("$site/api/news/export?f
 [$s, $h, $c] = requete("$site/extension?version=2.16.0&theme=sombre");
 verifier('/extension : la fenêtre À propos, nouveau design', $s === 200 && str_contains($h['content-type'] ?? '', 'text/html') && str_contains($c, 'class="mq-ext"') && str_contains($c, 'Version 2.16.0 installée'));
 verifier('/extension : nouveautés de la version, ouvrir dans le navigateur', str_contains($c, 'href="/news/v2.16.0"') && str_contains($c, 'class="mq-navigateur"'));
+verifier('/extension : le titre est 418, la phrase en chapeau', str_contains($c, '<h1 class="marque">418</h1>') && str_contains($c, '<p class="mq-chapeau">Ce qu\'un architecte'));
+verifier('fenêtre Revit : le logo des autres pages ramène à /extension', str_contains(requete("$site/wiki")[2], 'class="mq-logo mq-logo--revit" href="/extension"'));
 verifier('/extension : version invalide ignorée', !str_contains(requete("$site/extension?version=%3Cb%3E")[2], 'installée'));
 verifier('/?version= : la même page (extensions jusqu’à la 2.15)', str_contains(requete("$site/?version=2.16.0")[2], 'Version 2.16.0 installée'));
 verifier('accueil : theme.js avant la CSS', strpos($c, 'theme.js') < strpos($c, 'site.css'));
