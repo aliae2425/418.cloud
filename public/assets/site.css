@@ -193,19 +193,41 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
 .mq-page-contenu blockquote p { margin: 0; }
 
 /* --- Étroit : tablette (≤ 900 px) puis téléphone (≤ 560 px) ------------------------ */
+.mq-burger, .mq-page-bascule { display: none; }
 @media (max-width: 900px) {
-  /* La navigation passe sur une deuxième ligne, qui défile si elle déborde. */
-  .mq-entete-int { height: auto; flex-wrap: wrap; row-gap: 0; padding-top: 10px; }
-  .mq-nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding-bottom: 6px; }
-  .mq-nav a { white-space: nowrap; }
+  /* La navigation se déplie sous le bouton menu, en liste (theme.js : .ouvert). */
+  .mq-entete-int { height: 56px; gap: 12px; }
+  .mq-burger {
+    display: inline-grid; place-items: center; width: 40px; height: 40px; order: 9; padding: 0;
+    border: 1px solid var(--bordure); border-radius: 10px; background: rgba(255, 255, 255, .04); color: var(--texte); cursor: pointer;
+  }
+  .mq-entete.ouvert .mq-burger { border-color: rgba(108, 184, 255, .5); }
+  .mq-nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 2px;
+    padding: 8px 16px 16px; background: rgba(27, 30, 38, .98); border-bottom: 1px solid rgba(255, 255, 255, .08);
+  }
+  .mq-entete.ouvert .mq-nav { display: flex; }
+  .mq-nav a { padding: 12px; font-size: 16px; }
   .mq-start { grid-template-columns: 1fr 1fr; }
   .mq-start-item--grand { grid-row: auto; }
   .mq-bandeau { grid-template-columns: 1fr; padding: 28px; }
   .mq-pied-int { grid-template-columns: 1fr 1fr; }
   .mq-pied-marque { grid-column: 1 / -1; }
-  /* Doc et nouveautés : le contenu d'abord, la navigation après. */
-  .mq-page { grid-template-columns: 1fr; gap: 32px; padding-top: 24px; }
-  .mq-page-nav { order: 2; position: static; max-height: none; padding-top: 24px; border-top: 1px solid var(--bordure); }
+  /* Doc et nouveautés : l'index se replie derrière « Sommaire », au-dessus du contenu. */
+  .mq-page { grid-template-columns: 1fr; gap: 0; padding-top: 20px; }
+  .mq-page-nav { display: none; position: static; max-height: 60vh; margin-bottom: 20px; padding: 12px; border: 1px solid var(--bordure); border-radius: 12px; background: #1B1E26; }
+  .mq-page.ouvert .mq-page-nav { display: block; }
+  .mq-page-bascule {
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; padding: 6px 12px;
+    font: 500 14px var(--police); color: var(--texte); cursor: pointer;
+    border: 1px solid var(--bordure); border-radius: 8px; background: rgba(255, 255, 255, .04);
+  }
+  .mq-page.ouvert .mq-page-bascule { border-color: rgba(108, 184, 255, .5); }
+  /* L'article s'efface de la grille pour que son bouton passe avant l'index. */
+  .mq-page-contenu { display: contents; }
+  .mq-page > * { min-width: 0; }
+  .mq-page-bascule { order: -2; justify-self: start; }
+  .mq-page-nav { order: -1; }
   .mq-page-contenu table { display: block; overflow-x: auto; }
   .mq-section { padding: 64px 0; }
   .mq-hero { padding: 32px 0 64px; }
@@ -314,8 +336,20 @@ a.mq-start-titre::after { content: ""; position: absolute; inset: 0; border-radi
 @media (max-width: 820px) and (max-height: 480px) {
   .mq-entete-int { height: 44px; flex-wrap: nowrap; padding-top: 0; gap: 12px; }
   .mq-logo .marque { font-size: 20px; }
-  .mq-nav { order: 0; width: auto; margin: 0; padding: 0; overflow: visible; }
+  /* La barre garde ses liens en ligne : pas de menu replié. */
+  .mq-burger { display: none; }
+  .mq-nav { display: flex; position: static; flex-direction: row; gap: 4px; padding: 0; background: none; border: 0; }
   .mq-nav a { padding: 4px 10px; font-size: 13px; }
+  /* L'index revient à gauche, repliable par « Sommaire » (ouvert par défaut). */
+  .mq-page { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .mq-page.ouvert { grid-template-columns: 190px minmax(0, 1fr); }
+  .mq-page-contenu { display: block; }
+  .mq-page-nav {
+    order: 0; position: sticky; top: 56px; align-self: start; max-height: calc(100vh - 68px); margin: 0;
+    padding: 0; border: 0; border-radius: 0; background: none; font-size: 13px;
+  }
+  .mq-page-nav a { padding: 3px 8px; }
+  .mq-page-bascule { position: sticky; top: 52px; z-index: 2; margin-bottom: 8px; padding: 4px 10px; font-size: 12px; background: #23262F; }
   .mq-nav a:first-child, .mq-nav a:last-child, .mq-icone, .mq-cta, .mq-pied, .mq-logo:not(.mq-logo--revit) { display: none; }
   .mq-logo--revit { display: inline-flex; }
   .mq-navigateur {

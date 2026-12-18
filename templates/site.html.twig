@@ -15,13 +15,17 @@
 {# Le site public : sombre. La connexion et les erreurs gardent base.html.twig. #}
 <body class="mq nuit">
   {% set ici = app.request.pathInfo %}
-  {% block entete %}<header class="mq-entete">
+  {% block entete %}<header class="mq-entete" data-basculable>
     <div class="mq-entete-int">
       <a class="mq-logo" href="/"><span class="marque">418</span><span>.cloud</span></a>
       {# Fenêtre « À propos » de Revit seulement (site.css) : retour à la modale ;
          theme.js y remet la version installée. #}
       <a class="mq-logo mq-logo--revit" href="/extension" data-extension><span class="marque">418</span><span>.cloud</span></a>
-      <nav class="mq-nav" aria-label="Principal">
+      {# Petits écrans : la navigation se déplie sous ce bouton (theme.js, site.css). #}
+      <button class="mq-burger" type="button" data-bascule aria-expanded="false" aria-controls="menu-principal" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <nav class="mq-nav" id="menu-principal" aria-label="Principal">
         <a href="/#fonctions">Fonctionnalités</a>
         <a href="/wiki"{{ ici starts with '/wiki' ? ' aria-current="page"' }}>Documentation</a>
         <a href="/news/"{{ ici starts with '/news' ? ' aria-current="page"' }}>Nouveautés</a>

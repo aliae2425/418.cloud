@@ -37,6 +37,30 @@ addEventListener('scroll', defiler, {passive: true});
 addEventListener('resize', defiler);
 addEventListener('DOMContentLoaded', defiler);
 
+// Bascules : un bouton [data-bascule] ouvre ou ferme le bloc [data-basculable]
+// qui le contient (classe .ouvert ; site.css décide de ce que ça montre selon
+// l'écran). Un bloc [data-memo] garde son état pour la session ; sans état
+// gardé, l'index de la doc est ouvert dans la fenêtre Revit, fermé ailleurs.
+var REVIT = '(max-width: 820px) and (max-height: 480px)';
+function basculer(bloc, ouvert) {
+  bloc.classList.toggle('ouvert', ouvert);
+  bloc.querySelectorAll('[data-bascule]').forEach(function (b) { b.setAttribute('aria-expanded', String(ouvert)); });
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-bascule]');
+  if (!b) return;
+  var bloc = b.closest('[data-basculable]'), ouvert = !bloc.classList.contains('ouvert');
+  basculer(bloc, ouvert);
+  try { if (bloc.dataset.memo) sessionStorage.setItem('bascule-' + bloc.dataset.memo, ouvert ? '1' : '0'); } catch (err) {}
+});
+addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-memo]').forEach(function (bloc) {
+    var garde = null;
+    try { garde = sessionStorage.getItem('bascule-' + bloc.dataset.memo); } catch (err) {}
+    basculer(bloc, garde === null ? matchMedia(REVIT).matches : garde === '1');
+  });
+});
+
 // Bloc de code (composant BlocCode, [data-copier]) : un bouton Copier.
 addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-copier]').forEach(function (bloc) {

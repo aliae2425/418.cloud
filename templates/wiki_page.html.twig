@@ -1,9 +1,9 @@
 {% extends 'site.html.twig' %}
 {% block titre %}{{ page.titre }} · 418{% endblock %}
 {% block contenu %}
-<div class="mq-int mq-page">
+<div class="mq-int mq-page" data-basculable data-memo="index">
   {# --- Toutes les pages, par rubrique ; sous la page lue, ses sections (suivent le défilement) --- #}
-  <aside class="mq-page-nav" aria-label="Documentation">
+  <aside class="mq-page-nav" id="index-page" aria-label="Documentation">
     {% set rubrique = null %}
     {% for p in toutes %}
       {% if p.rubrique != rubrique %}
@@ -25,6 +25,11 @@
   </aside>
 
   <article class="mq-page-contenu">
+    {# Petits écrans et fenêtre Revit : l'index se replie (theme.js, site.css). #}
+    <button class="mq-page-bascule" type="button" data-bascule aria-expanded="false" aria-controls="index-page">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      Sommaire
+    </button>
     <nav class="mq-fil" aria-label="Fil d'Ariane">
       <a href="/wiki">Documentation</a><span>/</span><span>{{ page.nomRubrique }}</span><span>/</span><span aria-current="page">{{ page.titre }}</span>
     </nav>
